@@ -52,6 +52,7 @@ function messageIA(e) {
     cle_manquante: "La clé Anthropic n'est pas encore configurée sur Supabase (voir le guide).",
     reponse_illisible: "Je n'ai pas réussi à lire cette recette. Essaie une photo plus nette ou plus proche.",
     rien_a_lire: "Ajoute une photo ou colle un texte.",
+    fonction_absente: "La fonction « claude » n'est pas encore installée sur Supabase (étape 2 du guide).",
   })[code] || "Claude n'a pas répondu. Réessaie dans un moment.";
 }
 

@@ -100,7 +100,7 @@ async function stockageSupabase(url, cle) {
     async ia(action, donnees) {
       const { data, error } = await sb.functions.invoke("claude", { body: { action, ...donnees } });
       if (error) {
-        let code = "erreur";
+        let code = error.context?.status === 404 ? "fonction_absente" : "erreur";
         try { code = (await error.context.json()).error || code; } catch { /* réponse non JSON */ }
         throw new Error(code);
       }
