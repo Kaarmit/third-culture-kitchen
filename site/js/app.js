@@ -9,6 +9,10 @@ import {
   esc, normaliser, lignes, estSousTitre, ajusterLigne, empreinte, conversionsAJour,
   contenuSelon, normaliserRecette, jourLocal, sauvegardeHtml, lireSauvegarde, nettoyerTags, aLeTag,
 } from "./recettes.js";
+import { pageCuisine, quitterCuisine } from "./cuisine.js";
+import { pageCourses, ajouterAuxCourses, estDansListe, majBoutonCourses } from "./courses.js";
+import { pageHasard, pageFrigo } from "./decouvrir.js";
+import { pageInstaller, enregistrerServiceWorker, estInstallee } from "./appli.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const vue = $("#vue");
@@ -37,6 +41,21 @@ let modifie = false;          // formulaire en cours non enregistré
 let scrollAccueil = 0;
 const conversionsEnCours = new Set();
 const conversionsTentees = new Set();
+
+/** Unité réellement affichable : les conversions doivent exister pour cette recette. */
+const uniteDe = (r, voulue = unite) => (conversionsAJour(r) ? voulue : "orig");
+const portionsDe = (r) => portions[r.id] ?? r.serves ?? 0;
+
+/** Ce que les autres fichiers (cuisine, courses…) ont le droit de lire. */
+const ctx = {
+  get S() { return S; },
+  get recettes() { return recettes; },
+  CONFIG, vue,
+  uniteDe, portionsDe,
+  toast: (m) => toast(m), titrePage: (t) => titrePage(t), pasEncoreCharge: () => pasEncoreCharge(),
+  carte: (r, extra) => carte(r, extra), pluriel: (t) => pluriel(t), slug: (t) => slug(t),
+  tousLesTags: () => tousLesTags(), categoriesUtilisees: () => categoriesUtilisees(),
+};
 
 function memoire(cle, valeur) {
   try {
@@ -98,10 +117,11 @@ function majNavigation() {
        <a class="bouton discret-btn importer" href="#/importer">Importer</a>`
     : "";
   const pied = $("#pied-liens");
-  if (S?.mode === "demo") pied.innerHTML = `<a href="#/sauvegarde">Sauvegarde</a>`;
+  const installer = estInstallee() ? "" : `<a href="#/installer">Installer l'appli</a> · `;
+  if (S?.mode === "demo") pied.innerHTML = `${installer}<a href="#/sauvegarde">Sauvegarde</a>`;
   else if (S?.connecte) {
-    pied.innerHTML = `${esc(S.email)} · ${ed ? `<a href="#/sauvegarde">Sauvegarde</a> · ` : ""}<a href="#/connexion">Mon compte</a>`;
-  } else pied.innerHTML = `<a href="#/connexion">Connexion</a>`;
+    pied.innerHTML = `${installer}${esc(S.email)} · ${ed ? `<a href="#/sauvegarde">Sauvegarde</a> · ` : ""}<a href="#/connexion">Mon compte</a>`;
+  } else pied.innerHTML = `${installer}<a href="#/connexion">Connexion</a>`;
 }
 
 // ---------------------------------------------------------------------
@@ -115,6 +135,11 @@ const ROUTES = [
   [/^#\/nouvelle$/, () => pageEditeur(null)],
   [/^#\/modifier\/([\w-]+)$/, (id) => pageEditeur(id)],
   [/^#\/importer$/, () => pageImport()],
+  [/^#\/cuisine\/([\w-]+)$/, (id) => pageCuisine(ctx, id)],
+  [/^#\/courses$/, () => pageCourses(ctx)],
+  [/^#\/hasard$/, () => pageHasard(ctx)],
+  [/^#\/frigo$/, () => pageFrigo(ctx)],
+  [/^#\/installer$/, () => pageInstaller(ctx)],
   [/^#\/connexion$/, () => pageConnexion()],
   [/^#\/mot-de-passe$/, () => pageNouveauMotDePasse()],
   [/^#\/sauvegarde$/, () => pageSauvegarde()],
@@ -128,10 +153,12 @@ function router({ defiler = true } = {}) {
   if (defiler) window.scrollTo(0, 0);
   if (CONFIG.siteprive && !S.connecte && !/^#\/(connexion|mot-de-passe)$/.test(h)) return pageConnexion("Connecte-toi pour voir les recettes.");
   rubriqueActive = "";
+  if (!h.startsWith("#/cuisine/")) quitterCuisine();
   const route = ROUTES.find(([motif]) => motif.test(h));
   if (route) route[1](...h.match(route[0]).slice(1));
   else accueil();
   majRubriques();
+  majBoutonCourses();
 }
 
 window.addEventListener("hashchange", () => {
@@ -253,6 +280,16 @@ function accueil() {
         <div class="tuiles" id="tuiles"></div>
       </div>
     </section>
+    <section class="bande decouvrir" id="decouvrir" hidden>
+      <div class="cadre">
+        <h2 class="titre-section">Pour tous les jours</h2>
+        <div class="raccourcis">
+          <a href="#/hasard"><b>Qu'est-ce qu'on mange ?</b><span>Une idée au hasard, par catégorie ou par tag.</span></a>
+          <a href="#/frigo"><b>Avec mon frigo</b><span>Les recettes qui utilisent ce que tu as sous la main.</span></a>
+          <a href="#/courses"><b>Liste de courses</b><span>Les ingrédients de plusieurs recettes, additionnés.</span></a>
+        </div>
+      </div>
+    </section>
     ${vueListe({ cle: "accueil", titre: "Toutes les recettes", indication: "Chercher une recette, un ingrédient, un tag…" })}`;
   remplirTuiles();
   brancherListe({});
@@ -264,6 +301,7 @@ function remplirTuiles() {
   if (!section) return;
   const cats = charge ? categoriesUtilisees() : [];
   section.hidden = cats.length < 2;
+  $("#decouvrir").hidden = !recettes.length;
   $("#tuiles").innerHTML = cats.map((c) => {
     const liste = recettes.filter((r) => r.category === c);
     const url = S.urlPhoto(liste.find((r) => r.photo_path)?.photo_path);
@@ -393,14 +431,14 @@ function remplirListe() {
     : `<p>Aucune recette ne correspond${recherche.trim() ? ` à « ${esc(recherche)} »` : " à ces filtres"}.</p>`;
 }
 
-function carte(r) {
+function carte(r, extra = "") {
   const url = S.urlPhoto(r.photo_path);
   const temps = r.prep && r.cook ? `${r.prep} + ${r.cook}` : r.prep || r.cook;
   const meta = [r.category, temps].filter(Boolean).join(" · ");
   return `<a class="carte" href="#/recette/${esc(r.id)}">
     <div class="vignette">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : `<span>${esc((r.title || "?").charAt(0).toUpperCase())}</span>`}</div>
     <div class="txt"><h3>${esc(r.title)}</h3><small>${esc(meta)}</small>${(r.tags || []).length
-      ? `<div class="mini-tags">${r.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>
+      ? `<div class="mini-tags">${r.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}${extra}</div>
   </a>`;
 }
 
@@ -450,6 +488,10 @@ function pageRecette(id) {
         ${(r.tags || []).length ? `<div class="tags-recette" id="tags-recette">${r.tags.map((t) =>
           `<a class="tag" href="#/tag/${slug(t)}" title="Voir toutes les recettes « ${esc(t)} »">${esc(t)}</a>`).join("")}</div>` : ""}
         ${blocUnites}
+        <div class="actions-haut">
+          ${steps.length ? `<a class="bouton principal" href="#/cuisine/${esc(r.id)}">Mode cuisine</a>` : ""}
+          ${ingredients.length ? `<button type="button" id="courses">${estDansListe(r.id) ? "✓ Dans la liste de courses" : "Ajouter aux courses"}</button>` : ""}
+        </div>
         <div class="colonnes">
           <section>
             <h2>Ingrédients</h2>
@@ -485,6 +527,12 @@ function pageRecette(id) {
     pageRecette(id);
   });
   $("#convertir")?.addEventListener("click", () => preparerConversions(r));
+  $("#courses")?.addEventListener("click", (e) => {
+    const nb = ajouterAuxCourses(r, n, uniteAffichee);
+    e.currentTarget.textContent = "✓ Dans la liste de courses";
+    majBoutonCourses();
+    toast(`Ajoutée à la liste de courses (${nb} recette${nb > 1 ? "s" : ""}).`);
+  });
   $("#moins")?.addEventListener("click", () => { if (n > 1) { portions[id] = n - 1; pageRecette(id); } });
   $("#plus")?.addEventListener("click", () => { portions[id] = n + 1; pageRecette(id); });
   $("#imprimer").addEventListener("click", () => window.print());
@@ -984,6 +1032,7 @@ function pageSauvegarde() {
 // ---------------------------------------------------------------------
 async function demarrer() {
   appliquerConfig();
+  enregistrerServiceWorker();
   try {
     S = await creerStockage(CONFIG);
   } catch (e) {
@@ -1012,7 +1061,7 @@ async function demarrer() {
   await recharger();
   // Les pages qui affichent des recettes se mettent à jour une fois la liste chargée.
   if (/^#\/?$/.test(location.hash || "#/")) { remplirTuiles(); remplirListe(); majRubriques(); }
-  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
+  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag|cuisine|courses|hasard|frigo)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
   else majRubriques();
 }
 

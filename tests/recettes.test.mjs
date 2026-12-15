@@ -79,3 +79,36 @@ test("tags : nettoyage et recherche sans accents", async () => {
   assert.ok(!aLeTag({}, "Viande"));
   assert.deepEqual(normaliserRecette({ title: "x", tags: ["poulet"] }).tags, ["Poulet"]);
 });
+
+test("minuteurs : durées repérées dans les étapes", async () => {
+  const { dureesDansTexte, ecrireChrono } = await import("../site/js/recettes.js");
+  const d = (t) => dureesDansTexte(t).map((x) => x.secondes);
+  assert.deepEqual(d("Cuire 20 min puis reposer 1 h 15."), [1200, 4500]);
+  assert.deepEqual(d("1h30 de cuisson, 10 à 15 minutes au four"), [5400, 600]);
+  assert.deepEqual(d("Bake for 25 minutes"), [1500]);
+  assert.deepEqual(d("Four à 180 °C, 2 œufs, 3 cm"), []);
+  assert.equal(ecrireChrono(3909), "1:05:09");
+  assert.equal(ecrireChrono(247), "4:07");
+});
+
+test("courses : mêmes ingrédients additionnés", async () => {
+  const { fusionnerCourses } = await import("../site/js/recettes.js");
+  const l = fusionnerCourses([
+    { ligne: "250 g de farine", recette: "A" }, { ligne: "1 kg de farine", recette: "B" },
+    { ligne: "3 œufs", recette: "A" }, { ligne: "2 oeufs", recette: "B" },
+    { ligne: "20 cl de crème", recette: "A" }, { ligne: "Sel, poivre", recette: "A" }, { ligne: "Sel, poivre", recette: "B" },
+    { ligne: "2 gousses d'ail", recette: "A" }, { ligne: "1 gousse d'ail", recette: "B" }, { ligne: "Pour la pâte :", recette: "A" },
+  ]).map((x) => x.texte);
+  assert.ok(l.includes("1,25 kg de farine"), l);
+  assert.ok(l.includes("5 œufs"), l);
+  assert.ok(l.includes("3 gousses d'ail"), l);
+  assert.ok(l.includes("20 cl de crème"), l);
+  assert.equal(l.filter((x) => x === "Sel, poivre").length, 1);
+  assert.ok(!l.some((x) => x.includes("pâte")));
+});
+
+test("frigo : ingrédients trouvés", async () => {
+  const { scoreFrigo } = await import("../site/js/recettes.js");
+  const r = { ingredients: ["1 poulet", "2 courgettes", "1 citron confit", "Pour finir :", "Coriandre"] };
+  assert.deepEqual(scoreFrigo(r, ["courgette", "citron", "tomate", "Poulet"]), { trouves: ["courgette", "citron", "Poulet"], total: 4 });
+});

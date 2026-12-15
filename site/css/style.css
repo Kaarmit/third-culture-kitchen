@@ -215,9 +215,102 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
 
 /* ----- Impression d'une recette ----- */
 @media print {
-  .entete, .pied, .unites, .actions-recette, .tags-recette, .fil, .lien, .portions button, .bandeau-demo, #toast { display: none !important; }
+  .entete, .pied, .unites, .actions-recette, .tags-recette, .fil, .actions-haut, #bouton-courses, #minuteurs, .lien, .portions button, .bandeau-demo, #toast { display: none !important; }
   :root { --fond: #fff; --texte: #000; --doux: #fff; --bandeau: #f3f3f3; --texte-bandeau: #000; --ligne: #ccc; }
   .bande { padding: 0; }
   .photo-plat img { max-height: 260px; }
   .colonnes { grid-template-columns: 1fr 1.6fr; }
 }
+
+/* =====================================================================
+   Vague 1 : mode cuisine, minuteurs, courses, découvrir
+   ===================================================================== */
+.discret { color: var(--discret); }
+.danger { color: var(--accent); }
+.actions-haut { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 28px; }
+
+/* Accueil : raccourcis « Pour tous les jours » */
+.decouvrir { padding-bottom: 0; }
+.raccourcis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+.raccourcis a { display: block; text-decoration: none; color: var(--texte); background: var(--doux); border-radius: 18px; padding: 18px 20px; border: 2px solid transparent; }
+.raccourcis a:hover { border-color: var(--accent); }
+.raccourcis b { display: block; font: 700 21px/1.15 var(--police-titres), Georgia, serif; margin-bottom: 6px; }
+.raccourcis span { color: var(--discret); font-size: 15px; }
+
+/* Mode cuisine : plein écran, gros texte */
+body.mode-cuisine .entete, body.mode-cuisine .pied, body.mode-cuisine .bandeau-demo { display: none; }
+.cuisine { max-width: 860px; margin: 0 auto; padding: 14px max(4vw, 16px) 140px; }
+.cuisine-haut { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.cuisine-haut h1 { font-size: clamp(20px, 3vw, 28px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--doux); padding: 5px; border-radius: 999px; margin-bottom: 18px; }
+.onglets button { border: 0; min-height: 46px; }
+.onglets button[aria-selected=true] { background: var(--texte); color: var(--fond); }
+.etape-grande { background: var(--doux); border-radius: 24px; padding: clamp(20px, 4vw, 40px); min-height: 42vh; display: flex; flex-direction: column; touch-action: pan-y; }
+.etape-grande .num { color: var(--accent); font-weight: 600; margin: 0 0 12px; }
+.etape-grande .texte { font-size: clamp(23px, 3.6vw, 34px); line-height: 1.4; margin: 0; flex: 1; }
+.durees { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.durees button { border-color: var(--accent); color: var(--accent); min-height: 52px; font-size: 18px; }
+.cuisine-nav { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin: 16px 0 28px; }
+.cuisine-nav button { min-height: 60px; font-size: 18px; }
+.toutes-etapes { padding-left: 22px; color: var(--discret); }
+.toutes-etapes li { margin-bottom: 4px; }
+.toutes-etapes button { border: 0; padding: 6px 0; min-height: 0; text-align: left; font-weight: 400; display: block; border-radius: 0; }
+.toutes-etapes li[aria-current] { color: var(--texte); }
+.toutes-etapes li[aria-current] button { font-weight: 600; }
+.coches { list-style: none; padding: 0; margin: 0; }
+.coches li { border-bottom: 1px solid var(--ligne); }
+.coches li.sous { border: 0; font-weight: 600; color: var(--accent); padding: 18px 0 6px; }
+.coches label { display: flex; gap: 14px; align-items: center; margin: 0; padding: 14px 0; font-weight: 400; font-size: 20px; cursor: pointer; }
+.coches input { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
+.coches input:checked + span { text-decoration: line-through; color: var(--discret); }
+
+/* Minuteurs, en bas de l'écran sur toutes les pages */
+#minuteurs { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 15; display: grid; gap: 8px; width: min(520px, calc(100vw - 24px)); }
+.minuteur { display: flex; align-items: center; gap: 8px; background: var(--texte); color: var(--fond); border-radius: 18px; padding: 10px 10px 10px 18px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+.minuteur > div { flex: 1; display: grid; }
+.minuteur b { font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.minuteur small { font-size: 13px; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.minuteur button { min-height: 40px; padding: 0 12px; font-size: 14px; border-color: currentColor; }
+.minuteur.sonne { background: var(--accent); color: var(--texte-accent); animation: sonne 1s infinite; }
+@keyframes sonne { 50% { transform: scale(1.03); } }
+
+/* Bouton flottant « Courses · 3 » */
+#bouton-courses { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 12; background: var(--texte); color: var(--fond); text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+body.mode-cuisine #bouton-courses { display: none; }
+#minuteurs:not([hidden]) ~ #bouton-courses { bottom: 110px; }
+
+/* Page courses */
+.courses-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; }
+@media (max-width: 760px) { .courses-grille { grid-template-columns: 1fr; gap: 26px; } }
+.courses h2 { font-size: 26px; margin-bottom: 12px; }
+.courses h3 { font-size: 20px; margin: 26px 0 8px; color: var(--discret); }
+.choisies { list-style: none; padding: 0; margin: 0; }
+.choisies li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--ligne); }
+.choisies li > a { flex: 1 1 160px; font-weight: 600; color: var(--texte); }
+.portions button { width: 40px; min-height: 40px; padding: 0; border-width: 1.5px; }
+.choisies .portions { display: flex; align-items: center; gap: 8px; }
+.liste-courses { list-style: none; padding: 0; margin: 0 0 14px; }
+.liste-courses li { display: flex; align-items: center; border-bottom: 1px solid var(--ligne); }
+.liste-courses label { flex: 1; display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 12px 0; font-weight: 400; font-size: 17px; cursor: pointer; }
+.liste-courses input { width: 24px; height: 24px; margin-top: 1px; accent-color: var(--accent); flex: none; }
+.liste-courses small { display: block; color: var(--discret); font-size: 13px; }
+.liste-courses li.fait span { text-decoration: line-through; color: var(--discret); }
+
+/* Au hasard */
+.tirage { margin-top: 24px; }
+.carte-hasard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--doux); border-radius: 24px; overflow: hidden; }
+@media (max-width: 680px) { .carte-hasard { grid-template-columns: 1fr; } }
+.carte-hasard .vignette { aspect-ratio: auto; min-height: 260px; }
+.carte-hasard .txt { padding: clamp(20px, 3vw, 36px); align-self: center; }
+.carte-hasard h2 { font-size: clamp(30px, 4vw, 44px); margin: 6px 0 12px; }
+.hasard select { max-width: 320px; }
+
+/* Avec mon frigo */
+.frigo-score { margin: 10px 0 0; font-size: 14px; color: var(--discret); }
+.frigo-score b { color: var(--accent); }
+.choix-tags .lien { min-height: 38px; }
+.cuisine-haut .bouton { flex: none; white-space: nowrap; }
+.cuisine-nav button { white-space: nowrap; padding: 0 10px; }
+.minuteur b { white-space: nowrap; }
+.minuteur button { flex: none; }
+body:has(#minuteurs:not([hidden])) #toast { bottom: calc(110px * var(--nb-minuteurs, 1) + 20px); }
