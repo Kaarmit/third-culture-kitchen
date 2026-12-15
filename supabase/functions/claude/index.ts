@@ -1,5 +1,5 @@
 // =====================================================================
-//  Third Culture Kid — fonction « claude »
+//  Third Culture Kitchen — fonction « claude »
 //  Lit une recette (photos et/ou texte) et convertit les mesures.
 //  Seuls les éditeurs connectés peuvent l'appeler : la clé Anthropic
 //  reste ici, côté serveur, et n'est jamais envoyée au navigateur.

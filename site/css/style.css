@@ -1,14 +1,14 @@
 /* =====================================================================
-   Third Culture Kid — mise en page
+   Third Culture Kitchen — mise en page
    Les couleurs et polices viennent de config.js : inutile de les changer ici.
    ===================================================================== */
 
 /* Valeurs de secours (remplacées par config.js au chargement) */
 :root {
-  --c-fond: #ffffff; --c-texte: #1d1915; --c-bandeau: #f4b400; --c-texteBandeau: #1d1915;
-  --c-accent: #c9341b; --c-texteAccent: #ffffff; --c-doux: #f7f3ec; --c-ligne: #e6dfd3; --c-discret: #6b6259;
-  --s-fond: #16120e; --s-texte: #f3ede4; --s-bandeau: #4a3604; --s-texteBandeau: #fbe7b0;
-  --s-accent: #ff7356; --s-texteAccent: #1d1915; --s-doux: #221c16; --s-ligne: #3a322a; --s-discret: #b3a99c;
+  --c-fond: #ffffff; --c-texte: #1e1226; --c-bandeau: #3b1e54; --c-texteBandeau: #ffe7d1;
+  --c-accent: #cc4b0c; --c-texteAccent: #ffffff; --c-doux: #f5eff8; --c-ligne: #e4daec; --c-discret: #6b5e77;
+  --s-fond: #140c1c; --s-texte: #f3edf7; --s-bandeau: #2a143d; --s-texteBandeau: #ffd7b5;
+  --s-accent: #ff8a3d; --s-texteAccent: #1e1226; --s-doux: #20162b; --s-ligne: #392c47; --s-discret: #b3a6c1;
   --police-titres: Fraunces; --police-texte: "Work Sans";
 
   color-scheme: light;
@@ -376,8 +376,9 @@ body:has(#minuteurs:not([hidden])) #toast { bottom: calc(110px * var(--nb-minute
 .livre { background: var(--doux); padding: 28px max(4vw, 12px) 60px; display: grid; gap: 28px; justify-items: center; }
 .page-livre { background: #fff; color: #1d1915; width: min(100%, 210mm); min-height: 297mm; padding: 18mm 16mm; box-shadow: 0 6px 30px rgba(0, 0, 0, .15); font: 11.5pt/1.5 var(--police-texte), system-ui, sans-serif; }
 .page-livre h1, .page-livre h2, .page-livre h3 { font-family: var(--police-titres), Georgia, serif; color: #1d1915; }
-.couverture { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--c-bandeau); }
-.couverture .illustration { width: 70%; color: #1d1915; }
+.couverture { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--c-bandeau); color: var(--c-texteBandeau); }
+.couverture h1 { color: var(--c-texteBandeau); }
+.couverture .illustration { width: 70%; color: var(--c-texteBandeau); }
 .couverture h1 { font-size: 46pt; margin: 18px 0 10px; }
 .couverture p { max-width: 120mm; margin: 0 auto 8px; font-size: 13pt; }
 .couverture .annee { margin-top: 18px; font-weight: 600; }

@@ -1,5 +1,5 @@
 -- =====================================================================
---  Third Culture Kid — base de données
+--  Third Culture Kitchen — base de données
 --  À coller en entier dans Supabase > SQL Editor > New query > Run.
 --  Peut être relancé sans risque : rien n'est effacé.
 -- =====================================================================

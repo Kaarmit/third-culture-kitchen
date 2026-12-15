@@ -1,5 +1,5 @@
 // =====================================================================
-//  Third Culture Kid — le site
+//  Third Culture Kitchen — le site
 //  Pages : accueil, recette, écrire/modifier, importer, connexion,
 //  nouveau mot de passe, sauvegarde. Navigation par « #/… » dans l'adresse.
 // =====================================================================

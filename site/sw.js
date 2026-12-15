@@ -5,7 +5,7 @@
 //  - Liste des recettes (Supabase) : pareil.
 //  - Photos et bibliothèques : copie locale d'abord (elles ne changent pas).
 // =====================================================================
-const CACHE = "tck-v3";
+const CACHE = "tck-v4";
 const COQUILLE = [
   "./", "index.html", "config.js", "manifest.webmanifest", "css/style.css", "img/favicon.svg", "img/icone-192.png",
   "js/app.js", "js/recettes.js", "js/stockage.js", "js/cuisine.js", "js/courses.js", "js/decouvrir.js", "js/appli.js",

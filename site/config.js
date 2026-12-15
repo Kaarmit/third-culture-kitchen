@@ -7,7 +7,7 @@
 export default {
 
   // ----- Nom et textes -------------------------------------------------
-  nom: "Third Culture Kid",
+  nom: "Third Culture Kitchen",
   accroche: "Les recettes de la famille, d'ici et d'ailleurs. Celles du carnet, celles des fiches tachées de sauce, et celles qu'on n'avait jamais écrites.",
   // Titre de l'encadré « astuces / souvenirs » sous chaque recette
   titrePetitMot: "Le petit mot",
@@ -26,32 +26,34 @@ export default {
   ],
 
   // ----- Couleurs ------------------------------------------------------
+  // Palette « violet de nuit et orange vif » (choisie le 15/12/2026).
+  // L'ancienne (jaune et rouge) : bandeau #f4b400, accent #c9341b.
   // Codes couleur au format #rrggbb. Un sélecteur en ligne aide à les
   // trouver : cherche « color picker » sur le web.
   couleurs: {
     // Mode clair (journée)
     clair: {
       fond: "#ffffff",          // fond des pages
-      texte: "#1d1915",         // texte principal
-      bandeau: "#f4b400",       // grand bandeau de l'accueil et encadré « petit mot »
-      texteBandeau: "#1d1915",  // texte posé sur le bandeau
-      accent: "#c9341b",        // boutons, numéros des étapes, liens, la cocotte
+      texte: "#1e1226",         // texte principal
+      bandeau: "#3b1e54",       // grand bandeau de l'accueil et encadré « petit mot »
+      texteBandeau: "#ffe7d1",  // texte posé sur le bandeau
+      accent: "#cc4b0c",        // boutons, numéros des étapes, liens, la cocotte
       texteAccent: "#ffffff",   // texte écrit sur les boutons de couleur accent
-      doux: "#f7f3ec",          // fond des cartes de recettes
-      ligne: "#e6dfd3",         // traits de séparation
-      discret: "#6b6259",       // petits textes secondaires
+      doux: "#f5eff8",          // fond des cartes de recettes
+      ligne: "#e4daec",         // traits de séparation
+      discret: "#6b5e77",       // petits textes secondaires
     },
     // Mode sombre (quand le téléphone ou l'ordinateur est en mode nuit)
     sombre: {
-      fond: "#16120e",
-      texte: "#f3ede4",
-      bandeau: "#4a3604",
-      texteBandeau: "#fbe7b0",
-      accent: "#ff7356",
-      texteAccent: "#1d1915",
-      doux: "#221c16",
-      ligne: "#3a322a",
-      discret: "#b3a99c",
+      fond: "#140c1c",
+      texte: "#f3edf7",
+      bandeau: "#2a143d",
+      texteBandeau: "#ffd7b5",
+      accent: "#ff8a3d",
+      texteAccent: "#1e1226",
+      doux: "#20162b",
+      ligne: "#392c47",
+      discret: "#b3a6c1",
     },
   },
 

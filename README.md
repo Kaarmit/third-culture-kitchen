@@ -1,4 +1,4 @@
-# Third Culture Kid — le site de recettes de la famille
+# Third Culture Kitchen — le site de recettes de la famille
 
 Un site où ta mère écrit ses recettes, ajoute des photos, importe une fiche manuscrite en la prenant en photo, et où chaque recette s'affiche au choix en mesures **telles qu'écrites**, **françaises** (g, ml, °C) ou **américaines** (cups, °F).
 
@@ -103,7 +103,7 @@ Teste : page **Importer** → colle un texte de recette → **Lire la recette**.
 
 1. Crée un dépôt sur GitHub (par exemple `third-culture-kid`) et envoie tout le dossier dedans :
    ```bash
-   git init && git add . && git commit -m "Third Culture Kid"
+   git init && git add . && git commit -m "Third Culture Kitchen"
    git branch -M main
    git remote add origin git@github.com:TON-COMPTE/third-culture-kid.git
    git push -u origin main
