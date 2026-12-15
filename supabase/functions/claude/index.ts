@@ -5,12 +5,12 @@
 //  reste ici, côté serveur, et n'est jamais envoyée au navigateur.
 //
 //  Secrets à définir dans Supabase > Edge Functions > Secrets :
-//    ANTHROPIC_API_KEY   (obligatoire)
+//    ANTHROPIC_API_KEY   (obligatoire ; ANTHROPIC_API_KEY_FOREVER est aussi accepté)
 //    CLAUDE_MODEL        (facultatif, par défaut claude-sonnet-5-5)
 // =====================================================================
 
 const MODEL = Deno.env.get("CLAUDE_MODEL") || "claude-sonnet-5-5";
-const API_KEY = Deno.env.get("ANTHROPIC_API_KEY") || "";
+const API_KEY = Deno.env.get("ANTHROPIC_API_KEY") || Deno.env.get("ANTHROPIC_API_KEY_FOREVER") || "";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
 
 const CORS = {
