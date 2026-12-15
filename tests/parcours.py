@@ -42,7 +42,7 @@ with sync_playwright() as p:
         # Recette en cups : mesures et portions
         page.click("text=Pancakes du dimanche")
         page.wait_for_selector(".ingredients")
-        assert page.locator(".unites button").count() == 3, "boutons de mesures"
+        assert page.locator("#unites button").count() == 3, "boutons de mesures"
         page.click("text=Françaises (g, ml, °C)")
         assert "190 g de farine" in page.inner_text(".ingredients"), "conversion métrique"
         page.click("#plus"); page.click("#plus"); page.click("#plus"); page.click("#plus")

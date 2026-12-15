@@ -8,7 +8,10 @@ import { creerStockage } from "./stockage.js";
 import {
   esc, normaliser, lignes, estSousTitre, ajusterLigne, empreinte, conversionsAJour,
   contenuSelon, normaliserRecette, jourLocal, sauvegardeHtml, lireSauvegarde, nettoyerTags, aLeTag,
+  contenuPret, cleTraduction, traductionAJour, nettoyerOrigines,
 } from "./recettes.js";
+import { pageMonde } from "./monde.js";
+import { brancherPetitsMots } from "./famille.js";
 import { pageCuisine, quitterCuisine } from "./cuisine.js";
 import { pageCourses, ajouterAuxCourses, estDansListe, majBoutonCourses } from "./courses.js";
 import { pageHasard, pageFrigo } from "./decouvrir.js";
@@ -37,6 +40,13 @@ let rubriqueActive = "";      // catégorie mise en avant dans le menu
 let unite = memoire("unite") || "orig";
 const portions = {};          // id → nombre de personnes choisi
 let brouillon = null;         // recette lue par Claude, en attente de relecture
+let brouillonPhoto = null;    // photo trouvée sur la page importée (Blob)
+let langue = memoire("langue") || "fr";
+const NOMS_PAYS = {};         // MA → Maroc (data/pays.json)
+let PAYS = [];
+const nomPays = (c) => NOMS_PAYS[c] || c;
+const traductionsEnCours = new Set();
+const traductionsTentees = new Set();
 let modifie = false;          // formulaire en cours non enregistré
 let scrollAccueil = 0;
 const conversionsEnCours = new Set();
@@ -51,7 +61,8 @@ const ctx = {
   get S() { return S; },
   get recettes() { return recettes; },
   CONFIG, vue,
-  uniteDe, portionsDe,
+  uniteDe, portionsDe, nomPays,
+  langueDe: (r) => (traductionAJour(r) ? langue : "fr"),
   toast: (m) => toast(m), titrePage: (t) => titrePage(t), pasEncoreCharge: () => pasEncoreCharge(),
   carte: (r, extra) => carte(r, extra), pluriel: (t) => pluriel(t), slug: (t) => slug(t),
   tousLesTags: () => tousLesTags(), categoriesUtilisees: () => categoriesUtilisees(),
@@ -82,6 +93,10 @@ function messageIA(e) {
     cle_manquante: "La clé Anthropic n'est pas encore configurée sur Supabase (voir le guide).",
     cle_invalide: "La clé Anthropic n'est plus valide (expirée ou supprimée). Il faut en mettre une nouvelle dans Supabase.",
     reponse_illisible: "Je n'ai pas réussi à lire cette recette. Essaie une photo plus nette ou plus proche.",
+    action_inconnue: "Cette fonction n'est pas encore installée : recopie la dernière version de la fonction « claude » dans Supabase (voir le guide).",
+    adresse_invalide: "Cette adresse ne ressemble pas à une page web (elle doit commencer par https://).",
+    page_inaccessible: "Cette page n'a pas pu être ouverte. Essaie de copier-coller le texte de la recette à la place.",
+    page_trop_lourde: "Cette page est trop lourde. Copie-colle plutôt le texte de la recette.",
     rien_a_lire: "Ajoute une photo ou colle un texte.",
     fonction_absente: "La fonction « claude » n'est pas encore installée sur Supabase (étape 2 du guide).",
   })[code] || "Claude n'a pas répondu. Réessaie dans un moment.";
@@ -140,6 +155,8 @@ const ROUTES = [
   [/^#\/hasard$/, () => pageHasard(ctx)],
   [/^#\/frigo$/, () => pageFrigo(ctx)],
   [/^#\/installer$/, () => pageInstaller(ctx)],
+  [/^#\/monde$/, () => { rubriqueActive = "__monde"; pageMonde(ctx); }],
+  [/^#\/origine\/([a-z]{2})$/, (c) => pageOrigine(c)],
   [/^#\/connexion$/, () => pageConnexion()],
   [/^#\/mot-de-passe$/, () => pageNouveauMotDePasse()],
   [/^#\/sauvegarde$/, () => pageSauvegarde()],
@@ -249,7 +266,9 @@ function majRubriques() {
   const cats = charge ? categoriesUtilisees() : [];
   nav.hidden = !cats.length;
   nav.innerHTML = [["", "Toutes"], ...cats.map((c) => [slug(c), pluriel(c)])].map(([sl, nom]) =>
-    `<a href="${sl ? `#/categorie/${sl}` : "#/"}"${sl === rubriqueActive && (sl || /^#\/?$/.test(location.hash || "#/")) ? ' aria-current="page"' : ""}>${esc(nom)}</a>`).join("");
+    `<a href="${sl ? `#/categorie/${sl}` : "#/"}"${sl === rubriqueActive && (sl || /^#\/?$/.test(location.hash || "#/")) ? ' aria-current="page"' : ""}>${esc(nom)}</a>`).join("")
+    + (charge && recettes.some((r) => (r.origins || []).length)
+      ? `<a href="#/monde" class="monde-lien"${rubriqueActive === "__monde" ? ' aria-current="page"' : ""}>Monde</a>` : "");
   const actif = nav.querySelector("[aria-current]");
   if (actif) nav.scrollLeft = actif.offsetLeft - nav.clientWidth / 2 + actif.clientWidth / 2;
 }
@@ -287,6 +306,7 @@ function accueil() {
           <a href="#/hasard"><b>Qu'est-ce qu'on mange ?</b><span>Une idée au hasard, par catégorie ou par tag.</span></a>
           <a href="#/frigo"><b>Avec mon frigo</b><span>Les recettes qui utilisent ce que tu as sous la main.</span></a>
           <a href="#/courses"><b>Liste de courses</b><span>Les ingrédients de plusieurs recettes, additionnés.</span></a>
+          <a href="#/monde" id="raccourci-monde" hidden><b>Recettes du monde</b><span>La carte des pays d'où viennent les recettes.</span></a>
         </div>
       </div>
     </section>
@@ -302,6 +322,7 @@ function remplirTuiles() {
   const cats = charge ? categoriesUtilisees() : [];
   section.hidden = cats.length < 2;
   $("#decouvrir").hidden = !recettes.length;
+  $("#raccourci-monde").hidden = !recettes.some((r) => (r.origins || []).length);
   $("#tuiles").innerHTML = cats.map((c) => {
     const liste = recettes.filter((r) => r.category === c);
     const url = S.urlPhoto(liste.find((r) => r.photo_path)?.photo_path);
@@ -345,6 +366,18 @@ function pageTag(sl) {
   vue.innerHTML = enteteRubrique(t, "Toutes les recettes avec ce tag, toutes catégories confondues.") +
     vueListe({ cle: "tag:" + t, indication: `Chercher parmi « ${t} »…` });
   brancherListe({ tagFixe: t });
+}
+
+function pageOrigine(code) {
+  if (pasEncoreCharge()) return;
+  const c = code.toUpperCase();
+  rubriqueActive = "__monde";
+  titrePage(nomPays(c));
+  vue.innerHTML = `<section class="entete-rubrique bande"><div class="cadre">
+      <nav class="fil" aria-label="Fil d'Ariane"><a href="#/">Accueil</a><span aria-hidden="true">›</span><a href="#/monde">Monde</a><span aria-hidden="true">›</span><span aria-current="page">${esc(nomPays(c))}</span></nav>
+      <h1>${esc(nomPays(c))}</h1><p>Les recettes de la famille qui viennent de là-bas.</p>
+    </div></section>` + vueListe({ cle: "pays:" + c, indication: `Chercher parmi les recettes de ce pays…` });
+  brancherListe({ origineFixe: c });
 }
 
 // ---------------------------------------------------------------------
@@ -391,8 +424,9 @@ function remplirListe() {
     $("#reessayer")?.addEventListener("click", async () => { await recharger(); router({ defiler: false }); });
     return;
   }
-  const { categorieFixe = "", tagFixe = "" } = optionsListe;
-  const base = recettes.filter((r) => (!categorieFixe || r.category === categorieFixe) && (!tagFixe || aLeTag(r, tagFixe)));
+  const { categorieFixe = "", tagFixe = "", origineFixe = "" } = optionsListe;
+  const base = recettes.filter((r) => (!categorieFixe || r.category === categorieFixe) && (!tagFixe || aLeTag(r, tagFixe))
+    && (!origineFixe || (r.origins || []).includes(origineFixe)));
 
   // Filtres secondaires : les tags présents dans la rubrique, ou les catégories sur une page de tag
   const tagsPresents = tagFixe ? [] : tousLesTags().filter((t) => base.some((r) => aLeTag(r, t)));
@@ -400,7 +434,7 @@ function remplirListe() {
   $("#filtre-tags").innerHTML = tagsPresents.map((t) =>
     `<button type="button" data-t="${esc(t)}" aria-pressed="${normaliser(t) === normaliser(filtreTag)}">${esc(t)}</button>`).join("");
   $("#filtre-tags").hidden = !tagsPresents.length;
-  const catsPresentes = tagFixe ? categoriesUtilisees(base) : [];
+  const catsPresentes = tagFixe || origineFixe ? categoriesUtilisees(base) : [];
   if (filtreCat && !catsPresentes.includes(filtreCat)) filtreCat = "";
   $("#filtre-cats").innerHTML = catsPresentes.map((c) =>
     `<button type="button" data-c="${esc(c)}" aria-pressed="${c === filtreCat}">${esc(pluriel(c))}</button>`).join("");
@@ -423,7 +457,7 @@ function remplirListe() {
   const visibles = base
     .filter((r) => !filtreTag || aLeTag(r, filtreTag))
     .filter((r) => !filtreCat || r.category === filtreCat)
-    .filter((r) => !q || normaliser([r.title, ...(r.ingredients || []), ...(r.tags || []), r.notes].join(" ")).includes(q))
+    .filter((r) => !q || normaliser([r.title, ...(r.ingredients || []), ...(r.tags || []), ...(r.origins || []).map(nomPays), r.notes].join(" ")).includes(q))
     .sort((a, b) => a.title.localeCompare(b.title, "fr"));
   $("#compte").textContent = nbRecettes(visibles.length);
   liste.innerHTML = visibles.length
@@ -458,10 +492,12 @@ function pageRecette(id) {
 
   const aJour = conversionsAJour(r);
   const uniteAffichee = aJour ? unite : "orig";
-  const { ingredients, steps } = contenuSelon(r, uniteAffichee);
   const base = r.serves || 0;
   const n = portions[r.id] ?? base;
-  const facteur = base ? n / base : 1;
+  const langueAffichee = traductionAJour(r) ? langue : "fr";
+  const en = langueAffichee === "en";
+  const aff = contenuPret(r, { unite: uniteAffichee, personnes: n, langue: langueAffichee });
+  const { ingredients, steps } = aff;
   const url = S.urlPhoto(r.photo_path);
   const meta = [r.category, r.prep && `Préparation ${r.prep}`, r.cook && `Cuisson ${r.cook}`].filter(Boolean);
 
@@ -477,39 +513,59 @@ function pageRecette(id) {
       : `<div class="unites"><button type="button" id="convertir">Préparer les mesures françaises et américaines</button></div>`;
   }
 
+  let blocLangue = "";
+  if (traductionAJour(r)) {
+    blocLangue = `<div class="unites" id="langues" role="group" aria-label="Langue"><span>Langue</span>
+      ${[["fr", "Français"], ["en", "English"]].map(([l, nom]) => `<button type="button" data-l="${l}" aria-pressed="${l === langueAffichee}">${nom}</button>`).join("")}
+    </div>`;
+  } else if (traductionsEnCours.has(r.id)) {
+    blocLangue = `<div class="unites"><em>Préparation de la version anglaise…</em></div>`;
+  }
+  const pastilles = [
+    ...(r.origins || []).map((c) => `<a class="tag origine" href="#/origine/${c.toLowerCase()}" title="Recettes : ${esc(nomPays(c))}">${esc(nomPays(c))}</a>`),
+    ...(r.tags || []).map((t) => `<a class="tag" href="#/tag/${slug(t)}" title="Voir toutes les recettes « ${esc(t)} »">${esc(t)}</a>`),
+  ];
+  const galerie = (r.photos || []).map((p) => S.urlPhoto(p)).filter(Boolean);
+
   vue.innerHTML = `
-    <article class="recette bande">
+    <article class="recette bande"${en ? ' lang="en"' : ""}>
       <div class="cadre">
         <nav class="fil" aria-label="Fil d'Ariane"><a href="#/">Accueil</a><span aria-hidden="true">›</span>${r.category
           ? `<a href="#/categorie/${slug(r.category)}">${esc(pluriel(r.category))}</a><span aria-hidden="true">›</span>` : ""}<span aria-current="page">${esc(r.title)}</span></nav>
         ${url ? `<div class="photo-plat"><img src="${esc(url)}" alt="${esc(r.title)}"></div>` : ""}
-        <h1>${esc(r.title)}</h1>
+        <h1>${esc(aff.title)}</h1>
         <div class="meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</div>
-        ${(r.tags || []).length ? `<div class="tags-recette" id="tags-recette">${r.tags.map((t) =>
-          `<a class="tag" href="#/tag/${slug(t)}" title="Voir toutes les recettes « ${esc(t)} »">${esc(t)}</a>`).join("")}</div>` : ""}
+        ${pastilles.length ? `<div class="tags-recette" id="tags-recette">${pastilles.join("")}</div>` : ""}
         ${blocUnites}
+        ${blocLangue}
         <div class="actions-haut">
           ${steps.length ? `<a class="bouton principal" href="#/cuisine/${esc(r.id)}">Mode cuisine</a>` : ""}
           ${ingredients.length ? `<button type="button" id="courses">${estDansListe(r.id) ? "✓ Dans la liste de courses" : "Ajouter aux courses"}</button>` : ""}
         </div>
         <div class="colonnes">
           <section>
-            <h2>Ingrédients</h2>
+            <h2>${en ? "Ingredients" : "Ingrédients"}</h2>
             ${base ? `<div class="portions">
               <button type="button" id="moins" aria-label="Une personne de moins">−</button>
-              <b>${n} pers.</b>
+              <b>${n} ${en ? "servings" : "pers."}</b>
               <button type="button" id="plus" aria-label="Une personne de plus">+</button>
             </div>` : ""}
             <ul class="ingredients">${ingredients.map((l) => estSousTitre(l)
               ? `<li class="sous">${esc(l.replace(/:\s*$/, ""))}</li>`
-              : `<li>${esc(ajusterLigne(l, facteur))}</li>`).join("") || "<li>—</li>"}</ul>
+              : `<li>${esc(l)}</li>`).join("") || "<li>—</li>"}</ul>
           </section>
           <section>
-            <h2>Préparation</h2>
+            <h2>${en ? "Method" : "Préparation"}</h2>
             <ol class="etapes">${steps.map((s) => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
           </section>
         </div>
-        ${r.notes ? `<div class="mot"><h3>${esc(PETIT_MOT)}</h3><p>${esc(r.notes)}</p></div>` : ""}
+        ${aff.notes ? `<div class="mot"><h3>${en ? "A little note" : esc(PETIT_MOT)}</h3><p>${esc(aff.notes)}</p></div>` : ""}
+        ${galerie.length ? `<section class="galerie">
+          <h2>${en ? "Photos" : "En images"}</h2>
+          <div class="defile">${galerie.map((u, k) => `<button type="button" data-g="${k}" aria-label="Agrandir la photo ${k + 1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>
+          <dialog id="visionneuse"><img id="v-img" alt=""><form method="dialog"><button class="principal">Fermer</button></form></dialog>
+        </section>` : ""}
+        <section class="petits-mots" id="petits-mots" hidden></section>
         <div class="actions-recette">
           <button type="button" id="imprimer">Imprimer</button>
           <button type="button" id="copier">Copier le lien</button>
@@ -527,6 +583,21 @@ function pageRecette(id) {
     pageRecette(id);
   });
   $("#convertir")?.addEventListener("click", () => preparerConversions(r));
+  $("#langues")?.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    langue = b.dataset.l;
+    memoire("langue", langue);
+    pageRecette(id);
+  });
+  vue.querySelector(".galerie .defile")?.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-g]");
+    if (!b) return;
+    $("#v-img").src = galerie[Number(b.dataset.g)];
+    $("#visionneuse").showModal();
+  });
+  $("#visionneuse")?.addEventListener("click", (e) => { if (e.target.id === "visionneuse") e.target.close(); });
+  brancherPetitsMots(ctx, r);
   $("#courses")?.addEventListener("click", (e) => {
     const nb = ajouterAuxCourses(r, n, uniteAffichee);
     e.currentTarget.textContent = "✓ Dans la liste de courses";
@@ -550,8 +621,37 @@ function pageRecette(id) {
     } catch (e) { console.error(e); toast("Suppression impossible. Es-tu bien connectée ?"); }
   });
 
-  // Les éditeurs préparent automatiquement les conversions manquantes (une fois par visite).
+  // Les éditeurs préparent automatiquement les conversions manquantes (une fois par visite),
+  // puis la version anglaise (qui traduit aussi les mesures converties).
   if (!aJour && S.editeur && S.iaDisponible && !conversionsTentees.has(r.id)) preparerConversions(r);
+  else if (!traductionAJour(r) && S.editeur && S.iaDisponible && !conversionsEnCours.has(r.id) && !traductionsTentees.has(r.id)) preparerTraduction(r);
+}
+
+async function preparerTraduction(r) {
+  if (traductionsEnCours.has(r.id) || !r.title) return;
+  traductionsTentees.add(r.id);
+  traductionsEnCours.add(r.id);
+  rafraichirRecette(r.id);
+  try {
+    const conv = conversionsAJour(r) ? r.conversions : null;
+    const en = await S.ia("translate", {
+      title: r.title, notes: r.notes || "",
+      orig: { ingredients: r.ingredients || [], steps: r.steps || [] },
+      metric: conv?.metric || null, us: conv?.us || null,
+    });
+    const actuelle = recettes.find((x) => x.id === r.id);
+    const cle = cleTraduction(r);
+    if (!actuelle || cleTraduction(actuelle) !== cle) return; // modifiée entre-temps
+    const translations = { ...(actuelle.translations || {}), en: { ...en, key: cle } };
+    if (await S.majChamps(r.id, { translations })) actuelle.translations = translations;
+  } catch (e) {
+    console.error(e);
+    // Fonction « claude » pas encore mise à jour : on attend en silence.
+    if (!["demo", "action_inconnue"].includes(e?.message)) toast("La version anglaise n'a pas pu être préparée : " + messageIA(e));
+  } finally {
+    traductionsEnCours.delete(r.id);
+    rafraichirRecette(r.id);
+  }
 }
 
 async function preparerConversions(r) {
@@ -624,11 +724,16 @@ function pageEditeur(id) {
   if (id && !existante) return pageRecette(id);
   const r = existante || brouillon || {};
   const depuisImport = !existante && !!brouillon;
+  const photoImportee = depuisImport ? brouillonPhoto : null;
   brouillon = null;
+  brouillonPhoto = null;
   titrePage(existante ? "Modifier" : "Nouvelle recette");
 
-  let photo = null, retirerPhoto = false;
-  const urlPhoto = S.urlPhoto(r.photo_path);
+  let photo = photoImportee, retirerPhoto = false;
+  const urlPhoto = photo ? URL.createObjectURL(photo) : S.urlPhoto(r.photo_path);
+  let origines = nettoyerOrigines(r.origins);
+  let galerieGardee = [...(r.photos || [])];
+  const galerieRetiree = [], galerieAjout = [];
   const cat = CATS.includes(r.category) ? r.category : CATS.includes("Plat") ? "Plat" : CATS[0];
 
   vue.innerHTML = `
@@ -653,6 +758,13 @@ function pageEditeur(id) {
             <input type="text" id="f-tag" placeholder="Nouveau tag, ex. Couscous" aria-label="Nouveau tag" enterkeyhint="done">
             <button type="button" class="discret-btn" id="ajouter-tag">Ajouter</button>
           </div>
+          <label for="f-pays">Pays d'origine <small>— facultatif, pour la carte « Recettes du monde »</small></label>
+          <div class="choix-tags" id="origines"></div>
+          <div class="ajout-tag">
+            <input type="text" id="f-pays" list="liste-pays" placeholder="Ex. Maroc" aria-label="Ajouter un pays d'origine" autocomplete="off">
+            <button type="button" class="discret-btn" id="ajouter-pays">Ajouter</button>
+          </div>
+          <datalist id="liste-pays">${PAYS.map((x) => `<option value="${esc(x.n)}"></option>`).join("")}</datalist>
           <label for="f-ingr">Ingrédients <small>— un par ligne, avec les mesures que tu veux (g, cups…) ; une ligne qui finit par « : » fait un sous-titre</small></label>
           <textarea id="f-ingr" rows="8" placeholder="Pour la pâte :&#10;250 g de farine&#10;1 cup de lait&#10;2 œufs">${esc((r.ingredients || []).join("\n"))}</textarea>
           <label for="f-etapes">Étapes <small>— une par ligne</small></label>
@@ -664,6 +776,9 @@ function pageEditeur(id) {
           <div class="apercu" id="apercu">
             ${urlPhoto ? `<img src="${esc(urlPhoto)}" alt=""><button type="button" class="discret-btn" id="retirer">Retirer la photo</button>` : ""}
           </div>
+          <label for="f-galerie">Autres photos <small>— étapes, présentation, souvenirs (plusieurs possibles)</small></label>
+          <input type="file" id="f-galerie" accept="image/*" multiple>
+          <div class="apercu galerie-edition" id="galerie"></div>
           <p class="erreur" id="erreur" hidden></p>
           <div class="pied-form">
             <a class="bouton discret-btn" href="${existante ? `#/recette/${esc(r.id)}` : "#/"}">Annuler</a>
@@ -675,6 +790,57 @@ function pageEditeur(id) {
 
   modifie = depuisImport;
   const form = $("#form");
+
+  // Pays d'origine
+  const dessinerOrigines = () => {
+    $("#origines").innerHTML = origines.map((c) =>
+      `<button type="button" aria-pressed="true" data-c="${c}" aria-label="Retirer ${esc(nomPays(c))}">${esc(nomPays(c))} ✕</button>`).join("")
+      || `<span class="discret">Aucun pour l'instant.</span>`;
+  };
+  const ajouterPays = (silencieux = false) => {
+    const v = normaliser($("#f-pays").value.trim());
+    if (!v) return;
+    const trouve = PAYS.find((x) => normaliser(x.n) === v) || PAYS.filter((x) => normaliser(x.n).startsWith(v)).at(0)
+      || (/^[a-z]{2}$/.test(v) && PAYS.find((x) => x.c === v.toUpperCase()));
+    if (!trouve) { if (silencieux !== true) toast("Pays introuvable : choisis-le dans la liste."); return; }
+    origines = nettoyerOrigines([...origines, trouve.c]);
+    $("#f-pays").value = "";
+    modifie = true;
+    dessinerOrigines();
+  };
+  dessinerOrigines();
+  $("#ajouter-pays").addEventListener("click", () => ajouterPays());
+  $("#f-pays").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ajouterPays(); } });
+  $("#f-pays").addEventListener("change", () => ajouterPays(true));
+  $("#origines").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-c]");
+    if (b) { origines = origines.filter((c) => c !== b.dataset.c); modifie = true; dessinerOrigines(); }
+  });
+
+  // Galerie
+  const dessinerGalerie = () => {
+    $("#galerie").innerHTML = [
+      ...galerieGardee.map((p) => `<figure><img src="${esc(S.urlPhoto(p))}" alt=""><button type="button" class="discret-btn" data-retirer-g="${esc(p)}">Retirer</button></figure>`),
+      ...galerieAjout.map((b, k) => `<figure><img src="${URL.createObjectURL(b)}" alt=""><button type="button" class="discret-btn" data-retirer-n="${k}">Retirer</button></figure>`),
+    ].join("");
+  };
+  dessinerGalerie();
+  $("#f-galerie").addEventListener("change", async (e) => {
+    try {
+      for (const f of [...e.target.files].slice(0, 12)) galerieAjout.push(await versJpeg(f));
+      modifie = true;
+      dessinerGalerie();
+    } catch (err) { toast(err.message); }
+    e.target.value = "";
+  });
+  $("#galerie").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.retirerG) { galerieGardee = galerieGardee.filter((p) => p !== b.dataset.retirerG); galerieRetiree.push(b.dataset.retirerG); }
+    else galerieAjout.splice(Number(b.dataset.retirerN), 1);
+    modifie = true;
+    dessinerGalerie();
+  });
 
   // Tags : ceux de config.js et ceux déjà utilisés, plus ceux de la recette
   let tagsCoches = nettoyerTags(r.tags || []);
@@ -737,7 +903,10 @@ function pageEditeur(id) {
       steps: lignes($("#f-etapes").value),
       notes: $("#f-mot").value.trim(),
       tags: nettoyerTags([...tagsCoches, ...$("#f-tag").value.split(",")]),
+      origins: origines,
+      photos: galerieGardee,
       photo_path: existante?.photo_path || null,
+      translations: existante?.translations || null,
     };
     // On garde les conversions si les ingrédients et les étapes n'ont pas bougé.
     nouvelle.conversions = existante?.conversions?.key === empreinte(nouvelle) ? existante.conversions : null;
@@ -746,11 +915,12 @@ function pageEditeur(id) {
     bouton.disabled = true;
     bouton.textContent = "Enregistrement…";
     try {
-      const enregistree = await S.enregistrer(nouvelle, { photo, retirerPhoto });
+      const enregistree = await S.enregistrer(nouvelle, { photo, retirerPhoto, photosAjout: galerieAjout, photosRetirees: galerieRetiree });
       const i = recettes.findIndex((x) => x.id === enregistree.id);
       if (i < 0) recettes.push(enregistree); else recettes[i] = enregistree;
       modifie = false;
       conversionsTentees.delete(enregistree.id);
+      traductionsTentees.delete(enregistree.id);
       toast("Recette enregistrée.");
       location.hash = "#/recette/" + enregistree.id;
     } catch (err) {
@@ -777,7 +947,7 @@ function pageImport() {
       <div class="cadre">
         <a class="lien" href="#/">← Retour</a>
         <h1>Importer une recette</h1>
-        <p class="aide">Prends en photo une fiche, une page du carnet ou d'un livre, ou colle le texte d'une recette. Tout se remplit automatiquement, puis tu relis avant d'enregistrer. Les mesures sont gardées telles qu'écrites.</p>
+        <p class="aide">Prends en photo une fiche, une page du carnet ou d'un livre, donne l'adresse d'une recette trouvée sur internet, ou colle son texte. Tout se remplit automatiquement, puis tu relis avant d'enregistrer. Les mesures sont gardées telles qu'écrites.</p>
         ${S.iaDisponible ? "" : `<p class="erreur">En mode démo, l'import n'est pas disponible : il fonctionnera une fois le site en ligne.</p>`}
         <form id="form-import">
           <div class="depot" id="depot">
@@ -785,6 +955,8 @@ function pageImport() {
             <input type="file" id="i-photos" accept="image/*" multiple aria-label="Photos de la recette">
             <div class="apercu miniatures" id="miniatures"></div>
           </div>
+          <label for="i-lien">ou adresse d'une page de recette</label>
+          <input type="text" id="i-lien" inputmode="url" placeholder="https://… (site de cuisine, blog)" autocomplete="off">
           <label for="i-texte">ou texte collé</label>
           <textarea id="i-texte" rows="7" placeholder="Colle ici une recette copiée d'un mail, d'un message ou d'un site…"></textarea>
           <p class="attente" id="attente" hidden>Lecture de la recette… (10 à 30 secondes)</p>
@@ -812,13 +984,24 @@ function pageImport() {
   $("#form-import").addEventListener("submit", async (e) => {
     e.preventDefault();
     const texte = $("#i-texte").value.trim();
-    if (!texte && !fichiers.length) { toast("Ajoute une photo ou colle un texte."); return; }
+    const lien = $("#i-lien").value.trim();
+    if (!texte && !fichiers.length && !lien) { toast("Ajoute une photo, une adresse ou un texte."); return; }
     const bouton = $("#lire");
     bouton.disabled = true;
     $("#attente").hidden = false;
     try {
-      const images = await Promise.all(fichiers.map(async (b) => ({ media_type: "image/jpeg", data: (await enDataUrl(b)).split(",")[1] })));
-      const lue = await S.ia("import", { text: texte, images, categories: CATS, tags: tousLesTags() });
+      let lue;
+      if (lien && !texte && !fichiers.length) {
+        lue = await S.ia("url", { url: lien, categories: CATS, tags: tousLesTags() });
+        if (lue.photo?.data) {
+          try { brouillonPhoto = await versJpeg(await (await fetch(`data:${lue.photo.media_type};base64,${lue.photo.data}`)).blob()); }
+          catch { brouillonPhoto = null; }
+        }
+        if (lue.source) lue.notes = [lue.notes, `Source : ${lue.source}`].filter(Boolean).join("\n");
+      } else {
+        const images = await Promise.all(fichiers.map(async (b) => ({ media_type: "image/jpeg", data: (await enDataUrl(b)).split(",")[1] })));
+        lue = await S.ia("import", { text: [lien && `Page d'origine : ${lien}`, texte].filter(Boolean).join("\n\n"), images, categories: CATS, tags: tousLesTags() });
+      }
       brouillon = normaliserRecette(lue, CATS);
       location.hash = "#/nouvelle";
     } catch (err) {
@@ -967,14 +1150,19 @@ function pageSauvegarde() {
     b.textContent = "Préparation…";
     try {
       const triees = [...recettes].sort((a, c) => a.title.localeCompare(c.title, "fr"));
-      const photos = {};
+      const enData = async (chemin) => {
+        const url = S.urlPhoto(chemin);
+        if (!url) return "";
+        try { return url.startsWith("data:") ? url : await enDataUrl(await (await fetch(url)).blob()); }
+        catch { return ""; /* photo inaccessible : on continue sans */ }
+      };
+      const photos = {}, galeries = {}, mots = {};
       for (const r of triees) {
-        const url = S.urlPhoto(r.photo_path);
-        if (!url) continue;
-        try { photos[r.id] = url.startsWith("data:") ? url : await enDataUrl(await (await fetch(url)).blob()); }
-        catch { /* photo inaccessible : on continue sans */ }
+        photos[r.id] = await enData(r.photo_path);
+        galeries[r.id] = (await Promise.all((r.photos || []).map(enData))).filter(Boolean);
       }
-      const html = sauvegardeHtml(triees, photos, CONFIG);
+      for (const m of await S.tousLesMots()) (mots[m.recipe_id] ||= []).push(m);
+      const html = sauvegardeHtml(triees, photos, CONFIG, { galeries, mots, nomsPays: NOMS_PAYS });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
       a.download = `${CONFIG.nom.replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-") || "recettes"}-${jourLocal()}.html`;
@@ -1012,12 +1200,19 @@ function pageSauvegarde() {
     barre.hidden = false;
     barre.max = aImporter.length;
     let ok = 0, echecs = 0;
-    for (const [i, { recette, photo }] of aImporter.entries()) {
+    for (const [i, { recette, photo, galerie }] of aImporter.entries()) {
       try {
         const r = normaliserRecette(recette, CATS);
         if (recette.conversions?.key === empreinte(r)) r.conversions = recette.conversions;
-        const blob = photo ? await versJpeg(await (await fetch(photo)).blob()) : null;
-        recettes.push(await S.enregistrer(r, { photo: blob }));
+        if (recette.translations) r.translations = recette.translations;
+        const enBlob = async (u) => versJpeg(await (await fetch(u)).blob());
+        const blob = photo ? await enBlob(photo) : null;
+        const photosAjout = await Promise.all((galerie || []).map(enBlob));
+        const enregistree = await S.enregistrer(r, { photo: blob, photosAjout });
+        recettes.push(enregistree);
+        for (const m of recette.mots || []) {
+          try { await S.ajouterMot({ recipe_id: enregistree.id, author: m.author, body: m.body }); } catch { /* petits mots pas encore installés */ }
+        }
         ok++;
       } catch (err) { console.error(err); echecs++; }
       barre.value = i + 1;
@@ -1056,12 +1251,17 @@ async function demarrer() {
     if (!modifie) router({ defiler: false });
   });
 
+  try {
+    PAYS = await (await fetch("data/pays.json")).json();
+    for (const x of PAYS) NOMS_PAYS[x.c] = x.n;
+  } catch { /* sans la liste, les codes pays s'affichent tels quels */ }
+
   majNavigation();
   router();
   await recharger();
   // Les pages qui affichent des recettes se mettent à jour une fois la liste chargée.
   if (/^#\/?$/.test(location.hash || "#/")) { remplirTuiles(); remplirListe(); majRubriques(); }
-  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag|cuisine|courses|hasard|frigo)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
+  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag|cuisine|courses|hasard|frigo|monde|origine)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
   else majRubriques();
 }
 

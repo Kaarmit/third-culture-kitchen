@@ -116,8 +116,22 @@ export function normaliserRecette(x, categories = []) {
     steps: tab(x.steps),
     notes: String(x.notes ?? "").trim(),
     tags: nettoyerTags(x.tags || []),
+    origins: nettoyerOrigines(x.origins),
   };
 }
+
+/** Codes pays ISO à deux lettres (MA, FR, US…), sans doublons. */
+export function nettoyerOrigines(v) {
+  return [...new Set((Array.isArray(v) ? v : []).map((c) => String(c ?? "").trim().toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c)))].slice(0, 6);
+}
+
+// ---------------------------------------------------------------------
+// Version anglaise, mise en cache dans la recette comme les conversions
+// ---------------------------------------------------------------------
+export const cleTraduction = (r) =>
+  hachage(JSON.stringify([r.title, r.notes || "", r.ingredients || [], r.steps || [], conversionsAJour(r) ? r.conversions.key : ""]));
+
+export const traductionAJour = (r) => !!(r.translations?.en && r.translations.en.key === cleTraduction(r) && r.translations.en.orig);
 
 // ---------------------------------------------------------------------
 // Sauvegarde : un fichier HTML lisible partout, données incluses
@@ -126,19 +140,28 @@ export function jourLocal(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** photos : { [id]: "data:image/jpeg;base64,..." } */
-export function sauvegardeHtml(recettes, photos, config) {
+/**
+ * photos : { [id]: "data:image/jpeg;base64,..." }
+ * extras : { galeries: { [id]: [dataUrl] }, mots: { [id]: [{ author, body, created_at }] }, nomsPays: { MA: "Maroc" } }
+ */
+export function sauvegardeHtml(recettes, photos, config, { galeries = {}, mots = {}, nomsPays = {} } = {}) {
   const nom = esc(config.nom);
   const articles = recettes.map((r) => {
     const meta = [r.category, r.serves && `Pour ${r.serves} pers.`, r.prep && `Préparation ${r.prep}`, r.cook && `Cuisson ${r.cook}`].filter(Boolean).join(" · ");
     const img = photos[r.id] && /^data:image\/(jpeg|png|webp);base64,/.test(photos[r.id]) ? `<img src="${photos[r.id]}" alt="">` : "";
     const tags = (r.tags || []).length ? `<p class="m">${esc(r.tags.join(" · "))}</p>` : "";
-    return `<article><h2>${esc(r.title)}</h2><p class="m">${esc(meta)}</p>${tags}${img}` +
+    const origines = (r.origins || []).length ? `<p class="m">Origine : ${esc(r.origins.map((c) => nomsPays[c] || c).join(", "))}</p>` : "";
+    const galerie = (galeries[r.id] || []).filter((u) => /^data:image\/(jpeg|png|webp);base64,/.test(u)).map((u) => `<img class="galerie" src="${u}" alt="">`).join("");
+    const lesMots = (mots[r.id] || []).length ? `<h3>Les petits mots de la famille</h3><ul>${mots[r.id].map((m) => `<li><b>${esc(m.author)}</b> : ${esc(m.body)}</li>`).join("")}</ul>` : "";
+    return `<article><h2>${esc(r.title)}</h2><p class="m">${esc(meta)}</p>${tags}${origines}${img}` +
       `<h3>Ingrédients</h3><ul>${(r.ingredients || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` +
       `<h3>Préparation</h3><ol>${(r.steps || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>` +
-      (r.notes ? `<h3>${esc(config.titrePetitMot)}</h3><p>${esc(r.notes)}</p>` : "") + `</article>`;
+      (r.notes ? `<h3>${esc(config.titrePetitMot)}</h3><p>${esc(r.notes)}</p>` : "") + galerie + lesMots + `</article>`;
   }).join("\n");
-  const donnees = JSON.stringify(recettes.map((r) => ({ id: r.id, ...normaliserRecette(r), conversions: r.conversions ?? null })))
+  const donnees = JSON.stringify(recettes.map((r) => ({
+    id: r.id, ...normaliserRecette(r), conversions: r.conversions ?? null, translations: r.translations ?? null,
+    mots: (mots[r.id] || []).map(({ author, body, created_at }) => ({ author, body, created_at })),
+  })))
     .replace(/</g, "\\u003c");
   const quand = new Date().toLocaleDateString("fr-FR");
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nom} — sauvegarde du ${quand}</title>` +
@@ -157,8 +180,9 @@ export function lireSauvegarde(html, DOMParserClass = globalThis.DOMParser) {
   // Les photos sont dans les <article>, dans le même ordre que les données.
   const articles = [...doc.querySelectorAll("article")];
   return donnees.map((r, i) => {
-    const img = articles[i]?.querySelector("img")?.getAttribute("src") || "";
-    return { recette: r, photo: /^data:image\//.test(img) ? img : "" };
+    const img = articles[i]?.querySelector("img:not(.galerie)")?.getAttribute("src") || "";
+    const galerie = [...(articles[i]?.querySelectorAll("img.galerie") || [])].map((x) => x.getAttribute("src")).filter((u) => /^data:image\//.test(u || ""));
+    return { recette: r, photo: /^data:image\//.test(img) ? img : "", galerie };
   });
 }
 
@@ -166,10 +190,19 @@ export function lireSauvegarde(html, DOMParserClass = globalThis.DOMParser) {
 // Affichage : unité choisie + nombre de personnes, en un seul endroit
 // (utilisé par la page recette, le mode cuisine, les courses et le livre)
 // ---------------------------------------------------------------------
-export function contenuPret(r, { unite = "orig", personnes = 0 } = {}) {
-  const { ingredients, steps } = contenuSelon(r, unite);
+export function contenuPret(r, { unite = "orig", personnes = 0, langue = "fr" } = {}) {
+  let { ingredients, steps } = contenuSelon(r, unite);
+  let title = r.title, notes = r.notes || "";
+  if (langue === "en" && traductionAJour(r)) {
+    const en = r.translations.en;
+    const variante = (unite !== "orig" && conversionsAJour(r) && en[unite]) || en.orig;
+    ({ ingredients, steps } = variante);
+    title = en.title || title;
+    notes = en.notes ?? notes;
+  }
   const facteur = r.serves && personnes ? personnes / r.serves : 1;
   return {
+    title, notes,
     ingredients: ingredients.map((l) => (estSousTitre(l) ? l : ajusterLigne(l, facteur))),
     steps,
     facteur,

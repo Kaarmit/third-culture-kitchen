@@ -123,7 +123,7 @@ export function pageCuisine(ctx, id) {
   const r = ctx.recettes.find((x) => x.id === id);
   if (!r) { location.hash = "#/"; return; }
   ctx.titrePage(`En cuisine : ${r.title}`);
-  const { ingredients, steps } = contenuPret(r, { unite: ctx.uniteDe(r), personnes: ctx.portionsDe(r) });
+  const { ingredients, steps } = contenuPret(r, { unite: ctx.uniteDe(r), personnes: ctx.portionsDe(r), langue: ctx.langueDe(r) });
   const cochees = (coches[id] ||= new Set());
   let i = Math.min(position[id] ?? 0, Math.max(0, steps.length - 1));
 
