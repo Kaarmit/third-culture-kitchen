@@ -59,7 +59,7 @@ async function askClaude(prompt: string, images: Img[] = []) {
   if (!r.ok) {
     const detail = await r.text();
     console.error("Erreur API Anthropic", r.status, detail);
-    throw new Error(r.status === 429 ? "trop_de_demandes" : "erreur_claude");
+    throw new Error(r.status === 429 ? "trop_de_demandes" : r.status === 401 || r.status === 403 ? "cle_invalide" : "erreur_claude");
   }
   const data = await r.json();
   const text: string = (data.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
@@ -163,6 +163,6 @@ Deno.serve(async (req) => {
   } catch (e) {
     const code = e instanceof Error ? e.message : "erreur";
     console.error(code);
-    return reply({ error: code }, code === "trop_de_demandes" ? 429 : 500);
+    return reply({ error: code }, code === "trop_de_demandes" ? 429 : code === "cle_invalide" ? 502 : 500);
   }
 });

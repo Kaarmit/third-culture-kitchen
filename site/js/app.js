@@ -61,6 +61,7 @@ function messageIA(e) {
     trop_de_demandes: "Trop de demandes d'un coup, réessaie dans une minute.",
     non_autorise: "Ce compte n'a pas le droit d'utiliser l'import. Vérifie qu'il est bien dans la liste des éditeurs.",
     cle_manquante: "La clé Anthropic n'est pas encore configurée sur Supabase (voir le guide).",
+    cle_invalide: "La clé Anthropic n'est plus valide (expirée ou supprimée). Il faut en mettre une nouvelle dans Supabase.",
     reponse_illisible: "Je n'ai pas réussi à lire cette recette. Essaie une photo plus nette ou plus proche.",
     rien_a_lire: "Ajoute une photo ou colle un texte.",
     fonction_absente: "La fonction « claude » n'est pas encore installée sur Supabase (étape 2 du guide).",
