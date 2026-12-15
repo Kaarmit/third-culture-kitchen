@@ -66,7 +66,7 @@ export default {
   // ----- Connexion à Supabase (Project Settings > API) ----------------
   // Laisse vide pour essayer le site en « mode démo » sur ton ordinateur.
   supabase: {
-    url: "",   // ex. "https://abcdefghijkl.supabase.co"
-    cle: "",   // la clé « anon » / « publishable » (elle peut être publique)
+    url: "https://iddxfdsegrdyyvrinjsa.supabase.co",
+    cle: "sb_publishable_tnZkLUK3ng-ZCGLMFWjRhg_RhYA-hyR",   // clé publique, faite pour être visible
   },
 };
