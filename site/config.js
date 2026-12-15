@@ -15,6 +15,16 @@ export default {
   // ----- Catégories (dans l'ordre d'affichage) -------------------------
   categories: ["Apéritif", "Entrée", "Soupe", "Plat", "Accompagnement", "Dessert", "Pâtisserie", "Sauce", "Boisson", "Autre"],
 
+  // ----- Tags proposés -------------------------------------------------
+  // Apparaissent comme boutons à cocher dans le formulaire. On peut aussi
+  // écrire un tag nouveau directement sur une recette.
+  tags: [
+    "Végétarien", "Végan", "Sans gluten", "Sans lactose",
+    "Viande", "Bœuf", "Veau", "Agneau", "Poulet", "Poisson", "Fruits de mer",
+    "Salade", "Légumes", "Pâtes", "Riz", "Œufs",
+    "Épicé", "Rapide", "Petit budget", "Pour les fêtes", "Se prépare à l'avance",
+  ],
+
   // ----- Couleurs ------------------------------------------------------
   // Codes couleur au format #rrggbb. Un sélecteur en ligne aide à les
   // trouver : cherche « color picker » sur le web.

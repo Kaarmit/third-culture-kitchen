@@ -7,18 +7,29 @@ import CONFIG from "../config.js";
 import { creerStockage } from "./stockage.js";
 import {
   esc, normaliser, lignes, estSousTitre, ajusterLigne, empreinte, conversionsAJour,
-  contenuSelon, normaliserRecette, jourLocal, sauvegardeHtml, lireSauvegarde,
+  contenuSelon, normaliserRecette, jourLocal, sauvegardeHtml, lireSauvegarde, nettoyerTags, aLeTag,
 } from "./recettes.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const vue = $("#vue");
 const CATS = CONFIG.categories?.length ? CONFIG.categories : ["Plat", "Dessert", "Autre"];
 const PETIT_MOT = CONFIG.titrePetitMot || "Le petit mot";
+const TAGS = nettoyerTags(CONFIG.tags || [], Infinity);
+
+/** Tous les tags connus : ceux de config.js d'abord, puis ceux écrits sur les recettes. */
+function tousLesTags() {
+  const autres = nettoyerTags(recettes.flatMap((r) => r.tags || []), Infinity)
+    .filter((t) => !TAGS.some((c) => normaliser(c) === normaliser(t)))
+    .sort((a, b) => a.localeCompare(b, "fr"));
+  return [...TAGS, ...autres];
+}
 
 let S = null;                 // stockage (Supabase ou démo)
 let recettes = [];
 let charge = false, erreurChargement = null;
-let recherche = "", categorie = "";
+let recherche = "";
+let listeCourante = "", filtreTag = "", filtreCat = "", optionsListe = {};
+let rubriqueActive = "";      // catégorie mise en avant dans le menu
 let unite = memoire("unite") || "orig";
 const portions = {};          // id → nombre de personnes choisi
 let brouillon = null;         // recette lue par Claude, en attente de relecture
@@ -97,6 +108,8 @@ function majNavigation() {
 // ---------------------------------------------------------------------
 const ROUTES = [
   [/^#\/?$/, () => accueil()],
+  [/^#\/categorie\/([\w-]+)$/, (sl) => pageCategorie(sl)],
+  [/^#\/tag\/([\w-]+)$/, (sl) => pageTag(sl)],
   [/^#\/recette\/([\w-]+)$/, (id) => pageRecette(id)],
   [/^#\/nouvelle$/, () => pageEditeur(null)],
   [/^#\/modifier\/([\w-]+)$/, (id) => pageEditeur(id)],
@@ -113,11 +126,11 @@ function router({ defiler = true } = {}) {
   const h = location.hash || "#/";
   if (defiler) window.scrollTo(0, 0);
   if (CONFIG.siteprive && !S.connecte && !/^#\/(connexion|mot-de-passe)$/.test(h)) return pageConnexion("Connecte-toi pour voir les recettes.");
-  for (const [motif, page] of ROUTES) {
-    const m = h.match(motif);
-    if (m) return page(...m.slice(1));
-  }
-  accueil();
+  rubriqueActive = "";
+  const route = ROUTES.find(([motif]) => motif.test(h));
+  if (route) route[1](...h.match(route[0]).slice(1));
+  else accueil();
+  majRubriques();
 }
 
 window.addEventListener("hashchange", () => {
@@ -189,6 +202,33 @@ const COCOTTE = `
   </g>
 </svg>`;
 
+// ----- Rubriques : catégories et tags -----
+const slug = (t) => normaliser(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "autre";
+const pluriel = (t) => (/[sxz]$/i.test(t) ? t : t + "s");
+const nbRecettes = (n) => `${n} recette${n > 1 ? "s" : ""}`;
+
+/** Catégories qui ont au moins une recette, dans l'ordre de config.js. */
+function categoriesUtilisees(liste = recettes) {
+  const autres = [...new Set(liste.map((r) => r.category))].filter((c) => c && !CATS.includes(c)).sort((a, b) => a.localeCompare(b, "fr"));
+  return [...CATS, ...autres].filter((c) => liste.some((r) => r.category === c));
+}
+const trouverCategorie = (sl) => [...CATS, ...recettes.map((r) => r.category)].find((c) => c && slug(c) === sl);
+const trouverTag = (sl) => tousLesTags().find((t) => slug(t) === sl);
+
+/** Barre de rubriques sous le titre du site, sur toutes les pages. */
+function majRubriques() {
+  const nav = $("#rubriques");
+  const cats = charge ? categoriesUtilisees() : [];
+  nav.hidden = !cats.length;
+  nav.innerHTML = [["", "Toutes"], ...cats.map((c) => [slug(c), pluriel(c)])].map(([sl, nom]) =>
+    `<a href="${sl ? `#/categorie/${sl}` : "#/"}"${sl === rubriqueActive && (sl || /^#\/?$/.test(location.hash || "#/")) ? ' aria-current="page"' : ""}>${esc(nom)}</a>`).join("");
+  const actif = nav.querySelector("[aria-current]");
+  if (actif) nav.scrollLeft = actif.offsetLeft - nav.clientWidth / 2 + actif.clientWidth / 2;
+}
+
+// ---------------------------------------------------------------------
+// Accueil
+// ---------------------------------------------------------------------
 function accueil() {
   titrePage("");
   const ed = S.editeur;
@@ -206,23 +246,100 @@ function accueil() {
         ${COCOTTE}
       </div>
     </section>
+    <section class="bande par-categorie" id="par-categorie" hidden>
+      <div class="cadre">
+        <h2 class="titre-section">Par catégorie</h2>
+        <div class="tuiles" id="tuiles"></div>
+      </div>
+    </section>
+    ${vueListe({ cle: "accueil", titre: "Toutes les recettes", indication: "Chercher une recette, un ingrédient, un tag…" })}`;
+  remplirTuiles();
+  brancherListe({});
+  if (scrollAccueil) { window.scrollTo(0, scrollAccueil); scrollAccueil = 0; }
+}
+
+function remplirTuiles() {
+  const section = $("#par-categorie");
+  if (!section) return;
+  const cats = charge ? categoriesUtilisees() : [];
+  section.hidden = cats.length < 2;
+  $("#tuiles").innerHTML = cats.map((c) => {
+    const liste = recettes.filter((r) => r.category === c);
+    const url = S.urlPhoto(liste.find((r) => r.photo_path)?.photo_path);
+    return `<a class="tuile" href="#/categorie/${slug(c)}">
+      ${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : ""}
+      <span class="nom">${esc(pluriel(c))}</span><span class="nb">${nbRecettes(liste.length)}</span>
+    </a>`;
+  }).join("");
+}
+
+// ---------------------------------------------------------------------
+// Page d'une catégorie (« Plats ») et page d'un tag (« Végétarien »)
+// ---------------------------------------------------------------------
+function enteteRubrique(nom, sousTitre) {
+  return `<section class="entete-rubrique bande"><div class="cadre">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="#/">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">${esc(nom)}</span></nav>
+    <h1>${esc(nom)}</h1>${sousTitre ? `<p>${esc(sousTitre)}</p>` : ""}
+  </div></section>`;
+}
+
+function introuvable(quoi) {
+  vue.innerHTML = `<section class="bande"><div class="cadre"><h1>${esc(quoi)} introuvable</h1><p>Cette page n'existe pas ou plus.</p><a class="bouton" href="#/">Toutes les recettes</a></div></section>`;
+}
+
+function pageCategorie(sl) {
+  if (pasEncoreCharge()) return;
+  const c = trouverCategorie(sl);
+  if (!c) return introuvable("Catégorie");
+  rubriqueActive = slug(c);
+  titrePage(pluriel(c));
+  vue.innerHTML = enteteRubrique(pluriel(c), "") +
+    vueListe({ cle: "cat:" + c, indication: `Chercher dans les ${pluriel(c).toLowerCase()}…` });
+  brancherListe({ categorieFixe: c });
+}
+
+function pageTag(sl) {
+  if (pasEncoreCharge()) return;
+  const t = trouverTag(sl);
+  if (!t) return introuvable("Tag");
+  titrePage(t);
+  vue.innerHTML = enteteRubrique(t, "Toutes les recettes avec ce tag, toutes catégories confondues.") +
+    vueListe({ cle: "tag:" + t, indication: `Chercher parmi « ${t} »…` });
+  brancherListe({ tagFixe: t });
+}
+
+// ---------------------------------------------------------------------
+// Liste de recettes (accueil, catégorie, tag) : recherche + filtres + cartes
+// ---------------------------------------------------------------------
+function vueListe({ cle, titre = "", indication }) {
+  if (cle !== listeCourante) { listeCourante = cle; recherche = ""; filtreTag = ""; filtreCat = ""; }
+  return `
     <section class="outils bande">
       <div class="cadre">
-        <input id="recherche" type="search" placeholder="Chercher une recette ou un ingrédient…" aria-label="Chercher" value="${esc(recherche)}">
+        ${titre ? `<h2 class="titre-section">${esc(titre)}</h2>` : ""}
+        <input id="recherche" type="search" placeholder="${esc(indication)}" aria-label="Chercher" value="${esc(recherche)}">
         <span class="compte" id="compte"></span>
-        <div class="puces" id="puces" role="group" aria-label="Catégories"></div>
+        <div class="puces" id="filtre-cats" role="group" aria-label="Filtrer par catégorie" hidden></div>
+        <div class="puces puces-tags" id="filtre-tags" role="group" aria-label="Filtrer par tag" hidden></div>
       </div>
     </section>
     <section class="bande">
       <div class="cadre" id="liste"></div>
     </section>`;
+}
+
+function brancherListe(options) {
+  optionsListe = options;
   $("#recherche").addEventListener("input", (e) => { recherche = e.target.value; remplirListe(); });
-  $("#puces").addEventListener("click", (e) => {
+  $("#filtre-tags").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (b) { categorie = b.dataset.c; remplirListe(); }
+    if (b) { filtreTag = normaliser(filtreTag) === normaliser(b.dataset.t) ? "" : b.dataset.t; remplirListe(); }
+  });
+  $("#filtre-cats").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { filtreCat = filtreCat === b.dataset.c ? "" : b.dataset.c; remplirListe(); }
   });
   remplirListe();
-  if (scrollAccueil) { window.scrollTo(0, scrollAccueil); scrollAccueil = 0; }
 }
 
 function remplirListe() {
@@ -232,14 +349,23 @@ function remplirListe() {
     liste.innerHTML = erreurChargement
       ? `<p class="erreur">Impossible de charger les recettes pour le moment.</p><button type="button" id="reessayer">Réessayer</button>`
       : `<p class="etat">Chargement des recettes…</p>`;
-    $("#reessayer")?.addEventListener("click", async () => { await recharger(); remplirListe(); });
+    $("#reessayer")?.addEventListener("click", async () => { await recharger(); router({ defiler: false }); });
     return;
   }
-  const utilisees = CATS.filter((c) => recettes.some((r) => r.category === c));
-  if (categorie && !utilisees.includes(categorie)) categorie = "";
-  $("#puces").innerHTML = ["", ...utilisees].map((c) =>
-    `<button type="button" data-c="${esc(c)}" aria-pressed="${c === categorie}">${c ? esc(c) : "Toutes"}</button>`).join("");
-  $("#puces").hidden = utilisees.length < 2;
+  const { categorieFixe = "", tagFixe = "" } = optionsListe;
+  const base = recettes.filter((r) => (!categorieFixe || r.category === categorieFixe) && (!tagFixe || aLeTag(r, tagFixe)));
+
+  // Filtres secondaires : les tags présents dans la rubrique, ou les catégories sur une page de tag
+  const tagsPresents = tagFixe ? [] : tousLesTags().filter((t) => base.some((r) => aLeTag(r, t)));
+  if (filtreTag && !tagsPresents.some((t) => normaliser(t) === normaliser(filtreTag))) filtreTag = "";
+  $("#filtre-tags").innerHTML = tagsPresents.map((t) =>
+    `<button type="button" data-t="${esc(t)}" aria-pressed="${normaliser(t) === normaliser(filtreTag)}">${esc(t)}</button>`).join("");
+  $("#filtre-tags").hidden = !tagsPresents.length;
+  const catsPresentes = tagFixe ? categoriesUtilisees(base) : [];
+  if (filtreCat && !catsPresentes.includes(filtreCat)) filtreCat = "";
+  $("#filtre-cats").innerHTML = catsPresentes.map((c) =>
+    `<button type="button" data-c="${esc(c)}" aria-pressed="${c === filtreCat}">${esc(pluriel(c))}</button>`).join("");
+  $("#filtre-cats").hidden = catsPresentes.length < 2;
 
   if (!recettes.length) {
     $("#compte").textContent = "";
@@ -255,14 +381,15 @@ function remplirListe() {
   }
 
   const q = normaliser(recherche.trim());
-  const visibles = recettes
-    .filter((r) => !categorie || r.category === categorie)
-    .filter((r) => !q || normaliser([r.title, ...(r.ingredients || []), r.notes].join(" ")).includes(q))
+  const visibles = base
+    .filter((r) => !filtreTag || aLeTag(r, filtreTag))
+    .filter((r) => !filtreCat || r.category === filtreCat)
+    .filter((r) => !q || normaliser([r.title, ...(r.ingredients || []), ...(r.tags || []), r.notes].join(" ")).includes(q))
     .sort((a, b) => a.title.localeCompare(b.title, "fr"));
-  $("#compte").textContent = `${visibles.length} recette${visibles.length > 1 ? "s" : ""}`;
+  $("#compte").textContent = nbRecettes(visibles.length);
   liste.innerHTML = visibles.length
     ? `<div class="grille">${visibles.map(carte).join("")}</div>`
-    : `<p>Aucune recette ne correspond à « ${esc(recherche)} ».</p>`;
+    : `<p>Aucune recette ne correspond${recherche.trim() ? ` à « ${esc(recherche)} »` : " à ces filtres"}.</p>`;
 }
 
 function carte(r) {
@@ -271,7 +398,8 @@ function carte(r) {
   const meta = [r.category, temps].filter(Boolean).join(" · ");
   return `<a class="carte" href="#/recette/${esc(r.id)}">
     <div class="vignette">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : `<span>${esc((r.title || "?").charAt(0).toUpperCase())}</span>`}</div>
-    <div class="txt"><h3>${esc(r.title)}</h3><small>${esc(meta)}</small></div>
+    <div class="txt"><h3>${esc(r.title)}</h3><small>${esc(meta)}</small>${(r.tags || []).length
+      ? `<div class="mini-tags">${r.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>
   </a>`;
 }
 
@@ -287,6 +415,7 @@ function pageRecette(id) {
     return;
   }
   titrePage(r.title);
+  if (r.category) rubriqueActive = slug(r.category);
 
   const aJour = conversionsAJour(r);
   const uniteAffichee = aJour ? unite : "orig";
@@ -312,10 +441,13 @@ function pageRecette(id) {
   vue.innerHTML = `
     <article class="recette bande">
       <div class="cadre">
-        <a class="lien" href="#/">← Toutes les recettes</a>
+        <nav class="fil" aria-label="Fil d'Ariane"><a href="#/">Accueil</a><span aria-hidden="true">›</span>${r.category
+          ? `<a href="#/categorie/${slug(r.category)}">${esc(pluriel(r.category))}</a><span aria-hidden="true">›</span>` : ""}<span aria-current="page">${esc(r.title)}</span></nav>
         ${url ? `<div class="photo-plat"><img src="${esc(url)}" alt="${esc(r.title)}"></div>` : ""}
         <h1>${esc(r.title)}</h1>
         <div class="meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</div>
+        ${(r.tags || []).length ? `<div class="tags-recette" id="tags-recette">${r.tags.map((t) =>
+          `<a class="tag" href="#/tag/${slug(t)}" title="Voir toutes les recettes « ${esc(t)} »">${esc(t)}</a>`).join("")}</div>` : ""}
         ${blocUnites}
         <div class="colonnes">
           <section>
@@ -466,6 +598,12 @@ function pageEditeur(id) {
             <div><label for="f-prep">Préparation</label><input type="text" id="f-prep" value="${esc(r.prep || "")}" placeholder="20 min"></div>
             <div><label for="f-cuisson">Cuisson</label><input type="text" id="f-cuisson" value="${esc(r.cook || "")}" placeholder="1 h"></div>
           </div>
+          <label id="l-tags">Tags <small>— touche pour cocher ou décocher ; tu peux aussi en écrire un nouveau</small></label>
+          <div class="choix-tags" id="choix-tags" role="group" aria-labelledby="l-tags"></div>
+          <div class="ajout-tag">
+            <input type="text" id="f-tag" placeholder="Nouveau tag, ex. Couscous" aria-label="Nouveau tag" enterkeyhint="done">
+            <button type="button" class="discret-btn" id="ajouter-tag">Ajouter</button>
+          </div>
           <label for="f-ingr">Ingrédients <small>— un par ligne, avec les mesures que tu veux (g, cups…) ; une ligne qui finit par « : » fait un sous-titre</small></label>
           <textarea id="f-ingr" rows="8" placeholder="Pour la pâte :&#10;250 g de farine&#10;1 cup de lait&#10;2 œufs">${esc((r.ingredients || []).join("\n"))}</textarea>
           <label for="f-etapes">Étapes <small>— une par ligne</small></label>
@@ -488,6 +626,36 @@ function pageEditeur(id) {
 
   modifie = depuisImport;
   const form = $("#form");
+
+  // Tags : ceux de config.js et ceux déjà utilisés, plus ceux de la recette
+  let tagsCoches = nettoyerTags(r.tags || []);
+  let proposes = nettoyerTags([...tousLesTags(), ...tagsCoches], Infinity);
+  const dessinerTags = () => {
+    $("#choix-tags").innerHTML = proposes.map((t) =>
+      `<button type="button" data-t="${esc(t)}" aria-pressed="${tagsCoches.some((c) => normaliser(c) === normaliser(t))}">${esc(t)}</button>`).join("");
+  };
+  dessinerTags();
+  $("#choix-tags").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const t = b.dataset.t;
+    tagsCoches = tagsCoches.some((c) => normaliser(c) === normaliser(t))
+      ? tagsCoches.filter((c) => normaliser(c) !== normaliser(t))
+      : nettoyerTags([...tagsCoches, t]);
+    modifie = true;
+    dessinerTags();
+  });
+  const ajouterTag = () => {
+    const nouveaux = nettoyerTags($("#f-tag").value.split(","));
+    if (!nouveaux.length) return;
+    tagsCoches = nettoyerTags([...tagsCoches, ...nouveaux]);
+    proposes = nettoyerTags([...proposes, ...nouveaux], Infinity);
+    $("#f-tag").value = "";
+    modifie = true;
+    dessinerTags();
+  };
+  $("#ajouter-tag").addEventListener("click", ajouterTag);
+  $("#f-tag").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ajouterTag(); } });
   form.addEventListener("input", () => { modifie = true; });
   $("#retirer")?.addEventListener("click", () => {
     retirerPhoto = true; photo = null; modifie = true;
@@ -519,6 +687,7 @@ function pageEditeur(id) {
       ingredients: lignes($("#f-ingr").value),
       steps: lignes($("#f-etapes").value),
       notes: $("#f-mot").value.trim(),
+      tags: nettoyerTags([...tagsCoches, ...$("#f-tag").value.split(",")]),
       photo_path: existante?.photo_path || null,
     };
     // On garde les conversions si les ingrédients et les étapes n'ont pas bougé.
@@ -600,7 +769,7 @@ function pageImport() {
     $("#attente").hidden = false;
     try {
       const images = await Promise.all(fichiers.map(async (b) => ({ media_type: "image/jpeg", data: (await enDataUrl(b)).split(",")[1] })));
-      const lue = await S.ia("import", { text: texte, images, categories: CATS });
+      const lue = await S.ia("import", { text: texte, images, categories: CATS, tags: tousLesTags() });
       brouillon = normaliserRecette(lue, CATS);
       location.hash = "#/nouvelle";
     } catch (err) {
@@ -841,8 +1010,9 @@ async function demarrer() {
   router();
   await recharger();
   // Les pages qui affichent des recettes se mettent à jour une fois la liste chargée.
-  if (/^#\/?$/.test(location.hash || "#/")) remplirListe();
-  else if (/^#\/(recette|modifier|sauvegarde)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
+  if (/^#\/?$/.test(location.hash || "#/")) { remplirTuiles(); remplirListe(); majRubriques(); }
+  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
+  else majRubriques();
 }
 
 demarrer();

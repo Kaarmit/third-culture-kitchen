@@ -63,14 +63,50 @@ label small { font-weight: 400; color: var(--discret); }
 .entete { border-bottom: 1px solid var(--ligne); padding-block: 10px; position: sticky; top: 0; z-index: 5; background: var(--fond); }
 .entete .cadre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .marque { font: 700 22px/1 var(--police-titres), Georgia, serif; text-decoration: none; color: var(--texte); margin-right: auto; padding: 10px 0; }
-.entete nav { display: flex; gap: 8px; flex-wrap: wrap; }
-.entete nav button, .entete nav .bouton { min-height: 40px; padding: 0 14px; }
+#nav { display: flex; gap: 8px; flex-wrap: wrap; }
+#nav button, #nav .bouton { min-height: 40px; padding: 0 14px; }
 @media (max-width: 560px) {
   .entete .ecrire-long, .entete .importer { display: none; }
   .entete .cadre { flex-wrap: nowrap; }
   .marque { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (min-width: 561px) { .entete .ecrire-court { display: none; } }
+/* Barre des rubriques (catégories) sous le titre */
+.rubriques { max-width: 1240px; margin: 6px auto 0; display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.rubriques::-webkit-scrollbar { display: none; }
+.rubriques a { flex: none; padding: 7px 13px; border-radius: 999px; text-decoration: none; color: var(--texte); font-weight: 500; font-size: 15px; }
+.rubriques a:hover { background: var(--doux); }
+.rubriques a[aria-current] { background: var(--texte); color: var(--fond); }
+.entete { padding-bottom: 8px; }
+
+/* Fil d'Ariane */
+.fil { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; color: var(--discret); margin-bottom: 12px; }
+.fil a { color: var(--accent); text-decoration: none; padding-block: 8px; }
+.fil a:hover { text-decoration: underline; }
+.fil [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
+
+/* En-tête d'une page de catégorie ou de tag */
+.entete-rubrique { background: var(--doux); }
+.entete-rubrique h1 { font-size: clamp(38px, 6vw, 64px); }
+.entete-rubrique p { color: var(--discret); margin: 10px 0 0; }
+
+/* Tuiles « Par catégorie » de l'accueil */
+.titre-section { font-size: clamp(26px, 3.5vw, 34px); flex: 1 1 100%; margin-bottom: 4px; }
+.par-categorie .titre-section { margin-bottom: 16px; }
+.par-categorie { padding-bottom: 0; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+.tuile { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px; background: var(--bandeau); color: var(--texte-bandeau); transition: transform .15s; }
+.tuile:nth-child(3n+2):not(:has(img)) { background: var(--accent); color: var(--texte-accent); }
+.tuile:nth-child(3n):not(:has(img)) { background: var(--doux); color: var(--texte); }
+.tuile:hover { transform: translateY(-3px); }
+.tuile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tuile:has(img) { color: #fff; }
+.tuile:has(img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(0, 0, 0, .7)); }
+.tuile .nom, .tuile .nb { position: relative; z-index: 1; }
+.tuile .nom { font: 700 23px/1.1 var(--police-titres), Georgia, serif; }
+.tuile .nb { font-size: 14px; opacity: .9; margin-top: 2px; }
+.tags-recette a.tag { display: inline-flex; align-items: center; text-decoration: none; border-radius: 999px; }
+
 .bandeau-demo { background: var(--texte); color: var(--fond); text-align: center; font-size: 14px; padding: 8px 16px; }
 
 /* ----- Accueil ----- */
@@ -90,6 +126,20 @@ label small { font-weight: 400; color: var(--discret); }
 .puces { display: flex; gap: 8px; overflow-x: auto; flex: 1 1 100%; padding-bottom: 2px; }
 .puces button { flex: none; min-height: 38px; border-width: 1.5px; border-color: var(--ligne); font-weight: 500; padding: 0 14px; }
 .puces button[aria-pressed=true] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+
+/* Tags : plus discrets que les catégories */
+.puces-tags button { min-height: 34px; font-size: 14px; border-style: dashed; padding: 0 12px; }
+.puces-tags button[aria-pressed=true] { border-style: solid; background: var(--accent); border-color: var(--accent); color: var(--texte-accent); }
+.mini-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mini-tags span { font-size: 13px; color: var(--discret); border: 1px solid var(--ligne); border-radius: 999px; padding: 1px 9px; }
+.tags-recette { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 20px; }
+.tags-recette .tag { min-height: 36px; font-size: 14px; font-weight: 500; border: 1.5px dashed var(--accent); color: var(--accent); padding: 0 14px; }
+.choix-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix-tags button { min-height: 38px; font-size: 15px; font-weight: 500; border-width: 1.5px; border-color: var(--ligne); padding: 0 14px; }
+.choix-tags button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--texte-accent); }
+.choix-tags button[aria-pressed=true]::before { content: "✓"; }
+.ajout-tag { display: flex; gap: 8px; margin-top: 10px; }
+.ajout-tag input { flex: 1; }
 
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
 .carte { display: block; text-decoration: none; color: inherit; border-radius: 18px; overflow: hidden; background: var(--doux); transition: transform .15s; }
@@ -165,7 +215,7 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
 
 /* ----- Impression d'une recette ----- */
 @media print {
-  .entete, .pied, .unites, .actions-recette, .lien, .portions button, .bandeau-demo, #toast { display: none !important; }
+  .entete, .pied, .unites, .actions-recette, .tags-recette, .fil, .lien, .portions button, .bandeau-demo, #toast { display: none !important; }
   :root { --fond: #fff; --texte: #000; --doux: #fff; --bandeau: #f3f3f3; --texte-bandeau: #000; --ligne: #ccc; }
   .bande { padding: 0; }
   .photo-plat img { max-height: 260px; }

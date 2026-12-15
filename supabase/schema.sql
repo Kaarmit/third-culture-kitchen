@@ -41,6 +41,10 @@ create table if not exists public.recipes (
   updated_at   timestamptz not null default now()
 );
 
+-- Tags libres (« Végétarien », « Bœuf », « Rapide »…). Ajoutés en décembre 2026 :
+-- cette ligne les crée aussi sur une base déjà existante.
+alter table public.recipes add column if not exists tags text[] not null default '{}';
+
 create index if not exists recipes_title_idx on public.recipes (lower(title));
 
 -- Met à jour updated_at à chaque modification.

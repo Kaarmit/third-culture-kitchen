@@ -78,6 +78,28 @@ export function contenuSelon(r, unite) {
 }
 
 // ---------------------------------------------------------------------
+// Tags
+// ---------------------------------------------------------------------
+/** Nettoie une liste de tags : espaces, majuscule initiale, doublons ; 12 au plus par recette. */
+export function nettoyerTags(liste, max = 12) {
+  const vus = new Set(), sortie = [];
+  for (const brut of Array.isArray(liste) ? liste : String(liste ?? "").split(",")) {
+    let t = String(brut ?? "").replace(/^#/, "").replace(/\s+/g, " ").trim().slice(0, 30);
+    if (!t) continue;
+    t = t.charAt(0).toLocaleUpperCase("fr") + t.slice(1);
+    const cle = normaliser(t);
+    if (vus.has(cle)) continue;
+    vus.add(cle);
+    sortie.push(t);
+    if (sortie.length >= max) break;
+  }
+  return sortie;
+}
+
+/** La recette porte-t-elle ce tag ? (sans tenir compte des accents ni des majuscules) */
+export const aLeTag = (r, tag) => (r.tags || []).some((t) => normaliser(t) === normaliser(tag));
+
+// ---------------------------------------------------------------------
 // Recettes : forme unique, quelle que soit la provenance
 // ---------------------------------------------------------------------
 /** Accepte une recette du site, ou d'une sauvegarde de l'ancien carnet Claude. */
@@ -93,6 +115,7 @@ export function normaliserRecette(x, categories = []) {
     ingredients: tab(x.ingredients ?? x.ingr),
     steps: tab(x.steps),
     notes: String(x.notes ?? "").trim(),
+    tags: nettoyerTags(x.tags || []),
   };
 }
 
@@ -109,7 +132,8 @@ export function sauvegardeHtml(recettes, photos, config) {
   const articles = recettes.map((r) => {
     const meta = [r.category, r.serves && `Pour ${r.serves} pers.`, r.prep && `Préparation ${r.prep}`, r.cook && `Cuisson ${r.cook}`].filter(Boolean).join(" · ");
     const img = photos[r.id] && /^data:image\/(jpeg|png|webp);base64,/.test(photos[r.id]) ? `<img src="${photos[r.id]}" alt="">` : "";
-    return `<article><h2>${esc(r.title)}</h2><p class="m">${esc(meta)}</p>${img}` +
+    const tags = (r.tags || []).length ? `<p class="m">${esc(r.tags.join(" · "))}</p>` : "";
+    return `<article><h2>${esc(r.title)}</h2><p class="m">${esc(meta)}</p>${tags}${img}` +
       `<h3>Ingrédients</h3><ul>${(r.ingredients || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` +
       `<h3>Préparation</h3><ol>${(r.steps || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>` +
       (r.notes ? `<h3>${esc(config.titrePetitMot)}</h3><p>${esc(r.notes)}</p>` : "") + `</article>`;

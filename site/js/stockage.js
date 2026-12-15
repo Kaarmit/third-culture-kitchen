@@ -73,9 +73,14 @@ async function stockageSupabase(url, cle) {
       } else if (retirerPhoto) { ancienne = photo_path; photo_path = null; }
       const ligne = {
         id, title: r.title, category: r.category, serves: r.serves, prep: r.prep, cook: r.cook,
-        ingredients: r.ingredients, steps: r.steps, notes: r.notes, photo_path, conversions: r.conversions ?? null,
+        ingredients: r.ingredients, steps: r.steps, notes: r.notes, tags: r.tags || [], photo_path, conversions: r.conversions ?? null,
       };
-      const { data, error } = await sb.from("recipes").upsert(ligne).select().single();
+      let { data, error } = await sb.from("recipes").upsert(ligne).select().single();
+      // Base pas encore mise à jour (colonne « tags » absente) : on enregistre sans les tags.
+      if (error?.code === "PGRST204" && /tags/.test(error.message || "")) {
+        const { tags, ...sansTags } = ligne;
+        ({ data, error } = await sb.from("recipes").upsert(sansTags).select().single());
+      }
       echec(error);
       if (ancienne) sb.storage.from("photos").remove([ancienne]).catch(() => {});
       return data;
@@ -174,6 +179,7 @@ const EXEMPLES = [
     ingredients: ["1 ½ cups de farine", "2 tbsp de sucre", "1 tsp de levure chimique", "1 ¼ cups de lait", "1 œuf", "3 tbsp de beurre fondu"],
     steps: ["Mélanger la farine, le sucre et la levure.", "Ajouter le lait, l'œuf et le beurre fondu, fouetter sans trop insister.", "Cuire à la poêle chaude, une petite louche à la fois, jusqu'à ce que des bulles se forment, puis retourner."],
     notes: "Exemple de démonstration, écrit en cups comme une recette américaine.",
+    tags: ["Végétarien", "Rapide"],
     photo_path: null,
     conversions: {
       key: "",
@@ -189,12 +195,13 @@ const EXEMPLES = [
     ingredients: ["Pour le poulet :", "1 poulet de 1,5 kg coupé en morceaux", "2 oignons émincés", "3 gousses d'ail", "1 c. à café de gingembre", "1 c. à café de curcuma", "1 pincée de safran", "Pour finir :", "2 citrons confits", "150 g d'olives violettes", "1 bouquet de coriandre"],
     steps: ["Faire revenir le poulet avec les oignons, l'ail et les épices dans un peu d'huile d'olive.", "Couvrir d'eau à mi-hauteur et laisser mijoter 1 h à couvert.", "Ajouter les citrons confits coupés en quartiers et les olives, cuire encore 15 min.", "Parsemer de coriandre au moment de servir."],
     notes: "Exemple de démonstration. Le jus réduit doit napper la cuillère.",
+    tags: ["Viande", "Poulet", "Pour les fêtes"],
     photo_path: null, conversions: null,
   },
   {
     id: "exemple-3", title: "Soupe de lentilles corail", category: "Soupe", serves: 4, prep: "10 min", cook: "25 min",
     ingredients: ["250 g de lentilles corail", "1 oignon", "2 carottes", "1 l de bouillon de légumes", "20 cl de lait de coco", "1 c. à café de cumin"],
     steps: ["Faire suer l'oignon et les carottes coupés en dés.", "Ajouter les lentilles rincées, le cumin et le bouillon, cuire 20 min.", "Mixer avec le lait de coco, rectifier l'assaisonnement."],
-    notes: "", photo_path: null, conversions: null,
+    notes: "", tags: ["Végétarien", "Végan", "Petit budget"], photo_path: null, conversions: null,
   },
 ];

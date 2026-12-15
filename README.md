@@ -142,6 +142,18 @@ delete from public.editors where email = 'adresse@exemple.fr';
 
 ## Au quotidien
 
+### Navigation
+- **Barre des rubriques** sous le titre : Toutes · Entrées · Plats · Desserts… (seules les catégories qui ont des recettes apparaissent).
+- **Accueil** : tuiles « Par catégorie », puis toutes les recettes avec recherche et filtres par tag.
+- **Page d'une catégorie** (`#/categorie/plat`) : recherche et filtres par tag limités à cette catégorie.
+- **Page d'un tag** (`#/tag/vegetarien`) : toutes les recettes avec ce tag, filtrables par catégorie. On y arrive en touchant un tag sur une recette.
+- **Fil d'Ariane** sur chaque recette : Accueil › Plats › Tajine.
+
+### Tags
+Ta mère coche les tags dans le formulaire (ceux de `config.js`, plus tous ceux déjà utilisés) et peut en écrire de nouveaux. L'import par photo propose aussi des tags. Pour changer la liste proposée : `tags` dans `site/config.js`.
+
+> Base créée avant l'arrivée des tags ? Relance une fois `supabase/schema.sql` dans le SQL Editor (ou seulement : `alter table public.recipes add column if not exists tags text[] not null default '{}';`). Pour que l'import propose des tags, recopie aussi `supabase/functions/claude/index.ts` dans la fonction `claude` et redéploie-la.
+
 ### Changer le nom, les textes, les couleurs, les catégories
 Tout est dans **`site/config.js`**, avec des commentaires. Le plus simple : sur GitHub, ouvre le fichier, clique sur le crayon ✏️, modifie, puis **Commit changes**. Le site se met à jour tout seul en une minute environ.
 

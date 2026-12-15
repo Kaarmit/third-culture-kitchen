@@ -74,13 +74,14 @@ const strings = (v: unknown): string[] =>
 // ---------------------------------------------------------------------
 // Lire une recette
 // ---------------------------------------------------------------------
-async function importRecipe(body: { text?: string; images?: Img[]; categories?: string[] }) {
+async function importRecipe(body: { text?: string; images?: Img[]; categories?: string[]; tags?: string[] }) {
   const text = String(body.text || "").slice(0, 20000);
   const images = (body.images || [])
     .filter((i) => ["image/jpeg", "image/png", "image/webp"].includes(i?.media_type) && typeof i.data === "string")
     .slice(0, 4);
   if (!text && !images.length) throw new Error("rien_a_lire");
   const cats = strings(body.categories).slice(0, 30);
+  const tagsConnus = strings(body.tags).slice(0, 80);
 
   const prompt = `Tu reçois une recette de cuisine${images.length ? " en photo (fiche manuscrite, page de carnet ou de livre)" : ""}${text ? (images.length ? " et en texte" : " en texte") : ""}.
 Retranscris-la fidèlement, sans rien inventer ni ajouter. Garde la langue d'origine pour le titre si c'est un nom de plat (ex. « Pastilla », « Mac and cheese »), mais écris tout le reste en français.
@@ -95,7 +96,8 @@ Réponds UNIQUEMENT avec un objet JSON de cette forme :
  "cook": "temps de cuisson, ou chaîne vide",
  "ingredients": ["un ingrédient par élément ; un sous-titre de partie se termine par ' :'"],
  "steps": ["une étape par élément"],
- "notes": "astuces ou remarques écrites sur la fiche, sinon chaîne vide"}
+ "notes": "astuces ou remarques écrites sur la fiche, sinon chaîne vide",
+ "tags": ["0 à 5 tags courts qui décrivent le plat (régime, ingrédient principal, type de plat…)${tagsConnus.length ? ", choisis de préférence parmi : " + tagsConnus.join(", ") : ""}"]}
 ${text ? "\nTexte de la recette :\n" + text : ""}`;
 
   const r = await askClaude(prompt, images);
@@ -108,6 +110,7 @@ ${text ? "\nTexte de la recette :\n" + text : ""}`;
     ingredients: strings(r.ingredients),
     steps: strings(r.steps),
     notes: String(r.notes || "").trim(),
+    tags: strings(r.tags).map((t) => t.slice(0, 30)).slice(0, 5),
   };
   if (!out.title) throw new Error("reponse_illisible");
   return out;

@@ -69,3 +69,13 @@ test("outils texte", () => {
   assert.equal(esc(`<a href="x">'&'</a>`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;");
   assert.equal(normaliser("Crème Brûlée"), "creme brulee");
 });
+
+test("tags : nettoyage et recherche sans accents", async () => {
+  const { nettoyerTags, aLeTag } = await import("../site/js/recettes.js");
+  assert.deepEqual(nettoyerTags([" végétarien", "#Rapide", "VÉGÉTARIEN", "", "bœuf"]), ["Végétarien", "Rapide", "Bœuf"]);
+  assert.deepEqual(nettoyerTags("salade, viande"), ["Salade", "Viande"]);
+  assert.equal(nettoyerTags(Array.from({ length: 20 }, (_, i) => "t" + i)).length, 12);
+  assert.ok(aLeTag({ tags: ["Végétarien"] }, "vegetarien"));
+  assert.ok(!aLeTag({}, "Viande"));
+  assert.deepEqual(normaliserRecette({ title: "x", tags: ["poulet"] }).tags, ["Poulet"]);
+});

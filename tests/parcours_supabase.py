@@ -10,7 +10,7 @@ appels = []
 RECETTES = [{
     "id": "11111111-1111-1111-1111-111111111111", "title": "Couscous du vendredi", "category": "Plat", "serves": 6,
     "prep": "40 min", "cook": "2 h", "ingredients": ["1 kg de semoule", "2 cups de pois chiches"], "steps": ["Cuire à la vapeur."],
-    "notes": "", "photo_path": None, "conversions": None, "created_at": "2026-12-14T10:00:00Z", "updated_at": "2026-12-14T10:00:00Z",
+    "notes": "", "tags": ["Végétarien"], "photo_path": None, "conversions": None, "created_at": "2026-12-14T10:00:00Z", "updated_at": "2026-12-14T10:00:00Z",
 }]
 
 class FauxSupabase(http.server.BaseHTTPRequestHandler):
@@ -38,8 +38,9 @@ gestion.log_message = lambda *a: None
 serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 8767), gestion)
 threading.Thread(target=serveur.serve_forever, daemon=True).start()
 
-config = (RACINE / "site" / "config.js").read_text() \
-    .replace('url: "",', 'url: "http://127.0.0.1:8766",').replace('cle: "",', 'cle: "cle-publique-test",')
+import re
+config = re.sub(r'cle: "[^"]*"', 'cle: "cle-publique-test"',
+                re.sub(r'url: "[^"]*"', 'url: "http://127.0.0.1:8766"', (RACINE / "site" / "config.js").read_text()))
 erreurs = []
 with sync_playwright() as p:
     nav = p.chromium.launch()

@@ -13,6 +13,9 @@ gestion.log_message = lambda *a: None
 serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 8765), gestion)
 threading.Thread(target=serveur.serve_forever, daemon=True).start()
 URL = "http://127.0.0.1:8765/"
+# Le test tourne toujours en mode démo, même si config.js pointe vers le vrai Supabase.
+import re
+CONFIG_DEMO = re.sub(r'url: "[^"]*"', 'url: ""', re.sub(r'cle: "[^"]*"', 'cle: ""', (SITE / "config.js").read_text()))
 
 erreurs = []
 with sync_playwright() as p:
@@ -21,6 +24,7 @@ with sync_playwright() as p:
         ctx = nav.new_context(viewport=taille, is_mobile=mobile, has_touch=mobile, accept_downloads=True, color_scheme="light")
         # Les polices Google ne sont pas joignables ici : on coupe pour ne pas attendre.
         ctx.route("https://fonts.googleapis.com/**", lambda r: r.abort())
+        ctx.route("**/config.js", lambda r: r.fulfill(body=CONFIG_DEMO, content_type="application/javascript"))
         page = ctx.new_page()
         page.on("pageerror", lambda e: erreurs.append(f"{nom}: {e}"))
         page.on("console", lambda m: m.type == "error" and "fonts.googleapis" not in m.text and "ERR_FAILED" not in m.text and erreurs.append(f"{nom} console: {m.text}"))
@@ -56,13 +60,49 @@ with sync_playwright() as p:
         page.fill("#f-ingr", "Pour la pâte :\n500 g de semoule fine\n1/2 cup d'eau tiède\nPour plier :\n100 g de beurre mou")
         page.fill("#f-etapes", "Pétrir 10 minutes.\nÉtaler très finement, plier en carré.")
         page.fill("#f-mot", "Toujours à la poêle en fonte.")
+        page.click("#choix-tags button[data-t='Végétarien']")
+        page.fill("#f-tag", "couscous")
+        page.press("#f-tag", "Enter")
+        assert page.locator("#choix-tags button[aria-pressed=true]").count() == 2, "tags cochés"
         page.set_input_files("#f-photo", str(RACINE / "tests" / "photo-test.jpg"))
         page.wait_for_selector("#apercu img")
         page.screenshot(path=f"{SORTIE}/{nom}-3-editeur.png", full_page=True)
         page.click("#enregistrer")
         page.wait_for_selector("h1:has-text('Msemen de Maman')")
         assert page.locator(".ingredients li.sous").count() == 2, "sous-titres"
+        assert page.inner_text("#tags-recette").split() == ["Végétarien", "Couscous"], page.inner_text("#tags-recette")
         page.screenshot(path=f"{SORTIE}/{nom}-4-nouvelle-recette.png", full_page=True)
+
+        # Fil d'Ariane, page de tag, tuiles, page de catégorie, barre de rubriques
+        assert page.inner_text(".fil").split("›")[1].strip() == "Pâtisseries", page.inner_text(".fil")
+        page.click("#tags-recette a:has-text('Couscous')")
+        page.wait_for_selector(".entete-rubrique h1:has-text('Couscous')")
+        assert page.locator(".carte").count() == 1, "page de tag"
+        page.click(".fil a:has-text('Accueil')")
+        page.wait_for_selector(".tuile")
+        assert page.locator(".tuile").count() == 4, page.locator(".tuile").count()
+        page.screenshot(path=f"{SORTIE}/{nom}-4b-accueil-tuiles.png", full_page=True)
+        page.click(".tuile:has-text('Plats')")
+        page.wait_for_selector(".entete-rubrique h1:has-text('Plats')")
+        assert page.locator(".carte").count() == 1, "page de catégorie"
+        assert page.inner_text("#rubriques [aria-current]") == "Plats"
+        page.click("#rubriques a:has-text('Soupes')")
+        page.wait_for_selector(".entete-rubrique h1:has-text('Soupes')")
+        page.click("#rubriques a:has-text('Toutes')")
+        page.wait_for_selector(".tuile")
+        page.click("#filtre-tags button[data-t='Végétarien']")
+        assert page.locator(".carte").count() == 3, "filtre tag sur l'accueil"
+        page.click("#filtre-tags button[data-t='Végétarien']")
+        page.fill("#recherche", "vegan")
+        assert page.locator(".carte").count() == 1, "recherche dans les tags"
+        page.fill("#recherche", "")
+        page.goto(URL + "#/tag/vegetarien")
+        page.wait_for_selector("#filtre-cats:not([hidden])")
+        page.screenshot(path=f"{SORTIE}/{nom}-4c-page-tag.png", full_page=True)
+        page.goto(URL)
+        page.wait_for_selector(".carte")
+        page.click(".carte:has-text('Msemen de Maman')")
+        page.wait_for_selector(".ingredients")
 
         # Modifier puis annuler : la confirmation doit apparaître (acceptée automatiquement)
         page.click("text=Modifier")
