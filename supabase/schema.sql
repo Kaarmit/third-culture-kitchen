@@ -17,6 +17,7 @@ create table if not exists public.editors (
 alter table public.editors enable row level security;
 -- Aucune règle d'accès : la table n'est lisible et modifiable que depuis
 -- le tableau de bord Supabase (ou le SQL Editor), jamais depuis le site.
+revoke all on public.editors from anon, authenticated;
 
 
 -- ---------------------------------------------------------------------
@@ -78,6 +79,13 @@ grant execute on function public.is_editor() to anon, authenticated;
 -- 4. Qui peut faire quoi sur les recettes
 -- ---------------------------------------------------------------------
 alter table public.recipes enable row level security;
+
+-- Accès de base pour le site (les règles ci-dessous filtrent ensuite qui
+-- a le droit de faire quoi). Inutile de cocher « Grant API access to new
+-- tables automatically » à la création du projet.
+grant usage on schema public to anon, authenticated;
+grant select on public.recipes to anon, authenticated;
+grant insert, update, delete on public.recipes to authenticated;
 
 -- Lecture : tout le monde, même sans compte.
 -- Pour un site privé (seuls les comptes connectés lisent), remplace

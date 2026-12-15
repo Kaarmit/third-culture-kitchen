@@ -1,5 +1,4 @@
 \set ON_ERROR_STOP 0
-grant select, insert, update, delete on public.recipes to anon, authenticated;
 grant select, insert, update, delete on storage.objects to anon, authenticated;
 insert into public.editors (email) values ('maman@exemple.fr');
 insert into public.recipes (title, ingredients) values ('Tajine', '{"1 kg d''agneau"}');
