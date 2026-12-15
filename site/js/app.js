@@ -12,6 +12,7 @@ import {
 } from "./recettes.js";
 import { pageMonde } from "./monde.js";
 import { brancherPetitsMots } from "./famille.js";
+import { pageLivre } from "./livre.js";
 import { pageCuisine, quitterCuisine } from "./cuisine.js";
 import { pageCourses, ajouterAuxCourses, estDansListe, majBoutonCourses } from "./courses.js";
 import { pageHasard, pageFrigo } from "./decouvrir.js";
@@ -66,6 +67,7 @@ const ctx = {
   toast: (m) => toast(m), titrePage: (t) => titrePage(t), pasEncoreCharge: () => pasEncoreCharge(),
   carte: (r, extra) => carte(r, extra), pluriel: (t) => pluriel(t), slug: (t) => slug(t),
   tousLesTags: () => tousLesTags(), categoriesUtilisees: () => categoriesUtilisees(),
+  get cocotte() { return COCOTTE; },
 };
 
 function memoire(cle, valeur) {
@@ -155,6 +157,7 @@ const ROUTES = [
   [/^#\/hasard$/, () => pageHasard(ctx)],
   [/^#\/frigo$/, () => pageFrigo(ctx)],
   [/^#\/installer$/, () => pageInstaller(ctx)],
+  [/^#\/livre$/, () => pageLivre(ctx)],
   [/^#\/monde$/, () => { rubriqueActive = "__monde"; pageMonde(ctx); }],
   [/^#\/origine\/([a-z]{2})$/, (c) => pageOrigine(c)],
   [/^#\/connexion$/, () => pageConnexion()],
@@ -307,6 +310,7 @@ function accueil() {
           <a href="#/frigo"><b>Avec mon frigo</b><span>Les recettes qui utilisent ce que tu as sous la main.</span></a>
           <a href="#/courses"><b>Liste de courses</b><span>Les ingrédients de plusieurs recettes, additionnés.</span></a>
           <a href="#/monde" id="raccourci-monde" hidden><b>Recettes du monde</b><span>La carte des pays d'où viennent les recettes.</span></a>
+          <a href="#/livre"><b>Le livre de recettes</b><span>Tout le carnet mis en page, à imprimer ou à garder en PDF.</span></a>
         </div>
       </div>
     </section>
@@ -1261,7 +1265,7 @@ async function demarrer() {
   await recharger();
   // Les pages qui affichent des recettes se mettent à jour une fois la liste chargée.
   if (/^#\/?$/.test(location.hash || "#/")) { remplirTuiles(); remplirListe(); majRubriques(); }
-  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag|cuisine|courses|hasard|frigo|monde|origine)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
+  else if (/^#\/(recette|modifier|sauvegarde|categorie|tag|cuisine|courses|hasard|frigo|monde|origine|livre)\//.test(location.hash + "/") && !modifie) router({ defiler: false });
   else majRubriques();
 }
 

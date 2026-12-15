@@ -29,7 +29,7 @@ with sync_playwright() as p:
         page.on("pageerror", lambda e: erreurs.append(f"{nom}: {e}"))
         page.on("dialog", lambda d: d.accept())
         page.goto(URL); page.wait_for_selector(".carte")
-        assert page.locator(".raccourcis a:visible").count() == 4, "raccourcis"
+        assert page.locator(".raccourcis a:visible").count() == 5, "raccourcis"
 
         # --- Mode cuisine
         page.click(".carte:has-text('Tajine')"); page.wait_for_selector(".actions-haut")

@@ -2,14 +2,16 @@
 
 Un site où ta mère écrit ses recettes, ajoute des photos, importe une fiche manuscrite en la prenant en photo, et où chaque recette s'affiche au choix en mesures **telles qu'écrites**, **françaises** (g, ml, °C) ou **américaines** (cups, °F).
 
-**Ce que voit la famille** : les recettes, la recherche, les catégories, le réglage du nombre de personnes, l'impression. Pas besoin de compte pour lire.
-**Ce que peut faire ta mère une fois connectée** : écrire, modifier, supprimer, importer par photo ou texte, télécharger une sauvegarde.
+**Pour toute la famille, sans compte** : les recettes classées par catégorie, par tag et par pays (avec une carte du monde), la recherche, le réglage du nombre de personnes, la version anglaise, le **mode cuisine** (étapes en grand, minuteurs, écran toujours allumé), la **liste de courses**, « Qu'est-ce qu'on mange ? », « Avec mon frigo », le **livre de recettes** en PDF, les **petits mots de la famille** (avec un code famille) et l'installation comme une appli sur le téléphone.
+
+**Pour ta mère, une fois connectée** : écrire, modifier, supprimer, importer depuis une photo, un lien ou un texte, ajouter plusieurs photos, supprimer un petit mot, télécharger une sauvegarde.
 
 ```
  Navigateur ──► GitHub Pages (les fichiers du dossier site/)
      │
      └──────► Supabase : base de données, comptes, photos
-                  └──► fonction « claude » ──► API Anthropic (import + conversions)
+                  └──► fonction « claude » ──► API Anthropic (import, conversions, traduction)
+ GitHub Actions : publication du site · réveil de Supabase · sauvegarde chaque dimanche
 ```
 
 Pas de framework, pas d'étape de build, pas de `npm install` : rien à mettre à jour régulièrement.
@@ -21,11 +23,14 @@ Pas de framework, pas d'étape de build, pas de `npm install` : rien à mettre �
 | Fichier | À quoi il sert |
 |---|---|
 | `site/config.js` | **Le seul fichier à toucher au quotidien** : nom, textes, couleurs, polices, catégories, connexion Supabase |
-| `site/index.html`, `site/css/`, `site/js/` | Le site lui-même |
+| `site/index.html`, `site/css/`, `site/js/` | Le site lui-même (un fichier par fonctionnalité : `cuisine.js`, `courses.js`, `monde.js`, `livre.js`…) |
+| `site/data/` | Liste des pays et contours de la carte du monde (précalculés) |
+| `site/sw.js`, `site/manifest.webmanifest` | Installation comme une appli et lecture sans réseau |
 | `supabase/schema.sql` | La base de données et les règles d'accès (à coller une fois dans Supabase) |
 | `supabase/functions/claude/index.ts` | La fonction serveur qui appelle Claude (ta clé API reste côté serveur) |
 | `.github/workflows/publier.yml` | Remet le site en ligne à chaque modification |
 | `.github/workflows/reveil-supabase.yml` | Empêche Supabase de mettre le projet en pause (voir plus bas) |
+| `.github/workflows/sauvegarde.yml`, `outils/sauvegarde.mjs` | Sauvegarde automatique chaque dimanche |
 | `tests/` | Tests automatiques (pour les curieux) |
 
 ---
@@ -140,6 +145,28 @@ delete from public.editors where email = 'adresse@exemple.fr';
 
 ---
 
+## Mettre à jour après une nouvelle version
+
+Quand le site gagne des fonctionnalités, deux choses vivent chez Supabase et ne se mettent pas à jour toutes seules :
+
+1. **La base** : SQL Editor → New query → colle tout `supabase/schema.sql` → Run. Le fichier peut être relancé sans risque : il n'efface rien et ajoute seulement ce qui manque.
+2. **La fonction `claude`** : Edge Functions → claude → Code → remplace `index.ts` par la version de GitHub → Deploy.
+
+Le site tolère une base ou une fonction pas encore à jour : les nouveautés s'activent simplement une fois ces deux étapes faites.
+
+### Le code famille (petits mots)
+Pour écrire un petit mot sous une recette, il faut le code famille (demandé une fois par appareil ; ta mère, connectée, n'en a pas besoin). Pour le choisir ou le changer, dans le SQL Editor :
+```sql
+insert into public.settings (key, value) values ('code_famille', 'tajine2027')
+  on conflict (key) do update set value = excluded.value;
+```
+Ta mère (connectée) peut supprimer n'importe quel petit mot avec le lien « Supprimer ».
+
+### Changer la clé Anthropic
+Edge Functions → Secrets → `ANTHROPIC_API_KEY` → nouvelle valeur. Choisis si possible une clé **sans expiration** ; sinon note la date d'expiration quelque part. Si elle expire, le site affiche « La clé Anthropic n'est plus valide » : seuls l'import et les nouvelles conversions/traductions s'arrêtent, tout le reste continue.
+
+---
+
 ## Au quotidien
 
 ### Navigation
@@ -148,6 +175,20 @@ delete from public.editors where email = 'adresse@exemple.fr';
 - **Page d'une catégorie** (`#/categorie/plat`) : recherche et filtres par tag limités à cette catégorie.
 - **Page d'un tag** (`#/tag/vegetarien`) : toutes les recettes avec ce tag, filtrables par catégorie. On y arrive en touchant un tag sur une recette.
 - **Fil d'Ariane** sur chaque recette : Accueil › Plats › Tajine.
+
+- **Monde** (au bout de la barre) : carte cliquable des pays d'origine, et une page par pays (`#/origine/ma`).
+
+### Fonctionnalités pour tous
+- **Mode cuisine** : bouton sur chaque recette. Étapes une par une en grand (on glisse le doigt), écran qui ne se met pas en veille, ingrédients à cocher, minuteurs proposés dès qu'une étape contient une durée (« 20 min ») : ils sonnent, vibrent et restent visibles sur toutes les pages.
+- **Liste de courses** : « Ajouter aux courses » sur une recette ; les mêmes ingrédients sont additionnés (en tenant compte du nombre de personnes choisi). Liste à cocher, envoi par WhatsApp. Elle est gardée sur l'appareil.
+- **Qu'est-ce qu'on mange ?** (`#/hasard`) et **Avec mon frigo** (`#/frigo`) : depuis l'accueil.
+- **Version anglaise** : bouton Français / English sur la recette (préparée automatiquement quand ta mère ouvre la recette, puis gardée pour tout le monde).
+- **Le livre de recettes** (`#/livre`) : couverture, sommaire, une page par recette ; choix des catégories, des mesures, de la langue, avec ou sans photos et petits mots. Bouton « Imprimer ou enregistrer en PDF ».
+- **Appli** : lien « Installer l'appli » en bas de page (explications iPhone / Android). Les recettes déjà ouvertes restent lisibles sans réseau.
+
+### Pour ta mère
+- **Importer** : depuis des photos (fiche, carnet, livre), l'adresse d'une page de recette (la photo du site est reprise, et la source notée dans « Le petit mot ») ou un texte collé. Claude propose aussi les tags et le pays d'origine.
+- **Pays d'origine** et **autres photos** : dans le formulaire de la recette.
 
 ### Tags
 Ta mère coche les tags dans le formulaire (ceux de `config.js`, plus tous ceux déjà utilisés) et peut en écrire de nouveaux. L'import par photo propose aussi des tags. Pour changer la liste proposée : `tags` dans `site/config.js`.
@@ -163,8 +204,13 @@ Tout est dans **`site/config.js`**, avec des commentaires. Le plus simple : sur 
 - **Catégories** : renommer une catégorie ne renomme pas celles des recettes déjà écrites ; les recettes concernées gardent l'ancien nom jusqu'à ce qu'on les modifie.
 
 ### Sauvegardes
-Page **Sauvegarde** (en bas du site, une fois connecté) :
-- **Télécharger la sauvegarde** : un seul fichier HTML avec toutes les recettes et les photos, lisible dans n'importe quel navigateur, même sans internet. À faire de temps en temps.
+**Automatique, chaque dimanche** (rien à faire, une fois les secrets GitHub de l'étape 3 en place) :
+- le texte de toutes les recettes et des petits mots est enregistré dans le dépôt, fichier `sauvegardes/recettes.json` (GitHub garde l'historique de chaque semaine) ;
+- le carnet complet **avec les photos** est téléchargeable 90 jours : Actions → Sauvegarde du carnet → une exécution → *Artifacts* → `carnet-complet`. C'est le même format que le bouton du site : il se réimporte depuis la page Sauvegarde.
+- Pour en lancer une tout de suite : Actions → Sauvegarde du carnet → Run workflow.
+
+**À la main**, page **Sauvegarde** (en bas du site, une fois connecté) :
+- **Télécharger la sauvegarde** : un seul fichier HTML avec toutes les recettes, les photos (galeries comprises), les pays et les petits mots, lisible dans n'importe quel navigateur, même sans internet.
 - **Réimporter une sauvegarde** : accepte les sauvegardes de ce site **et celles de l'ancien carnet sur Claude** (bouton « Sauvegarder tout le carnet »). Les recettes dont le nom existe déjà sont ignorées.
 
 ### Impression
@@ -178,7 +224,7 @@ Sur une recette, **Imprimer** : la mise en page enlève les menus et boutons.
 |---|---|
 | GitHub Pages | Gratuit |
 | Supabase (offre gratuite) | Gratuit : 500 Mo de base de données et 1 Go de photos, largement de quoi tenir des milliers de recettes (les photos sont réduites avant l'envoi) |
-| API Anthropic | Au fil de l'eau : quelques centimes par recette importée en photo, moins pour les conversions. La limite de dépense de l'étape 2 protège des surprises |
+| API Anthropic | Au fil de l'eau : quelques centimes par recette importée, moins pour les conversions et la traduction (faites une seule fois par recette). La limite de dépense de l'étape 2 protège des surprises |
 | Nom de domaine | Facultatif, environ 10 à 15 € par an |
 
 ---
@@ -192,6 +238,10 @@ Sur une recette, **Imprimer** : la mise en page enlève les menus et boutons.
 | Connexion refusée | Le compte existe-t-il dans **Authentication → Users**, est-il confirmé ? |
 | Connecté mais pas de bouton « Écrire » | L'adresse n'est pas dans la table `editors` (en minuscules) |
 | L'import dit « clé Anthropic pas configurée » | Secret `ANTHROPIC_API_KEY` manquant dans **Edge Functions → Secrets** |
+| « Cette fonction n'est pas encore installée » (import par lien, version anglaise) | Recopie la dernière version de `supabase/functions/claude/index.ts` et redéploie |
+| Pas de « Petits mots » sous les recettes | Relance `supabase/schema.sql` en entier |
+| « Ce code famille n'est pas le bon » | Vérifie la valeur choisie (voir « Le code famille ») |
+| Le site installé affiche une vieille version | Ferme l'appli et rouvre-la avec du réseau : la nouvelle version est prise au deuxième lancement |
 | L'import échoue avec une erreur 401 / « Invalid JWT » | Dans les réglages de la fonction `claude`, désactive **Verify JWT** : la fonction vérifie déjà elle-même que la personne est éditrice |
 | Les boutons de mesures n'apparaissent pas | Ils sont calculés quand une personne connectée ouvre la recette ; regarde **Edge Functions → claude → Logs** en cas d'erreur |
 | Une modification de `config.js` ne se voit pas | Attends la fin de **Actions → Publier le site**, puis recharge la page (Ctrl+Maj+R) |
@@ -208,6 +258,10 @@ Sur une recette, **Imprimer** : la mise en page enlève les menus et boutons.
 
 Tests :
 ```bash
-node --test tests/recettes.test.mjs        # logique
-python3 tests/parcours.py                  # parcours complet en mode démo (Playwright)
+npm test                                   # logique (quantités, minuteurs, courses, frigo, sauvegardes)
+python3 tests/parcours.py                  # parcours de base en mode démo (Playwright)
+python3 tests/parcours_vague1.py           # mode cuisine, courses, hasard, frigo, hors ligne
+python3 tests/parcours_vague2.py           # carte du monde, anglais, galerie, petits mots, sauvegarde
+python3 tests/parcours_vague3.py           # livre de recettes jusqu'au PDF
 ```
+Pour régénérer la carte (`site/data/monde.json`), les données viennent de Natural Earth (via le paquet `world-atlas`) projetées une fois pour toutes : aucune bibliothèque n'est chargée par le site.

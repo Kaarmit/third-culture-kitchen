@@ -361,3 +361,61 @@ body:has(#minuteurs:not([hidden])) #toast { bottom: calc(110px * var(--nb-minute
 .rangee-mot { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 14px; }
 .form-mot .pied-form { margin-top: 12px; }
 @media print { .petits-mots form, .galerie .defile button:nth-child(n+4) { display: none; } }
+
+/* =====================================================================
+   Vague 3 : le livre de recettes (aperçu à l'écran + impression)
+   ===================================================================== */
+.options-livre fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.options-livre legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.rangee-options { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; }
+.rangee-options label { margin: 0; }
+.rangee-options select { margin-top: 6px; min-width: 220px; }
+.rangee-options .case { display: flex; gap: 8px; align-items: center; min-height: 46px; font-weight: 500; }
+.rangee-options .case input { width: 22px; height: 22px; accent-color: var(--accent); }
+
+.livre { background: var(--doux); padding: 28px max(4vw, 12px) 60px; display: grid; gap: 28px; justify-items: center; }
+.page-livre { background: #fff; color: #1d1915; width: min(100%, 210mm); min-height: 297mm; padding: 18mm 16mm; box-shadow: 0 6px 30px rgba(0, 0, 0, .15); font: 11.5pt/1.5 var(--police-texte), system-ui, sans-serif; }
+.page-livre h1, .page-livre h2, .page-livre h3 { font-family: var(--police-titres), Georgia, serif; color: #1d1915; }
+.couverture { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--c-bandeau); }
+.couverture .illustration { width: 70%; color: #1d1915; }
+.couverture h1 { font-size: 46pt; margin: 18px 0 10px; }
+.couverture p { max-width: 120mm; margin: 0 auto 8px; font-size: 13pt; }
+.couverture .annee { margin-top: 18px; font-weight: 600; }
+.sommaire h2 { font-size: 30pt; margin-bottom: 10px; }
+.sommaire h3 { font-size: 15pt; color: var(--c-accent); margin: 16px 0 4px; }
+.sommaire ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 12mm; }
+.sommaire a { color: inherit; text-decoration: none; }
+.intercalaire { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 140mm; }
+.intercalaire h2 { font-size: 44pt; color: var(--c-accent); }
+.intercalaire p { color: #6b6259; }
+.photo-livre { width: 100%; max-height: 95mm; object-fit: cover; border-radius: 6mm; margin-bottom: 8mm; display: block; }
+.sur-titre { color: var(--c-accent); font-weight: 600; margin: 0 0 2mm; text-transform: none; }
+.recette-livre h2 { font-size: 26pt; line-height: 1.1; margin-bottom: 3mm; }
+.meta-livre, .etiquettes-livre { color: #6b6259; margin: 0 0 2mm; font-size: 10.5pt; }
+.corps-livre { display: grid; grid-template-columns: 1fr 1.6fr; gap: 9mm; margin-top: 6mm; }
+.corps-livre h3 { font-size: 14pt; margin-bottom: 2mm; }
+.corps-livre ul { list-style: none; padding: 0; margin: 0; }
+.corps-livre ul li { padding: 1.2mm 0; border-bottom: .3mm solid #e6dfd3; }
+.corps-livre ul li.sous { border: 0; font-weight: 600; color: var(--c-accent); padding-top: 3mm; }
+.corps-livre ol { padding-left: 6mm; margin: 0; }
+.corps-livre ol li { margin-bottom: 2.5mm; }
+.note-livre, .mots-livre { margin-top: 7mm; background: #f7f3ec; border-radius: 4mm; padding: 4mm 6mm; break-inside: avoid; }
+.note-livre h3, .mots-livre h3 { font-size: 12pt; margin-bottom: 1mm; }
+.note-livre p, .mots-livre p { margin: 0 0 1.5mm; white-space: pre-line; }
+@media (max-width: 640px) {
+  .page-livre { min-height: 0; padding: 22px 18px; }
+  .corps-livre { grid-template-columns: 1fr; }
+  .sommaire ol { columns: 1; }
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  .pas-imprime { display: none !important; }
+  .livre { background: none; padding: 0; display: block; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body:has(.livre) main#vue { display: block; }
+  .page-livre { width: 210mm; min-height: 297mm; box-shadow: none; margin: 0; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page-livre:last-child { break-after: auto; }
+  .intercalaire { min-height: 297mm; }
+  .corps-livre { grid-template-columns: 1fr 1.6fr; }
+  .sommaire ol { columns: 2; }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "third-culture-kid",
+  "private": true,
+  "type": "module",
+  "description": "Site de recettes de la famille. Aucune dépendance : ce fichier sert seulement aux tests et à la sauvegarde automatique.",
+  "scripts": {
+    "test": "node --test tests/recettes.test.mjs",
+    "sauvegarde": "node outils/sauvegarde.mjs"
+  }
+}
