@@ -1,0 +1,26 @@
+# L'offre gratuite de Supabase met en pause les projets sans activité pendant
+# une semaine. Ce petit robot lit une recette deux fois par jour pour l'éviter.
+# À régler une fois : Settings > Secrets and variables > Actions > New repository secret
+#   SUPABASE_URL  (ex. https://abcdefghijkl.supabase.co)
+#   SUPABASE_CLE  (la même clé publique que dans site/config.js)
+name: Garder Supabase éveillé
+
+on:
+  schedule:
+    - cron: "17 6,18 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lire une recette
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          CLE: ${{ secrets.SUPABASE_CLE }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/recipes?select=id&limit=1" -H "apikey: $CLE")
+          echo "Réponse de Supabase : $code"
+          test "$code" = "200"

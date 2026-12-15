@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Le nom vient de config.js. Ces deux lignes servent seulement aux aperçus
+       de lien (WhatsApp, Messenger…) : change-les aussi si tu renommes le site. -->
+  <title>Third Culture Kid</title>
+  <meta property="og:title" content="Third Culture Kid — les recettes de la famille">
+  <meta name="description" content="Les recettes de la famille, d'ici et d'ailleurs.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bandeau-demo" id="bandeau-demo" hidden>
+    Mode démo : les recettes restent dans ce navigateur. Renseigne Supabase dans config.js pour mettre le site en ligne.
+  </div>
+
+  <header class="entete bande">
+    <div class="cadre">
+      <a class="marque" href="#/" id="marque">Third Culture Kid</a>
+      <nav id="nav" aria-label="Menu"></nav>
+    </div>
+  </header>
+
+  <main id="vue">
+    <p class="bande etat">Chargement…</p>
+  </main>
+
+  <footer class="pied bande">
+    <div class="cadre">
+      <span id="pied-nom"></span>
+      <span id="pied-liens"></span>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" hidden></div>
+
+  <noscript><p class="bande">Ce site a besoin de JavaScript pour afficher les recettes.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
