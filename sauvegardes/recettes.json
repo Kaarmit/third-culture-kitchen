@@ -1,0 +1,81 @@
+{
+  "recettes": [
+    {
+      "id": "ea623a0b-3290-449d-8d16-ddadb88182be",
+      "title": "Chili con Carne",
+      "category": "Plat",
+      "serves": 4,
+      "prep": "10 min",
+      "cook": "40 min (20+10+10)",
+      "ingredients": [
+        "500 g de boeuf haché",
+        "1 onion",
+        "2 gousses d'ail",
+        "1 poivron vert",
+        "1 grosse boite de tomates (400 g), égoutée",
+        "1 sachet d'epices chili",
+        "sel, poivre",
+        "1 boite d'haricots rouges, égoutées",
+        "4 c à soupe d'huile"
+      ],
+      "steps": [
+        "Émincer l'onion et le faire revenir dans l'huile",
+        "Ajouter la viande et l'ail écrasé, cuire pour saisir la viande",
+        "Ajouter les tomates, les épices, sel et poivre et laisser mijoter pendant 20 minutes",
+        "Ajouter le poivron coupé en morceaux et laisser cuire 10 minutes",
+        "Ajouter les haricots, rectifier l'assaisonnement et mijoter encore 10 minutes"
+      ],
+      "notes": "C'est meilleur quand c'est préparé la veille. Tu peux rajouter du Tabasco ou autre piment si ce n'est pas assez fort. Tu peux aussi y mettre un bouillon cube boeuf en même temps que les tomates et les épices, cela augmente bien les saveurs.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Émincer l'onion et le faire revenir dans l'huile",
+            "Ajouter la viande et l'ail écrasé, cuire pour saisir la viande",
+            "Ajouter les tomates, les épices, sel et poivre et laisser mijoter pendant 20 minutes",
+            "Ajouter le poivron coupé en morceaux et laisser cuire 10 minutes",
+            "Ajouter les haricots, rectifier l'assaisonnement et mijoter encore 10 minutes"
+          ],
+          "ingredients": [
+            "18 oz de boeuf haché",
+            "1 onion",
+            "2 gousses d'ail",
+            "1 poivron vert",
+            "1 grosse boite de tomates (14 oz), égoutée",
+            "1 sachet d'epices chili",
+            "sel, poivre",
+            "1 boite d'haricots rouges, égoutées",
+            "4 c à soupe d'huile"
+          ]
+        },
+        "key": "yy0rsw",
+        "metric": {
+          "steps": [
+            "Émincer l'onion et le faire revenir dans l'huile",
+            "Ajouter la viande et l'ail écrasé, cuire pour saisir la viande",
+            "Ajouter les tomates, les épices, sel et poivre et laisser mijoter pendant 20 minutes",
+            "Ajouter le poivron coupé en morceaux et laisser cuire 10 minutes",
+            "Ajouter les haricots, rectifier l'assaisonnement et mijoter encore 10 minutes"
+          ],
+          "ingredients": [
+            "500 g de boeuf haché",
+            "1 onion",
+            "2 gousses d'ail",
+            "1 poivron vert",
+            "1 grosse boite de tomates (400 g), égoutée",
+            "1 sachet d'epices chili",
+            "sel, poivre",
+            "1 boite d'haricots rouges, égoutées",
+            "4 c à soupe d'huile"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T13:22:09.460852+00:00",
+      "tags": [],
+      "origins": [],
+      "photos": [],
+      "translations": null
+    }
+  ],
+  "petitsMots": []
+}
