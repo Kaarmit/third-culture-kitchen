@@ -1,6 +1,549 @@
 {
   "recettes": [
     {
+      "id": "7ff34c2a-31a7-478c-ac9c-5c8a57f11e23",
+      "title": "Banoffee Pie",
+      "category": "Pâtisserie",
+      "serves": 0,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "La pâte sablée :",
+        "250g de farine T55",
+        "130g de beurre mou",
+        "120g de sucre",
+        "1 oeuf",
+        "1 sachet de sucre vanillé",
+        "La garniture :",
+        "1 boite de 397g de lait nestlé concentré sucré",
+        "3 bananes",
+        "Le jus d'un 1/2 citron",
+        "200 g de chocolat au lait"
+      ],
+      "steps": [
+        "Pâte sablée : bien mélanger tous les ingrédients pour former une boule sans malaxer et l'abaisser dans un moule avec la paume de la main.",
+        "Laisser reposer au frais pendant 30 minutes avant de la faire cuire à blanc pendant 20-30 minutes à 180°C.",
+        "Laisser refroidir complètement avant de la garnir !",
+        "Garniture : poser la boite de lait fermée dans une casserole remplie d'eau et faire bouillir à petit bouillon pendant deux heures (à commencer avant de faire la pâte, voir la veille). Le lait va s'épaissir et caraméliser pour devenir du Dulce de leche.",
+        "Couper les bananes en rondelles, arroser du jus de citron et étaler sur le fond de tarte.",
+        "Couvrir les bananes de Dulce de leche.",
+        "Faire fondre le chocolat et le verser sur toute la tarte en filet fin, pour faire un « grillage » en chocolat.",
+        "Poser au frigo pour faire prendre le chocolat.",
+        "Se déguste tel quel ou avec de la chantilly."
+      ],
+      "notes": "Il faut commencer par l'étape 1 de la garniture, cela prend du temps !",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Pâte sablée : bien mélanger tous les ingrédients pour former une boule sans malaxer et l'abaisser dans un moule avec la paume de la main.",
+            "Laisser reposer au frais pendant 30 minutes avant de la faire cuire à blanc pendant 20-30 minutes à 350°F.",
+            "Laisser refroidir complètement avant de la garnir !",
+            "Garniture : poser la boite de lait fermée dans une casserole remplie d'eau et faire bouillir à petit bouillon pendant deux heures (à commencer avant de faire la pâte, voir la veille). Le lait va s'épaissir et caraméliser pour devenir du Dulce de leche.",
+            "Couper les bananes en rondelles, arroser du jus de citron et étaler sur le fond de tarte.",
+            "Couvrir les bananes de Dulce de leche.",
+            "Faire fondre le chocolat et le verser sur toute la tarte en filet fin, pour faire un « grillage » en chocolat.",
+            "Poser au frigo pour faire prendre le chocolat.",
+            "Se déguste tel quel ou avec de la chantilly."
+          ],
+          "ingredients": [
+            "La pâte sablée :",
+            "2 cups de farine T55",
+            "½ cup de beurre mou",
+            "⅔ cup de sucre",
+            "1 oeuf",
+            "1 sachet de sucre vanillé",
+            "La garniture :",
+            "1 boite de 14 oz de lait nestlé concentré sucré",
+            "3 bananes",
+            "Le jus d'un 1/2 citron",
+            "7 oz de chocolat au lait"
+          ]
+        },
+        "key": "16a0g64",
+        "metric": {
+          "steps": [
+            "Pâte sablée : bien mélanger tous les ingrédients pour former une boule sans malaxer et l'abaisser dans un moule avec la paume de la main.",
+            "Laisser reposer au frais pendant 30 minutes avant de la faire cuire à blanc pendant 20-30 minutes à 180°C.",
+            "Laisser refroidir complètement avant de la garnir !",
+            "Garniture : poser la boite de lait fermée dans une casserole remplie d'eau et faire bouillir à petit bouillon pendant deux heures (à commencer avant de faire la pâte, voir la veille). Le lait va s'épaissir et caraméliser pour devenir du Dulce de leche.",
+            "Couper les bananes en rondelles, arroser du jus de citron et étaler sur le fond de tarte.",
+            "Couvrir les bananes de Dulce de leche.",
+            "Faire fondre le chocolat et le verser sur toute la tarte en filet fin, pour faire un « grillage » en chocolat.",
+            "Poser au frigo pour faire prendre le chocolat.",
+            "Se déguste tel quel ou avec de la chantilly."
+          ],
+          "ingredients": [
+            "La pâte sablée :",
+            "250g de farine T55",
+            "130g de beurre mou",
+            "120g de sucre",
+            "1 oeuf",
+            "1 sachet de sucre vanillé",
+            "La garniture :",
+            "1 boite de 397g de lait nestlé concentré sucré",
+            "3 bananes",
+            "Le jus d'un 1/2 citron",
+            "200 g de chocolat au lait"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:45:43.290142+00:00",
+      "tags": [
+        "Végétarien",
+        "Se prépare à l'avance",
+        "Pour les fêtes"
+      ],
+      "origins": [
+        "GB"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Shortcrust pastry: Mix all the ingredients well until you can form a ball, without overworking the dough, then press it into a tart tin with the palm of your hand.",
+              "Let the dough rest in the fridge for 30 minutes, then blind bake it for 20-30 minutes at 350°F.",
+              "Let it cool completely before filling it!",
+              "Filling: Place the unopened can of milk in a saucepan filled with water and simmer gently for two hours (start this before making the pastry, or even the day before). The milk will thicken and caramelize into Dulce de leche.",
+              "Slice the bananas into rounds, sprinkle with the lemon juice and spread them over the pastry base.",
+              "Cover the bananas with the Dulce de leche.",
+              "Melt the chocolate and drizzle it in a thin stream over the whole pie to make a chocolate \"lattice\".",
+              "Place in the fridge to let the chocolate set.",
+              "Enjoy as it is or with whipped cream."
+            ],
+            "ingredients": [
+              "The shortcrust pastry:",
+              "2 cups of T55 flour",
+              "½ cup of softened butter",
+              "⅔ cup of sugar",
+              "1 egg",
+              "1 packet of vanilla sugar",
+              "The filling:",
+              "1 14 oz can of Nestlé sweetened condensed milk",
+              "3 bananas",
+              "Juice of 1/2 a lemon",
+              "7 oz of milk chocolate"
+            ]
+          },
+          "key": "12712cj",
+          "orig": {
+            "steps": [
+              "Shortcrust pastry: Mix all the ingredients well until you can form a ball, without overworking the dough, then press it into a tart tin with the palm of your hand.",
+              "Let the dough rest in the fridge for 30 minutes, then blind bake it for 20-30 minutes at 180°C.",
+              "Let it cool completely before filling it!",
+              "Filling: Place the unopened can of milk in a saucepan filled with water and simmer gently for two hours (start this before making the pastry, or even the day before). The milk will thicken and caramelize into Dulce de leche.",
+              "Slice the bananas into rounds, sprinkle with the lemon juice and spread them over the pastry base.",
+              "Cover the bananas with the Dulce de leche.",
+              "Melt the chocolate and drizzle it in a thin stream over the whole pie to make a chocolate \"lattice\".",
+              "Place in the fridge to let the chocolate set.",
+              "Enjoy as it is or with whipped cream."
+            ],
+            "ingredients": [
+              "The shortcrust pastry:",
+              "250g of T55 flour",
+              "130g of softened butter",
+              "120g of sugar",
+              "1 egg",
+              "1 packet of vanilla sugar",
+              "The filling:",
+              "1 397g can of Nestlé sweetened condensed milk",
+              "3 bananas",
+              "Juice of 1/2 a lemon",
+              "200 g of milk chocolate"
+            ]
+          },
+          "notes": "Start with step 1 of the filling, as it takes a while!",
+          "title": "Banoffee Pie",
+          "metric": {
+            "steps": [
+              "Shortcrust pastry: Mix all the ingredients well until you can form a ball, without overworking the dough, then press it into a tart tin with the palm of your hand.",
+              "Let the dough rest in the fridge for 30 minutes, then blind bake it for 20-30 minutes at 180°C.",
+              "Let it cool completely before filling it!",
+              "Filling: Place the unopened can of milk in a saucepan filled with water and simmer gently for two hours (start this before making the pastry, or even the day before). The milk will thicken and caramelize into Dulce de leche.",
+              "Slice the bananas into rounds, sprinkle with the lemon juice and spread them over the pastry base.",
+              "Cover the bananas with the Dulce de leche.",
+              "Melt the chocolate and drizzle it in a thin stream over the whole pie to make a chocolate \"lattice\".",
+              "Place in the fridge to let the chocolate set.",
+              "Enjoy as it is or with whipped cream."
+            ],
+            "ingredients": [
+              "The shortcrust pastry:",
+              "250g of T55 flour",
+              "130g of softened butter",
+              "120g of sugar",
+              "1 egg",
+              "1 packet of vanilla sugar",
+              "The filling:",
+              "1 397g can of Nestlé sweetened condensed milk",
+              "3 bananas",
+              "Juice of 1/2 a lemon",
+              "200 g of milk chocolate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d3a30b81-5022-42e0-83bb-3a2ef92bf4b8",
+      "title": "Beef Wellington",
+      "category": "Plat",
+      "serves": 6,
+      "prep": "",
+      "cook": "30 min",
+      "ingredients": [
+        "1kg de filet de bœuf de taille régulière (centre du filet)",
+        "Huile d'olive, beurre",
+        "Moutarde forte",
+        "2 pâtes feuilletées rectangulaires (Herta) ou 500 g de pâte feuilletée à dérouler",
+        "1 œuf",
+        "Fleur de sel",
+        "Pour la duxelles :",
+        "20 g de cèpes séchés",
+        "400 g de champignons de Paris, hachés grossièrement",
+        "1 càs de thym frais",
+        "1 échalote hachée",
+        "Sauce Worcestershire",
+        "2 càs de parmesan râpé fraîchement",
+        "Pour les crêpes :",
+        "75 g de farine",
+        "1 œuf",
+        "15 g de beurre fondu noisette",
+        "170 ml de lait entier",
+        "Sel, poivre",
+        "Ciboulette",
+        "Pour la sauce :",
+        "25 g de beurre",
+        "1 échalote hachée",
+        "1 branche de thym",
+        "1 feuille de laurier",
+        "1 càs de cognac",
+        "250 ml de vin rouge",
+        "1 bouillon cube bœuf"
+      ],
+      "steps": [
+        "Faire tremper les cèpes dans 400 ml d'eau bouillante et mettre de côté.",
+        "Faire une pâte à crêpes avec les ingrédients de la liste et laisser reposer la pâte.",
+        "Essuyer la viande avec du papier absorbant, puis saler et poivrer généreusement. Chauffer l'huile d'olive et un peu de beurre dans une grande poêle et faire saisir la viande de tous les côtés et les deux bouts pendant +/- 6 minutes. Poser la viande sur une grille avec une assiette en dessous pour capter les sucs et la badigeonner entièrement de moutarde. Mettre de côté la poêle sans la laver.",
+        "Égoutter et essorer les cèpes en gardant l'eau. Mettre les cèpes dans un mixeur avec les champignons et le thym frais, saler, poivrer et hacher finement, mais sans réduire les champignons en purée.",
+        "Chauffer la poêle qui a servi pour la viande avec le beurre et y cuire l'échalote hachée pendant 2 minutes à feu moyen, puis augmenter la température et ajouter les champignons et la sauce Worcestershire. Cuire pendant 10-12 minutes jusqu'à obtenir une pâte un peu sèche qui se détache de la poêle. Verser dans un bol et ajouter le parmesan, laisser refroidir. Ne pas laver la poêle.",
+        "Faire des crêpes un peu épaisses avec la pâte, il en faut 4. Ces trois premières étapes peuvent être réalisées plusieurs heures à l'avance !",
+        "Pour l'assemblage, poser deux grandes bandes de film alimentaire sur le plan de travail, l'une au-dessus de l'autre en les rejoignant afin d'obtenir un grand rectangle. Poser les crêpes en les chevauchant pour former un carré. (Couvrir de tranches de jambon si tu en utilises.) Étaler la duxelles sur les crêpes en formant un rectangle de la longueur du filet et assez large pour pouvoir enrouler la viande dedans.",
+        "Poser le filet au centre et, à l'aide du film alimentaire, enrouler les crêpes avec la duxelles autour du filet en serrant bien. Couper et enlever les excédents de crêpes, il ne faut qu'une seule couche ! En t'aidant du film, rouler une saucisse bien serrée et la placer au réfrigérateur pendant une heure au moins (ou 30 minutes au congélateur si pressé).",
+        "Dérouler les deux pâtes feuilletées sur du film alimentaire et les souder ensemble sur le côté le plus long, badigeonner le tout d'œuf battu. Sortir la viande du film alimentaire et l'enrouler dans la pâte feuilletée en rabattant bien les bords et en coupant les excédents de pâte. Bien sceller et enrouler à nouveau de film alimentaire pour former une saucisse bien serrée. Mettre au frais pendant au moins 30 minutes et jusqu'à 24 heures. J'aime bien faire tout ça la veille et n'avoir plus qu'à le cuire le lendemain.",
+        "Pour faire la sauce, chauffer la poêle, y faire fondre le beurre et cuire l'échalote, le thym et le laurier tout en grattant les restes de champignons collés. Saupoudrer la farine, faire brunir, puis ajouter le cognac et ensuite le vin rouge pour créer une pâte violette. Ajouter le liquide des cèpes (filtré), le bouillon cube et des sucs de viande s'il y en avait. Saler et poivrer selon le goût.",
+        "Pour la cuisson, chauffer le four à 200C chaleur tournante ou 7 gaz et y mettre une plaque de cuisson huilée. Déballer le Beef Wellington et le décorer avec des chutes de pâte. Badigeonner d'œuf battu et saupoudrer de fleur de sel.",
+        "Quand le four est chaud, poser la viande sur la plaque chaude avec la couture vers le bas et cuire pendant 10 minutes, puis réduire la température à 180C et cuire encore pendant 20 minutes.",
+        "À la sortie du four, laisser reposer 5-10 minutes avant de découper en tranches !"
+      ],
+      "notes": "Certaines recettes mettent des tranches de jambon cru à la place des crêpes, mais je trouve que c'est du « overkill » et en plus les crêpes absorbent le jus de cuisson et évitent que la pâte feuilletée soit trempée. Si tu tiens à mettre du jambon, je te conseille de le mettre en plus des crêpes et non à la place. La recette marche pour des quantités de viande plus grandes sans changer les proportions. Souvent je mets un morceau de 1,4-1,6kg et j'augmente juste la deuxième partie de cuisson à 25 minutes. Les temps de cuisson sont pour une viande saignante ! Si tu la veux à point, il faut augmenter encore de 5 minutes. Équipement : 1 grande poêle, 1 grille, 1 mixeur, une grande quantité de film alimentaire, 1 pinceau.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Faire tremper les cèpes dans 1 ⅔ cups d'eau bouillante et mettre de côté.",
+            "Faire une pâte à crêpes avec les ingrédients de la liste et laisser reposer la pâte.",
+            "Essuyer la viande avec du papier absorbant, puis saler et poivrer généreusement. Chauffer l'huile d'olive et un peu de beurre dans une grande poêle et faire saisir la viande de tous les côtés et les deux bouts pendant +/- 6 minutes. Poser la viande sur une grille avec une assiette en dessous pour capter les sucs et la badigeonner entièrement de moutarde. Mettre de côté la poêle sans la laver.",
+            "Égoutter et essorer les cèpes en gardant l'eau. Mettre les cèpes dans un mixeur avec les champignons et le thym frais, saler, poivrer et hacher finement, mais sans réduire les champignons en purée.",
+            "Chauffer la poêle qui a servi pour la viande avec le beurre et y cuire l'échalote hachée pendant 2 minutes à feu moyen, puis augmenter la température et ajouter les champignons et la sauce Worcestershire. Cuire pendant 10-12 minutes jusqu'à obtenir une pâte un peu sèche qui se détache de la poêle. Verser dans un bol et ajouter le parmesan, laisser refroidir. Ne pas laver la poêle.",
+            "Faire des crêpes un peu épaisses avec la pâte, il en faut 4. Ces trois premières étapes peuvent être réalisées plusieurs heures à l'avance !",
+            "Pour l'assemblage, poser deux grandes bandes de film alimentaire sur le plan de travail, l'une au-dessus de l'autre en les rejoignant afin d'obtenir un grand rectangle. Poser les crêpes en les chevauchant pour former un carré. (Couvrir de tranches de jambon si tu en utilises.) Étaler la duxelles sur les crêpes en formant un rectangle de la longueur du filet et assez large pour pouvoir enrouler la viande dedans.",
+            "Poser le filet au centre et, à l'aide du film alimentaire, enrouler les crêpes avec la duxelles autour du filet en serrant bien. Couper et enlever les excédents de crêpes, il ne faut qu'une seule couche ! En t'aidant du film, rouler une saucisse bien serrée et la placer au réfrigérateur pendant une heure au moins (ou 30 minutes au congélateur si pressé).",
+            "Dérouler les deux pâtes feuilletées sur du film alimentaire et les souder ensemble sur le côté le plus long, badigeonner le tout d'œuf battu. Sortir la viande du film alimentaire et l'enrouler dans la pâte feuilletée en rabattant bien les bords et en coupant les excédents de pâte. Bien sceller et enrouler à nouveau de film alimentaire pour former une saucisse bien serrée. Mettre au frais pendant au moins 30 minutes et jusqu'à 24 heures. J'aime bien faire tout ça la veille et n'avoir plus qu'à le cuire le lendemain.",
+            "Pour faire la sauce, chauffer la poêle, y faire fondre le beurre et cuire l'échalote, le thym et le laurier tout en grattant les restes de champignons collés. Saupoudrer la farine, faire brunir, puis ajouter le cognac et ensuite le vin rouge pour créer une pâte violette. Ajouter le liquide des cèpes (filtré), le bouillon cube et des sucs de viande s'il y en avait. Saler et poivrer selon le goût.",
+            "Pour la cuisson, chauffer le four à 400 °F chaleur tournante ou 7 gaz et y mettre une plaque de cuisson huilée. Déballer le Beef Wellington et le décorer avec des chutes de pâte. Badigeonner d'œuf battu et saupoudrer de fleur de sel.",
+            "Quand le four est chaud, poser la viande sur la plaque chaude avec la couture vers le bas et cuire pendant 10 minutes, puis réduire la température à 350 °F et cuire encore pendant 20 minutes.",
+            "À la sortie du four, laisser reposer 5-10 minutes avant de découper en tranches !"
+          ],
+          "ingredients": [
+            "2 ¼ lb de filet de bœuf de taille régulière (centre du filet)",
+            "Huile d'olive, beurre",
+            "Moutarde forte",
+            "2 pâtes feuilletées rectangulaires (Herta) ou 18 oz de pâte feuilletée à dérouler",
+            "1 œuf",
+            "Fleur de sel",
+            "Pour la duxelles :",
+            "¾ oz de cèpes séchés",
+            "14 oz de champignons de Paris, hachés grossièrement",
+            "1 càs de thym frais",
+            "1 échalote hachée",
+            "Sauce Worcestershire",
+            "2 càs de parmesan râpé fraîchement",
+            "Pour les crêpes :",
+            "⅔ cup de farine",
+            "1 œuf",
+            "1 c. à soupe de beurre fondu noisette",
+            "¾ cup de lait entier",
+            "Sel, poivre",
+            "Ciboulette",
+            "Pour la sauce :",
+            "2 c. à soupe de beurre",
+            "1 échalote hachée",
+            "1 branche de thym",
+            "1 feuille de laurier",
+            "1 càs de cognac",
+            "1 cup de vin rouge",
+            "1 bouillon cube bœuf"
+          ]
+        },
+        "key": "1chv2fq",
+        "metric": {
+          "steps": [
+            "Faire tremper les cèpes dans 400 ml d'eau bouillante et mettre de côté.",
+            "Faire une pâte à crêpes avec les ingrédients de la liste et laisser reposer la pâte.",
+            "Essuyer la viande avec du papier absorbant, puis saler et poivrer généreusement. Chauffer l'huile d'olive et un peu de beurre dans une grande poêle et faire saisir la viande de tous les côtés et les deux bouts pendant +/- 6 minutes. Poser la viande sur une grille avec une assiette en dessous pour capter les sucs et la badigeonner entièrement de moutarde. Mettre de côté la poêle sans la laver.",
+            "Égoutter et essorer les cèpes en gardant l'eau. Mettre les cèpes dans un mixeur avec les champignons et le thym frais, saler, poivrer et hacher finement, mais sans réduire les champignons en purée.",
+            "Chauffer la poêle qui a servi pour la viande avec le beurre et y cuire l'échalote hachée pendant 2 minutes à feu moyen, puis augmenter la température et ajouter les champignons et la sauce Worcestershire. Cuire pendant 10-12 minutes jusqu'à obtenir une pâte un peu sèche qui se détache de la poêle. Verser dans un bol et ajouter le parmesan, laisser refroidir. Ne pas laver la poêle.",
+            "Faire des crêpes un peu épaisses avec la pâte, il en faut 4. Ces trois premières étapes peuvent être réalisées plusieurs heures à l'avance !",
+            "Pour l'assemblage, poser deux grandes bandes de film alimentaire sur le plan de travail, l'une au-dessus de l'autre en les rejoignant afin d'obtenir un grand rectangle. Poser les crêpes en les chevauchant pour former un carré. (Couvrir de tranches de jambon si tu en utilises.) Étaler la duxelles sur les crêpes en formant un rectangle de la longueur du filet et assez large pour pouvoir enrouler la viande dedans.",
+            "Poser le filet au centre et, à l'aide du film alimentaire, enrouler les crêpes avec la duxelles autour du filet en serrant bien. Couper et enlever les excédents de crêpes, il ne faut qu'une seule couche ! En t'aidant du film, rouler une saucisse bien serrée et la placer au réfrigérateur pendant une heure au moins (ou 30 minutes au congélateur si pressé).",
+            "Dérouler les deux pâtes feuilletées sur du film alimentaire et les souder ensemble sur le côté le plus long, badigeonner le tout d'œuf battu. Sortir la viande du film alimentaire et l'enrouler dans la pâte feuilletée en rabattant bien les bords et en coupant les excédents de pâte. Bien sceller et enrouler à nouveau de film alimentaire pour former une saucisse bien serrée. Mettre au frais pendant au moins 30 minutes et jusqu'à 24 heures. J'aime bien faire tout ça la veille et n'avoir plus qu'à le cuire le lendemain.",
+            "Pour faire la sauce, chauffer la poêle, y faire fondre le beurre et cuire l'échalote, le thym et le laurier tout en grattant les restes de champignons collés. Saupoudrer la farine, faire brunir, puis ajouter le cognac et ensuite le vin rouge pour créer une pâte violette. Ajouter le liquide des cèpes (filtré), le bouillon cube et des sucs de viande s'il y en avait. Saler et poivrer selon le goût.",
+            "Pour la cuisson, chauffer le four à 200C chaleur tournante ou 7 gaz et y mettre une plaque de cuisson huilée. Déballer le Beef Wellington et le décorer avec des chutes de pâte. Badigeonner d'œuf battu et saupoudrer de fleur de sel.",
+            "Quand le four est chaud, poser la viande sur la plaque chaude avec la couture vers le bas et cuire pendant 10 minutes, puis réduire la température à 180C et cuire encore pendant 20 minutes.",
+            "À la sortie du four, laisser reposer 5-10 minutes avant de découper en tranches !"
+          ],
+          "ingredients": [
+            "1kg de filet de bœuf de taille régulière (centre du filet)",
+            "Huile d'olive, beurre",
+            "Moutarde forte",
+            "2 pâtes feuilletées rectangulaires (Herta) ou 500 g de pâte feuilletée à dérouler",
+            "1 œuf",
+            "Fleur de sel",
+            "Pour la duxelles :",
+            "20 g de cèpes séchés",
+            "400 g de champignons de Paris, hachés grossièrement",
+            "1 càs de thym frais",
+            "1 échalote hachée",
+            "Sauce Worcestershire",
+            "2 càs de parmesan râpé fraîchement",
+            "Pour les crêpes :",
+            "75 g de farine",
+            "1 œuf",
+            "15 g de beurre fondu noisette",
+            "170 ml de lait entier",
+            "Sel, poivre",
+            "Ciboulette",
+            "Pour la sauce :",
+            "25 g de beurre",
+            "1 échalote hachée",
+            "1 branche de thym",
+            "1 feuille de laurier",
+            "1 càs de cognac",
+            "250 ml de vin rouge",
+            "1 bouillon cube bœuf"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:43:05.30611+00:00",
+      "tags": [
+        "Viande",
+        "Bœuf",
+        "Pour les fêtes",
+        "Se prépare à l'avance"
+      ],
+      "origins": [
+        "GB"
+      ],
+      "photos": [],
+      "translations": null
+    },
+    {
+      "id": "a6bf5db2-c757-469b-88f1-b7975ca54f48",
+      "title": "Boulettes au Curry avec une Sauce au Yaourt-Menthe",
+      "category": "Plat",
+      "serves": 0,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "500g de boeuf haché un peu gras",
+        "1 oignon haché fin",
+        "1 gousse d'ail écrasée",
+        "1 oeuf",
+        "6 càs de chapelure",
+        "2-3 càs de poudre de curry",
+        "1 càs de cumin moulu",
+        "Une bonne pincée de piment de Cayenne",
+        "Poivre, sel",
+        "Huile pour la cuisson",
+        "Pour la sauce :",
+        "250g de yaourt grec",
+        "2 brins de menthe",
+        "1 càc de jus de citron",
+        "Sel, poivre"
+      ],
+      "steps": [
+        "Battre l'oeuf avec tous les aromates.",
+        "Mélanger la viande avec l'oignon et l'ail, puis ajouter l'oeuf et la chapelure et malaxer longuement pour bien mélanger.",
+        "Laisser reposer au moins 2 heures, et jusqu'à une nuit complète. Cela laisse le temps aux saveurs de bien se mélanger.",
+        "Malaxer une dernière fois, puis former des boulettes de la taille d'une noix environ. Chauffer l'huile dans une poêle et y frire les boulettes (en plusieurs fois, selon la taille de la poêle). Les retourner souvent pour qu'elles soient bien dorées partout.",
+        "Elles se dégustent chaudes, tièdes ou froides.",
+        "Sauce : hacher la menthe et l'incorporer dans le yaourt avec le jus de citron, puis saler et poivrer au goût.",
+        "Servir bien frais avec les boulettes."
+      ],
+      "notes": "",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Battre l'oeuf avec tous les aromates.",
+            "Mélanger la viande avec l'oignon et l'ail, puis ajouter l'oeuf et la chapelure et malaxer longuement pour bien mélanger.",
+            "Laisser reposer au moins 2 heures, et jusqu'à une nuit complète. Cela laisse le temps aux saveurs de bien se mélanger.",
+            "Malaxer une dernière fois, puis former des boulettes de la taille d'une noix environ. Chauffer l'huile dans une poêle et y frire les boulettes (en plusieurs fois, selon la taille de la poêle). Les retourner souvent pour qu'elles soient bien dorées partout.",
+            "Elles se dégustent chaudes, tièdes ou froides.",
+            "Sauce : hacher la menthe et l'incorporer dans le yaourt avec le jus de citron, puis saler et poivrer au goût.",
+            "Servir bien frais avec les boulettes."
+          ],
+          "ingredients": [
+            "1 lb 2 oz de boeuf haché un peu gras",
+            "1 oignon haché fin",
+            "1 gousse d'ail écrasée",
+            "1 oeuf",
+            "6 càs de chapelure",
+            "2-3 càs de poudre de curry",
+            "1 càs de cumin moulu",
+            "Une bonne pincée de piment de Cayenne",
+            "Poivre, sel",
+            "Huile pour la cuisson",
+            "Pour la sauce :",
+            "1 cup de yaourt grec",
+            "2 brins de menthe",
+            "1 càc de jus de citron",
+            "Sel, poivre"
+          ]
+        },
+        "key": "abzumg",
+        "metric": {
+          "steps": [
+            "Battre l'oeuf avec tous les aromates.",
+            "Mélanger la viande avec l'oignon et l'ail, puis ajouter l'oeuf et la chapelure et malaxer longuement pour bien mélanger.",
+            "Laisser reposer au moins 2 heures, et jusqu'à une nuit complète. Cela laisse le temps aux saveurs de bien se mélanger.",
+            "Malaxer une dernière fois, puis former des boulettes de la taille d'une noix environ. Chauffer l'huile dans une poêle et y frire les boulettes (en plusieurs fois, selon la taille de la poêle). Les retourner souvent pour qu'elles soient bien dorées partout.",
+            "Elles se dégustent chaudes, tièdes ou froides.",
+            "Sauce : hacher la menthe et l'incorporer dans le yaourt avec le jus de citron, puis saler et poivrer au goût.",
+            "Servir bien frais avec les boulettes."
+          ],
+          "ingredients": [
+            "500g de boeuf haché un peu gras",
+            "1 oignon haché fin",
+            "1 gousse d'ail écrasée",
+            "1 oeuf",
+            "6 càs de chapelure",
+            "2-3 càs de poudre de curry",
+            "1 càs de cumin moulu",
+            "Une bonne pincée de piment de Cayenne",
+            "Poivre, sel",
+            "Huile pour la cuisson",
+            "Pour la sauce :",
+            "250g de yaourt grec",
+            "2 brins de menthe",
+            "1 càc de jus de citron",
+            "Sel, poivre"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:40:46.761772+00:00",
+      "tags": [
+        "Viande",
+        "Bœuf",
+        "Épicé",
+        "Se prépare à l'avance"
+      ],
+      "origins": [],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Beat the egg with all the spices.",
+              "Mix the meat with the onion and garlic, then add the egg and breadcrumbs and knead well for a good while to combine everything thoroughly.",
+              "Let rest for at least 2 hours, or up to a full night. This gives the flavors time to blend together nicely.",
+              "Knead one last time, then shape into meatballs about the size of a walnut. Heat the oil in a frying pan and fry the meatballs (in batches, depending on the size of your pan). Turn them often so they're nicely browned all over.",
+              "They can be enjoyed hot, warm or cold.",
+              "Sauce: chop the mint and stir it into the yogurt with the lemon juice, then season with salt and pepper to taste.",
+              "Serve well chilled with the meatballs."
+            ],
+            "ingredients": [
+              "1 lb 2 oz ground beef, a little on the fatty side",
+              "1 onion, finely chopped",
+              "1 clove garlic, crushed",
+              "1 egg",
+              "6 tbsp breadcrumbs",
+              "2-3 tbsp curry powder",
+              "1 tbsp ground cumin",
+              "A generous pinch of cayenne pepper",
+              "Pepper, salt",
+              "Oil for frying",
+              "For the sauce:",
+              "1 cup Greek yogurt",
+              "2 sprigs mint",
+              "1 tsp lemon juice",
+              "Salt, pepper"
+            ]
+          },
+          "key": "e71uwc",
+          "orig": {
+            "steps": [
+              "Beat the egg with all the spices.",
+              "Mix the meat with the onion and garlic, then add the egg and breadcrumbs and knead well for a good while to combine everything thoroughly.",
+              "Let rest for at least 2 hours, or up to a full night. This gives the flavors time to blend together nicely.",
+              "Knead one last time, then shape into meatballs about the size of a walnut. Heat the oil in a frying pan and fry the meatballs (in batches, depending on the size of your pan). Turn them often so they're nicely browned all over.",
+              "They can be enjoyed hot, warm or cold.",
+              "Sauce: chop the mint and stir it into the yogurt with the lemon juice, then season with salt and pepper to taste.",
+              "Serve well chilled with the meatballs."
+            ],
+            "ingredients": [
+              "500g ground beef, a little on the fatty side",
+              "1 onion, finely chopped",
+              "1 clove garlic, crushed",
+              "1 egg",
+              "6 tbsp breadcrumbs",
+              "2-3 tbsp curry powder",
+              "1 tbsp ground cumin",
+              "A generous pinch of cayenne pepper",
+              "Pepper, salt",
+              "Oil for frying",
+              "For the sauce:",
+              "250g Greek yogurt",
+              "2 sprigs mint",
+              "1 tsp lemon juice",
+              "Salt, pepper"
+            ]
+          },
+          "notes": "",
+          "title": "Curry Meatballs with a Yogurt-Mint Sauce",
+          "metric": {
+            "steps": [
+              "Beat the egg with all the spices.",
+              "Mix the meat with the onion and garlic, then add the egg and breadcrumbs and knead well for a good while to combine everything thoroughly.",
+              "Let rest for at least 2 hours, or up to a full night. This gives the flavors time to blend together nicely.",
+              "Knead one last time, then shape into meatballs about the size of a walnut. Heat the oil in a frying pan and fry the meatballs (in batches, depending on the size of your pan). Turn them often so they're nicely browned all over.",
+              "They can be enjoyed hot, warm or cold.",
+              "Sauce: chop the mint and stir it into the yogurt with the lemon juice, then season with salt and pepper to taste.",
+              "Serve well chilled with the meatballs."
+            ],
+            "ingredients": [
+              "500g ground beef, a little on the fatty side",
+              "1 onion, finely chopped",
+              "1 clove garlic, crushed",
+              "1 egg",
+              "6 tbsp breadcrumbs",
+              "2-3 tbsp curry powder",
+              "1 tbsp ground cumin",
+              "A generous pinch of cayenne pepper",
+              "Pepper, salt",
+              "Oil for frying",
+              "For the sauce:",
+              "250g Greek yogurt",
+              "2 sprigs mint",
+              "1 tsp lemon juice",
+              "Salt, pepper"
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "ea623a0b-3290-449d-8d16-ddadb88182be",
       "title": "Chili con Carne",
       "category": "Plat",
@@ -73,6 +616,2187 @@
       "created_at": "2026-12-15T13:22:09.460852+00:00",
       "tags": [],
       "origins": [],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Slice the onion and fry it gently in the oil",
+              "Add the meat and the crushed garlic, and cook until the meat is browned",
+              "Add the tomatoes, the spices, salt and pepper, and let simmer for 20 minutes",
+              "Add the bell pepper cut into pieces and cook for 10 minutes",
+              "Add the beans, adjust the seasoning, and simmer for another 10 minutes"
+            ],
+            "ingredients": [
+              "18 oz ground beef",
+              "1 onion",
+              "2 cloves garlic",
+              "1 green bell pepper",
+              "1 large can of tomatoes (14 oz), drained",
+              "1 packet of chili spice mix",
+              "salt, pepper",
+              "1 can of kidney beans, drained",
+              "4 tbsp oil"
+            ]
+          },
+          "key": "96tew6",
+          "orig": {
+            "steps": [
+              "Slice the onion and fry it gently in the oil",
+              "Add the meat and the crushed garlic, and cook until the meat is browned",
+              "Add the tomatoes, the spices, salt and pepper, and let simmer for 20 minutes",
+              "Add the bell pepper cut into pieces and cook for 10 minutes",
+              "Add the beans, adjust the seasoning, and simmer for another 10 minutes"
+            ],
+            "ingredients": [
+              "500 g ground beef",
+              "1 onion",
+              "2 cloves garlic",
+              "1 green bell pepper",
+              "1 large can of tomatoes (400 g), drained",
+              "1 packet of chili spice mix",
+              "salt, pepper",
+              "1 can of kidney beans, drained",
+              "4 tbsp oil"
+            ]
+          },
+          "notes": "This is even better when made the day before. You can add a few drops of Tabasco or another hot chili if it's not spicy enough. You can also crumble in a beef stock cube at the same time as the tomatoes and spices, which really boosts the flavor.",
+          "title": "Chili con Carne",
+          "metric": {
+            "steps": [
+              "Slice the onion and fry it gently in the oil",
+              "Add the meat and the crushed garlic, and cook until the meat is browned",
+              "Add the tomatoes, the spices, salt and pepper, and let simmer for 20 minutes",
+              "Add the bell pepper cut into pieces and cook for 10 minutes",
+              "Add the beans, adjust the seasoning, and simmer for another 10 minutes"
+            ],
+            "ingredients": [
+              "500 g ground beef",
+              "1 onion",
+              "2 cloves garlic",
+              "1 green bell pepper",
+              "1 large can of tomatoes (400 g), drained",
+              "1 packet of chili spice mix",
+              "salt, pepper",
+              "1 can of kidney beans, drained",
+              "4 tbsp oil"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "18b3cde9-23dd-43fd-b33d-4baee98755f6",
+      "title": "Chocolate Guinness Cake",
+      "category": "Pâtisserie",
+      "serves": 12,
+      "prep": "",
+      "cook": "45 min",
+      "ingredients": [
+        "Le gâteau :",
+        "250 ml de bière Guinness (non remplaçable !)",
+        "250g de beurre doux",
+        "75g de cacao non sucré en poudre (van Houten, par exemple)",
+        "390g de sucre en poudre",
+        "150ml de crème fraîche ou de yaourt grec",
+        "2 grands oeufs",
+        "1 càs d'extrait de vanille",
+        "1 sachet de sucre vanillé",
+        "275g de farine T45",
+        "2,5 càc de bicarbonate de soude alimentaire",
+        "Le glaçage :",
+        "300 de fromage frais ; Philadelphia marche le mieux",
+        "150g de sucre glace",
+        "2 càc de Maïzena",
+        "125ml de crème fleurette 30%"
+      ],
+      "steps": [
+        "Chauffer le four à 180°C.",
+        "Beurrer et chemiser un moule à manqué à fond amovible de 23 cm de diamètre.",
+        "Verser la Guinness dans une grande et large casserole (elle servira de bol de mixage), y ajouter le beurre coupé en morceaux et faire chauffer à feu moyen sans faire bouillir jusqu'à ce que le beurre soit fondu.",
+        "À l'aide d'un fouet, ajouter le cacao et les deux sucres et laisser légèrement refroidir.",
+        "Battre ensemble les oeufs, la crème et l'extrait de vanille, puis verser ce mélange dans la casserole, mélanger.",
+        "Ajouter la farine et le bicarbonate.",
+        "Verser la pâte dans le moule et enfourner pour environ 45 minutes.",
+        "Tester la cuisson avec un cure-dent. Si ce n'est pas assez cuit, prolonger de 10/15 minutes.",
+        "Laisser refroidir entièrement sur une grille avant de démouler !",
+        "Pour le glaçage, il faut battre le fromage pour l'assouplir, puis y rajouter le sucre glace et l'amidon tamisés.",
+        "Monter la crème fleurette en Chantilly bien ferme puis l'incorporer doucement au fromage à l'aide d'une Maryse (un peu comme vous feriez pour des blancs d'oeufs montés en neige).",
+        "Étaler le glaçage sur le haut du gâteau pour qu'il ressemble à une pinte de Guinness mousseuse."
+      ],
+      "notes": "",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Chauffer le four à 350°F.",
+            "Beurrer et chemiser un moule à manqué à fond amovible de 23 cm de diamètre.",
+            "Verser la Guinness dans une grande et large casserole (elle servira de bol de mixage), y ajouter le beurre coupé en morceaux et faire chauffer à feu moyen sans faire bouillir jusqu'à ce que le beurre soit fondu.",
+            "À l'aide d'un fouet, ajouter le cacao et les deux sucres et laisser légèrement refroidir.",
+            "Battre ensemble les oeufs, la crème et l'extrait de vanille, puis verser ce mélange dans la casserole, mélanger.",
+            "Ajouter la farine et le bicarbonate.",
+            "Verser la pâte dans le moule et enfourner pour environ 45 minutes.",
+            "Tester la cuisson avec un cure-dent. Si ce n'est pas assez cuit, prolonger de 10/15 minutes.",
+            "Laisser refroidir entièrement sur une grille avant de démouler !",
+            "Pour le glaçage, il faut battre le fromage pour l'assouplir, puis y rajouter le sucre glace et l'amidon tamisés.",
+            "Monter la crème fleurette en Chantilly bien ferme puis l'incorporer doucement au fromage à l'aide d'une Maryse (un peu comme vous feriez pour des blancs d'oeufs montés en neige).",
+            "Étaler le glaçage sur le haut du gâteau pour qu'il ressemble à une pinte de Guinness mousseuse."
+          ],
+          "ingredients": [
+            "Le gâteau :",
+            "1 cup de bière Guinness (non remplaçable !)",
+            "1 cup de beurre doux",
+            "¾ cup + 2 tablespoons de cacao non sucré en poudre (van Houten, par exemple)",
+            "2 cups de sucre en poudre",
+            "⅔ cup de crème fraîche ou de yaourt grec",
+            "2 grands oeufs",
+            "1 càs d'extrait de vanille",
+            "1 sachet de sucre vanillé",
+            "2 ¼ cups de farine T45",
+            "2,5 càc de bicarbonate de soude alimentaire",
+            "Le glaçage :",
+            "10 ½ oz de fromage frais ; Philadelphia marche le mieux",
+            "1 ¼ cups de sucre glace",
+            "2 càc de Maïzena",
+            "½ cup de crème fleurette 30%"
+          ]
+        },
+        "key": "2tylcr",
+        "metric": {
+          "steps": [
+            "Chauffer le four à 180°C.",
+            "Beurrer et chemiser un moule à manqué à fond amovible de 23 cm de diamètre.",
+            "Verser la Guinness dans une grande et large casserole (elle servira de bol de mixage), y ajouter le beurre coupé en morceaux et faire chauffer à feu moyen sans faire bouillir jusqu'à ce que le beurre soit fondu.",
+            "À l'aide d'un fouet, ajouter le cacao et les deux sucres et laisser légèrement refroidir.",
+            "Battre ensemble les oeufs, la crème et l'extrait de vanille, puis verser ce mélange dans la casserole, mélanger.",
+            "Ajouter la farine et le bicarbonate.",
+            "Verser la pâte dans le moule et enfourner pour environ 45 minutes.",
+            "Tester la cuisson avec un cure-dent. Si ce n'est pas assez cuit, prolonger de 10/15 minutes.",
+            "Laisser refroidir entièrement sur une grille avant de démouler !",
+            "Pour le glaçage, il faut battre le fromage pour l'assouplir, puis y rajouter le sucre glace et l'amidon tamisés.",
+            "Monter la crème fleurette en Chantilly bien ferme puis l'incorporer doucement au fromage à l'aide d'une Maryse (un peu comme vous feriez pour des blancs d'oeufs montés en neige).",
+            "Étaler le glaçage sur le haut du gâteau pour qu'il ressemble à une pinte de Guinness mousseuse."
+          ],
+          "ingredients": [
+            "Le gâteau :",
+            "250 ml de bière Guinness (non remplaçable !)",
+            "250g de beurre doux",
+            "75g de cacao non sucré en poudre (van Houten, par exemple)",
+            "390g de sucre en poudre",
+            "150ml de crème fraîche ou de yaourt grec",
+            "2 grands oeufs",
+            "1 càs d'extrait de vanille",
+            "1 sachet de sucre vanillé",
+            "275g de farine T45",
+            "2,5 càc de bicarbonate de soude alimentaire",
+            "Le glaçage :",
+            "300 de fromage frais ; Philadelphia marche le mieux",
+            "150g de sucre glace",
+            "2 càc de Maïzena",
+            "125ml de crème fleurette 30%"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:33:44.338143+00:00",
+      "tags": [
+        "Végétarien",
+        "Pour les fêtes"
+      ],
+      "origins": [
+        "IE"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Heat the oven to 350°F.",
+              "Butter and line a 23 cm round springform pan.",
+              "Pour the Guinness into a large, wide saucepan (it will double as your mixing bowl), add the butter cut into pieces, and heat over medium heat, without letting it boil, until the butter has melted.",
+              "Whisk in the cocoa and both sugars, then let cool slightly.",
+              "Beat the eggs, crème fraîche and vanilla extract together, then pour this mixture into the saucepan and stir well.",
+              "Add the flour and baking soda.",
+              "Pour the batter into the pan and bake for about 45 minutes.",
+              "Check that it's cooked with a toothpick. If it isn't quite done, bake for another 10 to 15 minutes.",
+              "Let cool completely on a wire rack before removing it from the pan!",
+              "For the frosting, beat the cream cheese to soften it, then add the sifted powdered sugar and cornstarch.",
+              "Whip the cream until it forms really firm peaks, then gently fold it into the cream cheese with a spatula (much as you would with whipped egg whites).",
+              "Spread the frosting over the top of the cake so it looks like a frothy pint of Guinness."
+            ],
+            "ingredients": [
+              "The cake:",
+              "1 cup Guinness beer (no substitutes!)",
+              "1 cup unsalted butter",
+              "¾ cup + 2 tablespoons unsweetened cocoa powder (van Houten, for example)",
+              "2 cups granulated sugar",
+              "⅔ cup crème fraîche or Greek yogurt",
+              "2 large eggs",
+              "1 tbsp vanilla extract",
+              "1 packet vanilla sugar",
+              "2 ¼ cups all-purpose flour (T45)",
+              "2.5 tsp baking soda",
+              "The frosting:",
+              "10 ½ oz cream cheese; Philadelphia works best",
+              "1 ¼ cups powdered sugar",
+              "2 tsp cornstarch (Maizena)",
+              "½ cup heavy whipping cream, 30% fat"
+            ]
+          },
+          "key": "rpn62b",
+          "orig": {
+            "steps": [
+              "Heat the oven to 180°C.",
+              "Butter and line a 23 cm round loose-bottomed cake tin.",
+              "Pour the Guinness into a large, wide saucepan (it will double as your mixing bowl), add the butter cut into pieces, and heat over a medium heat, without letting it boil, until the butter has melted.",
+              "Whisk in the cocoa and both sugars, then leave to cool slightly.",
+              "Beat the eggs, crème fraîche and vanilla extract together, then pour this mixture into the saucepan and stir well.",
+              "Add the flour and bicarbonate of soda.",
+              "Pour the batter into the tin and bake for about 45 minutes.",
+              "Check that it's cooked with a toothpick. If it isn't quite done, bake for another 10 to 15 minutes.",
+              "Leave to cool completely on a wire rack before taking it out of the tin!",
+              "For the frosting, beat the cream cheese to soften it, then add the sifted icing sugar and cornflour.",
+              "Whip the cream until it forms really firm peaks, then gently fold it into the cream cheese with a spatula (much as you would with whisked egg whites).",
+              "Spread the frosting over the top of the cake so it looks like a frothy pint of Guinness."
+            ],
+            "ingredients": [
+              "The cake:",
+              "250 ml Guinness beer (no substitutes!)",
+              "250g unsalted butter",
+              "75g unsweetened cocoa powder (van Houten, for example)",
+              "390g caster sugar",
+              "150ml crème fraîche or Greek yogurt",
+              "2 large eggs",
+              "1 tbsp vanilla extract",
+              "1 packet vanilla sugar",
+              "275g plain flour (T45)",
+              "2.5 tsp bicarbonate of soda",
+              "The frosting:",
+              "300g cream cheese; Philadelphia works best",
+              "150g icing sugar",
+              "2 tsp cornflour (Maizena)",
+              "125ml whipping cream, 30% fat"
+            ]
+          },
+          "notes": "",
+          "title": "Chocolate Guinness Cake",
+          "metric": {
+            "steps": [
+              "Heat the oven to 180°C.",
+              "Butter and line a 23 cm round loose-bottomed cake tin.",
+              "Pour the Guinness into a large, wide saucepan (it will double as your mixing bowl), add the butter cut into pieces, and heat over a medium heat, without letting it boil, until the butter has melted.",
+              "Whisk in the cocoa and both sugars, then leave to cool slightly.",
+              "Beat the eggs, crème fraîche and vanilla extract together, then pour this mixture into the saucepan and stir well.",
+              "Add the flour and bicarbonate of soda.",
+              "Pour the batter into the tin and bake for about 45 minutes.",
+              "Check that it's cooked with a toothpick. If it isn't quite done, bake for another 10 to 15 minutes.",
+              "Leave to cool completely on a wire rack before taking it out of the tin!",
+              "For the frosting, beat the cream cheese to soften it, then add the sifted icing sugar and cornflour.",
+              "Whip the cream until it forms really firm peaks, then gently fold it into the cream cheese with a spatula (much as you would with whisked egg whites).",
+              "Spread the frosting over the top of the cake so it looks like a frothy pint of Guinness."
+            ],
+            "ingredients": [
+              "The cake:",
+              "250 ml Guinness beer (no substitutes!)",
+              "250g unsalted butter",
+              "75g unsweetened cocoa powder (van Houten, for example)",
+              "390g caster sugar",
+              "150ml crème fraîche or Greek yogurt",
+              "2 large eggs",
+              "1 tbsp vanilla extract",
+              "1 packet vanilla sugar",
+              "275g plain flour (T45)",
+              "2.5 tsp bicarbonate of soda",
+              "The frosting:",
+              "300g cream cheese; Philadelphia works best",
+              "150g icing sugar",
+              "2 tsp cornflour (Maizena)",
+              "125ml whipping cream, 30% fat"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "3e9df75b-de61-428e-9fad-924e12a8256d",
+      "title": "Crème au Chocolat Noir (Chocolate Pudding)",
+      "category": "Dessert",
+      "serves": 4,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "Pour la crème :",
+        "3 càs de cacao en poudre",
+        "175g de sucre en poudre",
+        "32g de Maizena",
+        "une bonne pincée de sel",
+        "3 jaunes d’œufs (grands œufs)",
+        "550 ml de lait entier",
+        "60 g de chocolat noir à 99% (Lindt, par exemple) en petits morceaux",
+        "1/2 càc d’extrait de vanille",
+        "Pour la chantilly :",
+        "250 ml de crème liquide à 30% de MG",
+        "2 sachets de sucre vanillé"
+      ],
+      "steps": [
+        "Dans une casserole, mélanger le sucre, la Maïzena, le sel et le cacao avec un fouet.",
+        "Ajouter progressivement la moitié du lait en mélangeant bien jusqu’à obtenir un mélange lisse et sans grumeaux.",
+        "Ajouter le reste du lait et les jaunes d’œuf, puis chauffer le mélange progressivement sur feu moyen en mélangeant constamment avec un fouet. Le liquide doit finir par frémir et commencer à s’épaissir.",
+        "Dès que cela commence à épaissir, réduire le feu et continuer à mélanger avec une Maryse jusqu’à ce que le mélange devienne ferme et se tienne.",
+        "Retirer alors du feu, ajouter la vanille et le chocolat noir et mélanger jusqu’à ce que le chocolat soit fondu et complètement incorporé dans la crème.",
+        "Répartir la crème dans 4-6 petits bols (ou un grand) ; filmer au contact et mettre au frais au moins 2 heures.",
+        "Avant de servir, ajouter le sucre vanillé dans la crème liquide et monter en chantilly assez ferme. Poser la chantilly sur la crème au chocolat."
+      ],
+      "notes": "La crème peut être réalisée 1-2 jours avant d'être servie, mais il faut faire la chantilly minute",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Dans une casserole, mélanger le sucre, la Maïzena, le sel et le cacao avec un fouet.",
+            "Ajouter progressivement la moitié du lait en mélangeant bien jusqu’à obtenir un mélange lisse et sans grumeaux.",
+            "Ajouter le reste du lait et les jaunes d’œuf, puis chauffer le mélange progressivement sur feu moyen en mélangeant constamment avec un fouet. Le liquide doit finir par frémir et commencer à s’épaissir.",
+            "Dès que cela commence à épaissir, réduire le feu et continuer à mélanger avec une Maryse jusqu’à ce que le mélange devienne ferme et se tienne.",
+            "Retirer alors du feu, ajouter la vanille et le chocolat noir et mélanger jusqu’à ce que le chocolat soit fondu et complètement incorporé dans la crème.",
+            "Répartir la crème dans 4-6 petits bols (ou un grand) ; filmer au contact et mettre au frais au moins 2 heures.",
+            "Avant de servir, ajouter le sucre vanillé dans la crème liquide et monter en chantilly assez ferme. Poser la chantilly sur la crème au chocolat."
+          ],
+          "ingredients": [
+            "Pour la crème :",
+            "3 càs de cacao en poudre",
+            "¾ cup + 2 c. à soupe de sucre en poudre",
+            "¼ cup de Maizena",
+            "une bonne pincée de sel",
+            "3 jaunes d’œufs (grands œufs)",
+            "2 ¼ cups de lait entier",
+            "2 oz de chocolat noir à 99% (Lindt, par exemple) en petits morceaux",
+            "1/2 càc d’extrait de vanille",
+            "Pour la chantilly :",
+            "1 cup de crème liquide à 30% de MG",
+            "2 sachets de sucre vanillé"
+          ]
+        },
+        "key": "o4o15y",
+        "metric": {
+          "steps": [
+            "Dans une casserole, mélanger le sucre, la Maïzena, le sel et le cacao avec un fouet.",
+            "Ajouter progressivement la moitié du lait en mélangeant bien jusqu’à obtenir un mélange lisse et sans grumeaux.",
+            "Ajouter le reste du lait et les jaunes d’œuf, puis chauffer le mélange progressivement sur feu moyen en mélangeant constamment avec un fouet. Le liquide doit finir par frémir et commencer à s’épaissir.",
+            "Dès que cela commence à épaissir, réduire le feu et continuer à mélanger avec une Maryse jusqu’à ce que le mélange devienne ferme et se tienne.",
+            "Retirer alors du feu, ajouter la vanille et le chocolat noir et mélanger jusqu’à ce que le chocolat soit fondu et complètement incorporé dans la crème.",
+            "Répartir la crème dans 4-6 petits bols (ou un grand) ; filmer au contact et mettre au frais au moins 2 heures.",
+            "Avant de servir, ajouter le sucre vanillé dans la crème liquide et monter en chantilly assez ferme. Poser la chantilly sur la crème au chocolat."
+          ],
+          "ingredients": [
+            "Pour la crème :",
+            "3 càs de cacao en poudre",
+            "175g de sucre en poudre",
+            "32g de Maizena",
+            "une bonne pincée de sel",
+            "3 jaunes d’œufs (grands œufs)",
+            "550 ml de lait entier",
+            "60 g de chocolat noir à 99% (Lindt, par exemple) en petits morceaux",
+            "1/2 càc d’extrait de vanille",
+            "Pour la chantilly :",
+            "250 ml de crème liquide à 30% de MG",
+            "2 sachets de sucre vanillé"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:32:15.52002+00:00",
+      "tags": [
+        "Végétarien",
+        "Œufs",
+        "Se prépare à l'avance"
+      ],
+      "origins": [
+        "US"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "In a saucepan, whisk together the sugar, cornstarch, salt and cocoa.",
+              "Gradually add half of the milk, whisking well until the mixture is smooth and free of lumps.",
+              "Add the rest of the milk and the egg yolks, then slowly heat the mixture over medium heat, whisking constantly. The liquid should eventually start to simmer and begin to thicken.",
+              "As soon as it starts to thicken, lower the heat and keep stirring with a rubber spatula until the mixture becomes thick and holds its shape.",
+              "Take it off the heat, add the vanilla and the dark chocolate, and stir until the chocolate has melted and is completely blended into the pudding.",
+              "Divide the pudding between 4-6 small bowls (or one large one); press plastic wrap directly onto the surface and chill for at least 2 hours.",
+              "Just before serving, add the vanilla sugar to the cream and whip until fairly stiff. Spoon the whipped cream over the chocolate pudding."
+            ],
+            "ingredients": [
+              "For the pudding:",
+              "3 tbsp cocoa powder",
+              "¾ cup + 2 tbsp granulated sugar",
+              "¼ cup cornstarch",
+              "a good pinch of salt",
+              "3 egg yolks (large eggs)",
+              "2 ¼ cups whole milk",
+              "2 oz 99% dark chocolate (such as Lindt), in small pieces",
+              "1/2 tsp vanilla extract",
+              "For the whipped cream:",
+              "1 cup heavy cream (30% fat)",
+              "2 packets vanilla sugar"
+            ]
+          },
+          "key": "u89jag",
+          "orig": {
+            "steps": [
+              "In a saucepan, whisk together the sugar, cornstarch, salt and cocoa.",
+              "Gradually add half of the milk, whisking well until the mixture is smooth and free of lumps.",
+              "Add the rest of the milk and the egg yolks, then slowly heat the mixture over medium heat, whisking constantly. The liquid should eventually start to simmer and begin to thicken.",
+              "As soon as it starts to thicken, lower the heat and keep stirring with a rubber spatula until the mixture becomes thick and holds its shape.",
+              "Take it off the heat, add the vanilla and the dark chocolate, and stir until the chocolate has melted and is completely blended into the pudding.",
+              "Divide the pudding between 4-6 small bowls (or one large one); press plastic wrap directly onto the surface and chill for at least 2 hours.",
+              "Just before serving, add the vanilla sugar to the cream and whip until fairly stiff. Spoon the whipped cream over the chocolate pudding."
+            ],
+            "ingredients": [
+              "For the pudding:",
+              "3 tbsp cocoa powder",
+              "175g granulated sugar",
+              "32g cornstarch",
+              "a good pinch of salt",
+              "3 egg yolks (large eggs)",
+              "550 ml whole milk",
+              "60 g 99% dark chocolate (such as Lindt), in small pieces",
+              "1/2 tsp vanilla extract",
+              "For the whipped cream:",
+              "250 ml heavy cream (30% fat)",
+              "2 packets vanilla sugar"
+            ]
+          },
+          "notes": "The pudding can be made 1-2 days before serving, but the whipped cream should be made at the last minute.",
+          "title": "Dark Chocolate Cream (Chocolate Pudding)",
+          "metric": {
+            "steps": [
+              "In a saucepan, whisk together the sugar, cornstarch, salt and cocoa.",
+              "Gradually add half of the milk, whisking well until the mixture is smooth and free of lumps.",
+              "Add the rest of the milk and the egg yolks, then slowly heat the mixture over medium heat, whisking constantly. The liquid should eventually start to simmer and begin to thicken.",
+              "As soon as it starts to thicken, lower the heat and keep stirring with a rubber spatula until the mixture becomes thick and holds its shape.",
+              "Take it off the heat, add the vanilla and the dark chocolate, and stir until the chocolate has melted and is completely blended into the pudding.",
+              "Divide the pudding between 4-6 small bowls (or one large one); press plastic wrap directly onto the surface and chill for at least 2 hours.",
+              "Just before serving, add the vanilla sugar to the cream and whip until fairly stiff. Spoon the whipped cream over the chocolate pudding."
+            ],
+            "ingredients": [
+              "For the pudding:",
+              "3 tbsp cocoa powder",
+              "175g granulated sugar",
+              "32g cornstarch",
+              "a good pinch of salt",
+              "3 egg yolks (large eggs)",
+              "550 ml whole milk",
+              "60 g 99% dark chocolate (such as Lindt), in small pieces",
+              "1/2 tsp vanilla extract",
+              "For the whipped cream:",
+              "250 ml heavy cream (30% fat)",
+              "2 packets vanilla sugar"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "70995289-2f88-402a-85ce-78f260eef7e6",
+      "title": "Curry rouge aux légumes",
+      "category": "Plat",
+      "serves": 4,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "1 à 2 bocaux (selon goût et degré de piquant souhaité) de pâte de curry rouge",
+        "1 boîte de lait de coco bio",
+        "1 petite boîte de pulpe de tomate",
+        "1 càs de beurre de cacahuète (facultatif)",
+        "2 oignons",
+        "1/2 butternut",
+        "1 patate douce",
+        "1 poivron rouge, coupé en lamelles",
+        "1 petite tête de brocoli, la couronne détaillée en fleurets et le tronc en dés",
+        "1 poignée d'épinards en branches congelés",
+        "100 g de lentilles à cuisson rapide (10 minutes)",
+        "Huile végétale",
+        "Sel, poivre",
+        "Pour servir :",
+        "Riz nature",
+        "Coriandre fraîche ciselée",
+        "Quartiers de citron vert"
+      ],
+      "steps": [
+        "Peler et couper en dés le butternut et la patate douce, les assaisonner d'une càs de pâte de curry, d'une càs d'huile, de sel et de poivre, les étaler sur une plaque et les faire rôtir au four 30 minutes à 200°C.",
+        "Pendant ce temps, émincer les oignons et les faire revenir dans une grande casserole avec de l'huile, jusqu'à ce qu'ils soient souples, puis ajouter la pâte de curry, le lait de coco, le beurre de cacahuète et la boîte de tomate. Bien mélanger et porter à ébullition.",
+        "Ajouter les légumes rôtis, le poivron, le tronc de brocoli et les lentilles et laisser cuire à petit bouillon pendant 10 minutes.",
+        "Au bout de 10 minutes, ajouter les fleurets de brocoli et les épinards et cuire encore 5 minutes.",
+        "Laisser refroidir et mettre au frais une nuit. Rectifier l'assaisonnement le lendemain en le réchauffant.",
+        "Servir avec du riz nature, de la coriandre fraîche ciselée et des quartiers de citron vert."
+      ],
+      "notes": "C'est la façon dont l'auteur l'a préparé samedi soir, mais les légumes peuvent être remplacés par d'autres au choix. À préparer la veille. Si la sauce est trop épaisse, la diluer avec un peu d'eau. De la même façon, si elle est trop épicée, rajouter plus de lait de coco.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Peler et couper en dés le butternut et la patate douce, les assaisonner d'une càs de pâte de curry, d'une càs d'huile, de sel et de poivre, les étaler sur une plaque et les faire rôtir au four 30 minutes à 400°F.",
+            "Pendant ce temps, émincer les oignons et les faire revenir dans une grande casserole avec de l'huile, jusqu'à ce qu'ils soient souples, puis ajouter la pâte de curry, le lait de coco, le beurre de cacahuète et la boîte de tomate. Bien mélanger et porter à ébullition.",
+            "Ajouter les légumes rôtis, le poivron, le tronc de brocoli et les lentilles et laisser cuire à petit bouillon pendant 10 minutes.",
+            "Au bout de 10 minutes, ajouter les fleurets de brocoli et les épinards et cuire encore 5 minutes.",
+            "Laisser refroidir et mettre au frais une nuit. Rectifier l'assaisonnement le lendemain en le réchauffant.",
+            "Servir avec du riz nature, de la coriandre fraîche ciselée et des quartiers de citron vert."
+          ],
+          "ingredients": [
+            "1 à 2 bocaux (selon goût et degré de piquant souhaité) de pâte de curry rouge",
+            "1 boîte de lait de coco bio",
+            "1 petite boîte de pulpe de tomate",
+            "1 càs de beurre de cacahuète (facultatif)",
+            "2 oignons",
+            "1/2 butternut",
+            "1 patate douce",
+            "1 poivron rouge, coupé en lamelles",
+            "1 petite tête de brocoli, la couronne détaillée en fleurets et le tronc en dés",
+            "1 poignée d'épinards en branches congelés",
+            "½ cup de lentilles à cuisson rapide (10 minutes)",
+            "Huile végétale",
+            "Sel, poivre",
+            "Pour servir :",
+            "Riz nature",
+            "Coriandre fraîche ciselée",
+            "Quartiers de citron vert"
+          ]
+        },
+        "key": "v2vonp",
+        "metric": {
+          "steps": [
+            "Peler et couper en dés le butternut et la patate douce, les assaisonner d'une càs de pâte de curry, d'une càs d'huile, de sel et de poivre, les étaler sur une plaque et les faire rôtir au four 30 minutes à 200°C.",
+            "Pendant ce temps, émincer les oignons et les faire revenir dans une grande casserole avec de l'huile, jusqu'à ce qu'ils soient souples, puis ajouter la pâte de curry, le lait de coco, le beurre de cacahuète et la boîte de tomate. Bien mélanger et porter à ébullition.",
+            "Ajouter les légumes rôtis, le poivron, le tronc de brocoli et les lentilles et laisser cuire à petit bouillon pendant 10 minutes.",
+            "Au bout de 10 minutes, ajouter les fleurets de brocoli et les épinards et cuire encore 5 minutes.",
+            "Laisser refroidir et mettre au frais une nuit. Rectifier l'assaisonnement le lendemain en le réchauffant.",
+            "Servir avec du riz nature, de la coriandre fraîche ciselée et des quartiers de citron vert."
+          ],
+          "ingredients": [
+            "1 à 2 bocaux (selon goût et degré de piquant souhaité) de pâte de curry rouge",
+            "1 boîte de lait de coco bio",
+            "1 petite boîte de pulpe de tomate",
+            "1 càs de beurre de cacahuète (facultatif)",
+            "2 oignons",
+            "1/2 butternut",
+            "1 patate douce",
+            "1 poivron rouge, coupé en lamelles",
+            "1 petite tête de brocoli, la couronne détaillée en fleurets et le tronc en dés",
+            "1 poignée d'épinards en branches congelés",
+            "100 g de lentilles à cuisson rapide (10 minutes)",
+            "Huile végétale",
+            "Sel, poivre",
+            "Pour servir :",
+            "Riz nature",
+            "Coriandre fraîche ciselée",
+            "Quartiers de citron vert"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:50:09.830156+00:00",
+      "tags": [
+        "Végétarien",
+        "Végan",
+        "Légumes",
+        "Épicé",
+        "Se prépare à l'avance"
+      ],
+      "origins": [
+        "IN"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Peel and dice the butternut squash and sweet potato, season them with 1 tbsp of curry paste, 1 tbsp of oil, salt and pepper, spread them out on a baking sheet and roast in the oven for 30 minutes at 400°F.",
+              "Meanwhile, slice the onions and sauté them in a large pot with some oil until soft, then add the curry paste, coconut milk, peanut butter and the can of tomato. Mix well and bring to a boil.",
+              "Add the roasted vegetables, the bell pepper, the broccoli stalk and the lentils, and simmer gently for 10 minutes.",
+              "After 10 minutes, add the broccoli florets and the spinach and cook for another 5 minutes.",
+              "Let cool and refrigerate overnight. Adjust the seasoning the next day as you reheat it.",
+              "Serve with plain rice, chopped fresh cilantro and lime wedges."
+            ],
+            "ingredients": [
+              "1 to 2 jars (depending on taste and how spicy you like it) of red curry paste",
+              "1 can of organic coconut milk",
+              "1 small can of tomato pulp",
+              "1 tbsp peanut butter (optional)",
+              "2 onions",
+              "1/2 butternut squash",
+              "1 sweet potato",
+              "1 red bell pepper, cut into strips",
+              "1 small head of broccoli, the crown cut into florets and the stalk diced",
+              "1 handful of frozen whole-leaf spinach",
+              "½ cup quick-cooking lentils (10 minutes)",
+              "Vegetable oil",
+              "Salt, pepper",
+              "To serve:",
+              "Plain rice",
+              "Chopped fresh cilantro",
+              "Lime wedges"
+            ]
+          },
+          "key": "ttrp8n",
+          "orig": {
+            "steps": [
+              "Peel and dice the butternut squash and sweet potato, season them with 1 tbsp of curry paste, 1 tbsp of oil, salt and pepper, spread them out on a baking sheet and roast in the oven for 30 minutes at 200°C.",
+              "Meanwhile, slice the onions and sauté them in a large pot with some oil until soft, then add the curry paste, coconut milk, peanut butter and the can of tomato. Mix well and bring to a boil.",
+              "Add the roasted vegetables, the bell pepper, the broccoli stalk and the lentils, and simmer gently for 10 minutes.",
+              "After 10 minutes, add the broccoli florets and the spinach and cook for another 5 minutes.",
+              "Let cool and refrigerate overnight. Adjust the seasoning the next day as you reheat it.",
+              "Serve with plain rice, chopped fresh cilantro and lime wedges."
+            ],
+            "ingredients": [
+              "1 to 2 jars (depending on taste and how spicy you like it) of red curry paste",
+              "1 can of organic coconut milk",
+              "1 small can of tomato pulp",
+              "1 tbsp peanut butter (optional)",
+              "2 onions",
+              "1/2 butternut squash",
+              "1 sweet potato",
+              "1 red bell pepper, cut into strips",
+              "1 small head of broccoli, the crown cut into florets and the stalk diced",
+              "1 handful of frozen whole-leaf spinach",
+              "100 g quick-cooking lentils (10 minutes)",
+              "Vegetable oil",
+              "Salt, pepper",
+              "To serve:",
+              "Plain rice",
+              "Chopped fresh cilantro",
+              "Lime wedges"
+            ]
+          },
+          "notes": "This is how the author made it on Saturday night, but the vegetables can be swapped for others of your choice. Make it the day before. If the sauce is too thick, thin it with a little water. Likewise, if it's too spicy, add more coconut milk.",
+          "title": "Red Vegetable Curry",
+          "metric": {
+            "steps": [
+              "Peel and dice the butternut squash and sweet potato, season them with 1 tbsp of curry paste, 1 tbsp of oil, salt and pepper, spread them out on a baking sheet and roast in the oven for 30 minutes at 200°C.",
+              "Meanwhile, slice the onions and sauté them in a large pot with some oil until soft, then add the curry paste, coconut milk, peanut butter and the can of tomato. Mix well and bring to a boil.",
+              "Add the roasted vegetables, the bell pepper, the broccoli stalk and the lentils, and simmer gently for 10 minutes.",
+              "After 10 minutes, add the broccoli florets and the spinach and cook for another 5 minutes.",
+              "Let cool and refrigerate overnight. Adjust the seasoning the next day as you reheat it.",
+              "Serve with plain rice, chopped fresh cilantro and lime wedges."
+            ],
+            "ingredients": [
+              "1 to 2 jars (depending on taste and how spicy you like it) of red curry paste",
+              "1 can of organic coconut milk",
+              "1 small can of tomato pulp",
+              "1 tbsp peanut butter (optional)",
+              "2 onions",
+              "1/2 butternut squash",
+              "1 sweet potato",
+              "1 red bell pepper, cut into strips",
+              "1 small head of broccoli, the crown cut into florets and the stalk diced",
+              "1 handful of frozen whole-leaf spinach",
+              "100 g quick-cooking lentils (10 minutes)",
+              "Vegetable oil",
+              "Salt, pepper",
+              "To serve:",
+              "Plain rice",
+              "Chopped fresh cilantro",
+              "Lime wedges"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "5b7d2c2e-1ca5-46bf-9bcc-5f6f1761afd7",
+      "title": "Dip au Philadelphia, citron vert et coriandre",
+      "category": "Apéritif",
+      "serves": 0,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "300g Philadelphia, à température ambiante",
+        "1-2 citrons verts (jus et zeste râpé)",
+        "1 bouquet de coriandre",
+        "Sel, poivre",
+        "Jalapeños en conserve, ou Tabasco vert",
+        "Doritos nature",
+        "Carottes/céleri coupés en bâtonnets"
+      ],
+      "steps": [
+        "Mélanger le Philadelphia avec le zeste de citron vert, le sel et le poivre. Ajouter peu à peu le jus jusqu'à ce que la consistance devienne un peu plus onctueuse, mais pas trop liquide.",
+        "Hacher finement 1-2 tranches de jalapeños sans les graines et les ajouter. Hacher la coriandre et l'ajouter également.",
+        "Laisser reposer, puis goûter et rectifier l'assaisonnement.",
+        "Si ton hachoir est assez grand, tu peux tout mettre ensemble dedans ; sinon, hacher seulement la coriandre et les jalapeños et les ajouter au fromage. Servir avec les Doritos et les bâtonnets de légumes."
+      ],
+      "notes": "Je boirais bien avec ça une Corona ou une Margarita.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Mélanger le Philadelphia avec le zeste de citron vert, le sel et le poivre. Ajouter peu à peu le jus jusqu'à ce que la consistance devienne un peu plus onctueuse, mais pas trop liquide.",
+            "Hacher finement 1-2 tranches de jalapeños sans les graines et les ajouter. Hacher la coriandre et l'ajouter également.",
+            "Laisser reposer, puis goûter et rectifier l'assaisonnement.",
+            "Si ton hachoir est assez grand, tu peux tout mettre ensemble dedans ; sinon, hacher seulement la coriandre et les jalapeños et les ajouter au fromage. Servir avec les Doritos et les bâtonnets de légumes."
+          ],
+          "ingredients": [
+            "10 ½ oz Philadelphia, à température ambiante",
+            "1-2 citrons verts (jus et zeste râpé)",
+            "1 bouquet de coriandre",
+            "Sel, poivre",
+            "Jalapeños en conserve, ou Tabasco vert",
+            "Doritos nature",
+            "Carottes/céleri coupés en bâtonnets"
+          ]
+        },
+        "key": "1v6tz01",
+        "metric": {
+          "steps": [
+            "Mélanger le Philadelphia avec le zeste de citron vert, le sel et le poivre. Ajouter peu à peu le jus jusqu'à ce que la consistance devienne un peu plus onctueuse, mais pas trop liquide.",
+            "Hacher finement 1-2 tranches de jalapeños sans les graines et les ajouter. Hacher la coriandre et l'ajouter également.",
+            "Laisser reposer, puis goûter et rectifier l'assaisonnement.",
+            "Si ton hachoir est assez grand, tu peux tout mettre ensemble dedans ; sinon, hacher seulement la coriandre et les jalapeños et les ajouter au fromage. Servir avec les Doritos et les bâtonnets de légumes."
+          ],
+          "ingredients": [
+            "300g Philadelphia, à température ambiante",
+            "1-2 citrons verts (jus et zeste râpé)",
+            "1 bouquet de coriandre",
+            "Sel, poivre",
+            "Jalapeños en conserve, ou Tabasco vert",
+            "Doritos nature",
+            "Carottes/céleri coupés en bâtonnets"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:35:02.492585+00:00",
+      "tags": [
+        "Végétarien",
+        "Rapide",
+        "Légumes",
+        "Épicé"
+      ],
+      "origins": [],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Mix the Philadelphia with the lime zest, salt and pepper. Gradually add the juice until the consistency becomes a little creamier, but not too runny.",
+              "Finely chop 1-2 slices of jalapeños, without the seeds, and stir them in. Chop the cilantro and add it as well.",
+              "Let it rest, then taste and adjust the seasoning.",
+              "If your food processor is big enough, you can put everything in together; otherwise, just chop the cilantro and jalapeños and stir them into the cheese. Serve with the Doritos and the vegetable sticks."
+            ],
+            "ingredients": [
+              "10 ½ oz Philadelphia cream cheese, at room temperature",
+              "1-2 limes (juice and grated zest)",
+              "1 bunch of cilantro",
+              "Salt, pepper",
+              "Jarred jalapeños, or green Tabasco",
+              "Plain Doritos",
+              "Carrots/celery, cut into sticks"
+            ]
+          },
+          "key": "jq98g0",
+          "orig": {
+            "steps": [
+              "Mix the Philadelphia with the lime zest, salt and pepper. Gradually add the juice until the consistency becomes a little creamier, but not too runny.",
+              "Finely chop 1-2 slices of jalapeños, without the seeds, and stir them in. Chop the cilantro and add it as well.",
+              "Let it rest, then taste and adjust the seasoning.",
+              "If your food processor is big enough, you can put everything in together; otherwise, just chop the cilantro and jalapeños and stir them into the cheese. Serve with the Doritos and the vegetable sticks."
+            ],
+            "ingredients": [
+              "300g Philadelphia cream cheese, at room temperature",
+              "1-2 limes (juice and grated zest)",
+              "1 bunch of cilantro",
+              "Salt, pepper",
+              "Jarred jalapeños, or green Tabasco",
+              "Plain Doritos",
+              "Carrots/celery, cut into sticks"
+            ]
+          },
+          "notes": "I'd happily sip a Corona or a Margarita with this.",
+          "title": "Philadelphia, Lime and Cilantro Dip",
+          "metric": {
+            "steps": [
+              "Mix the Philadelphia with the lime zest, salt and pepper. Gradually add the juice until the consistency becomes a little creamier, but not too runny.",
+              "Finely chop 1-2 slices of jalapeños, without the seeds, and stir them in. Chop the cilantro and add it as well.",
+              "Let it rest, then taste and adjust the seasoning.",
+              "If your food processor is big enough, you can put everything in together; otherwise, just chop the cilantro and jalapeños and stir them into the cheese. Serve with the Doritos and the vegetable sticks."
+            ],
+            "ingredients": [
+              "300g Philadelphia cream cheese, at room temperature",
+              "1-2 limes (juice and grated zest)",
+              "1 bunch of cilantro",
+              "Salt, pepper",
+              "Jarred jalapeños, or green Tabasco",
+              "Plain Doritos",
+              "Carrots/celery, cut into sticks"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "93f810dd-007e-43bf-9bb7-4deecb9465ad",
+      "title": "Dip d'épinards et artichauts gratiné",
+      "category": "Apéritif",
+      "serves": 10,
+      "prep": "",
+      "cook": "30-40 min",
+      "ingredients": [
+        "230g de Philadelphia",
+        "2 grandes càs de moutarde forte",
+        "2 grandes càs de mayonnaise américaine",
+        "1 yaourt grec",
+        "340g d'artichauts à l'huile, hachés",
+        "290 g d'épinards hachés surgelés, décongelés et bien essorés",
+        "250g + 100g de mozzarella râpée",
+        "Poivre, Tabasco",
+        "Des toasts ou crackers pour servir"
+      ],
+      "steps": [
+        "Chauffer le four à 200°C.",
+        "Beurrer un plat de 23cm.",
+        "Dans un bol, mélanger bien le Philadelphia avec la moutarde, la mayonnaise et le yaourt grec, et assaisonner de poivre et de Tabasco.",
+        "Ajouter les artichauts, les épinards et 250g de mozzarella râpée, mélanger bien.",
+        "Étaler le mélange dans le plat allant au four et saupoudrer des 100g de mozzarella restants.",
+        "Enfourner pendant 30-40 minutes, puis servir chaud avec des toasts ou crackers."
+      ],
+      "notes": "",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Chauffer le four à 400°F.",
+            "Beurrer un plat de 23cm.",
+            "Dans un bol, mélanger bien le Philadelphia avec la moutarde, la mayonnaise et le yaourt grec, et assaisonner de poivre et de Tabasco.",
+            "Ajouter les artichauts, les épinards et 9 oz de mozzarella râpée, mélanger bien.",
+            "Étaler le mélange dans le plat allant au four et saupoudrer des 3 ½ oz de mozzarella restants.",
+            "Enfourner pendant 30-40 minutes, puis servir chaud avec des toasts ou crackers."
+          ],
+          "ingredients": [
+            "8 oz de Philadelphia",
+            "2 grandes càs de moutarde forte",
+            "2 grandes càs de mayonnaise américaine",
+            "1 yaourt grec",
+            "12 oz d'artichauts à l'huile, hachés",
+            "10 oz d'épinards hachés surgelés, décongelés et bien essorés",
+            "9 oz + 3 ½ oz de mozzarella râpée",
+            "Poivre, Tabasco",
+            "Des toasts ou crackers pour servir"
+          ]
+        },
+        "key": "5g2txp",
+        "metric": {
+          "steps": [
+            "Chauffer le four à 200°C.",
+            "Beurrer un plat de 23cm.",
+            "Dans un bol, mélanger bien le Philadelphia avec la moutarde, la mayonnaise et le yaourt grec, et assaisonner de poivre et de Tabasco.",
+            "Ajouter les artichauts, les épinards et 250g de mozzarella râpée, mélanger bien.",
+            "Étaler le mélange dans le plat allant au four et saupoudrer des 100g de mozzarella restants.",
+            "Enfourner pendant 30-40 minutes, puis servir chaud avec des toasts ou crackers."
+          ],
+          "ingredients": [
+            "230g de Philadelphia",
+            "2 grandes càs de moutarde forte",
+            "2 grandes càs de mayonnaise américaine",
+            "1 yaourt grec",
+            "340g d'artichauts à l'huile, hachés",
+            "290 g d'épinards hachés surgelés, décongelés et bien essorés",
+            "250g + 100g de mozzarella râpée",
+            "Poivre, Tabasco",
+            "Des toasts ou crackers pour servir"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:38:21.097383+00:00",
+      "tags": [
+        "Végétarien",
+        "Légumes",
+        "Pour les fêtes"
+      ],
+      "origins": [],
+      "photos": [],
+      "translations": null
+    },
+    {
+      "id": "e781c51b-2a58-49e9-aa8c-67718cb698ad",
+      "title": "Dip TEX-MEX",
+      "category": "Apéritif",
+      "serves": 0,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "2 boites d’haricots rouges",
+        "1 oignon",
+        "1 gousse d’ail",
+        "1 citron vert",
+        "2 avocats bien mûres",
+        "3-4 tomates",
+        "fromage râpé",
+        "1 pot de crème fraîche",
+        "1 sachet d’épices pour Taco",
+        "1 sachet d’épices pour Guacamole",
+        "De la coriandre fraîche",
+        "½ verre de vin rouge ou blanc",
+        "des chips mexicaines (de préférence les « Dippas » de Doritos)"
+      ],
+      "steps": [
+        "Égoutter les haricots.",
+        "Éplucher et hacher l’oignon et l’ail.",
+        "Faire chauffer un peu d’huile dans une poêle et y faire frire les oignons, l’ail et les haricots. Quand cela commence à attraper, rajouter le vin, le sachet d’épices pour Taco et écraser les haricots tout en continuant la cuisson. Il faut obtenir une purée assez lisse et homogène. Étaler cette purée au fond d’un plat et laisser refroidir.",
+        "Préparer le guacamole avec les avocats, le sachet d’épices pour guacamole, le jus d’une moitié du citron vert et la coriandre hachée. Étaler sur la purée d’haricots.",
+        "Mélanger la crème fraîche avec le jus de l’autre moitié du citron vert et l’étaler sur le guacamole.",
+        "Couvrir d’une couche de fromage râpé.",
+        "Couper les tomates en petits dés et laisser égoutter dans une passoire au moins 15 minutes, puis les étaler sur le fromage.",
+        "Servir avec les chips."
+      ],
+      "notes": "Si tu prépares ce plat en avance, ne mets les trois dernières couches qu’au dernier moment sinon la crème prend la couleur du guacamole et c’est moins joli. En plus les tomates risquent de continuer à rendre de l’eau et ton plat sera inondé.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Égoutter les haricots.",
+            "Éplucher et hacher l’oignon et l’ail.",
+            "Faire chauffer un peu d’huile dans une poêle et y faire frire les oignons, l’ail et les haricots. Quand cela commence à attraper, rajouter le vin, le sachet d’épices pour Taco et écraser les haricots tout en continuant la cuisson. Il faut obtenir une purée assez lisse et homogène. Étaler cette purée au fond d’un plat et laisser refroidir.",
+            "Préparer le guacamole avec les avocats, le sachet d’épices pour guacamole, le jus d’une moitié du citron vert et la coriandre hachée. Étaler sur la purée d’haricots.",
+            "Mélanger la crème fraîche avec le jus de l’autre moitié du citron vert et l’étaler sur le guacamole.",
+            "Couvrir d’une couche de fromage râpé.",
+            "Couper les tomates en petits dés et laisser égoutter dans une passoire au moins 15 minutes, puis les étaler sur le fromage.",
+            "Servir avec les chips."
+          ],
+          "ingredients": [
+            "2 boites d’haricots rouges",
+            "1 oignon",
+            "1 gousse d’ail",
+            "1 citron vert",
+            "2 avocats bien mûres",
+            "3-4 tomates",
+            "fromage râpé",
+            "1 pot de crème fraîche",
+            "1 sachet d’épices pour Taco",
+            "1 sachet d’épices pour Guacamole",
+            "De la coriandre fraîche",
+            "½ verre de vin rouge ou blanc",
+            "des chips mexicaines (de préférence les « Dippas » de Doritos)"
+          ]
+        },
+        "key": "1j21qbl",
+        "metric": {
+          "steps": [
+            "Égoutter les haricots.",
+            "Éplucher et hacher l’oignon et l’ail.",
+            "Faire chauffer un peu d’huile dans une poêle et y faire frire les oignons, l’ail et les haricots. Quand cela commence à attraper, rajouter le vin, le sachet d’épices pour Taco et écraser les haricots tout en continuant la cuisson. Il faut obtenir une purée assez lisse et homogène. Étaler cette purée au fond d’un plat et laisser refroidir.",
+            "Préparer le guacamole avec les avocats, le sachet d’épices pour guacamole, le jus d’une moitié du citron vert et la coriandre hachée. Étaler sur la purée d’haricots.",
+            "Mélanger la crème fraîche avec le jus de l’autre moitié du citron vert et l’étaler sur le guacamole.",
+            "Couvrir d’une couche de fromage râpé.",
+            "Couper les tomates en petits dés et laisser égoutter dans une passoire au moins 15 minutes, puis les étaler sur le fromage.",
+            "Servir avec les chips."
+          ],
+          "ingredients": [
+            "2 boites d’haricots rouges",
+            "1 oignon",
+            "1 gousse d’ail",
+            "1 citron vert",
+            "2 avocats bien mûres",
+            "3-4 tomates",
+            "fromage râpé",
+            "1 pot de crème fraîche",
+            "1 sachet d’épices pour Taco",
+            "1 sachet d’épices pour Guacamole",
+            "De la coriandre fraîche",
+            "½ verre de vin rouge ou blanc",
+            "des chips mexicaines (de préférence les « Dippas » de Doritos)"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:44:34.763988+00:00",
+      "tags": [
+        "Végétarien",
+        "Légumes",
+        "Épicé",
+        "Se prépare à l'avance"
+      ],
+      "origins": [
+        "MX"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Drain the beans.",
+              "Peel and chop the onion and garlic.",
+              "Heat a little oil in a frying pan and fry the onions, garlic and beans. When they start to stick, add the wine and the packet of taco seasoning, and mash the beans while continuing to cook. You want a fairly smooth, even purée. Spread this purée over the bottom of a dish and leave to cool.",
+              "Make the guacamole with the avocados, the packet of guacamole seasoning, the juice of half the lime and the chopped cilantro. Spread it over the bean purée.",
+              "Mix the crème fraîche with the juice of the other half of the lime and spread it over the guacamole.",
+              "Cover with a layer of grated cheese.",
+              "Cut the tomatoes into small dice and leave them to drain in a colander for at least 15 minutes, then spread them over the cheese.",
+              "Serve with the chips."
+            ],
+            "ingredients": [
+              "2 cans of kidney beans",
+              "1 onion",
+              "1 clove of garlic",
+              "1 lime",
+              "2 ripe avocados",
+              "3-4 tomatoes",
+              "grated cheese",
+              "1 tub of crème fraîche",
+              "1 packet of taco seasoning",
+              "1 packet of guacamole seasoning",
+              "Fresh cilantro",
+              "½ glass of red or white wine",
+              "tortilla chips (preferably Doritos \"Dippas\")"
+            ]
+          },
+          "key": "1sug9mq",
+          "orig": {
+            "steps": [
+              "Drain the beans.",
+              "Peel and chop the onion and garlic.",
+              "Heat a little oil in a frying pan and fry the onions, garlic and beans. When they start to stick, add the wine and the packet of taco seasoning, and mash the beans while continuing to cook. You want a fairly smooth, even purée. Spread this purée over the bottom of a dish and leave to cool.",
+              "Make the guacamole with the avocados, the packet of guacamole seasoning, the juice of half the lime and the chopped cilantro. Spread it over the bean purée.",
+              "Mix the crème fraîche with the juice of the other half of the lime and spread it over the guacamole.",
+              "Cover with a layer of grated cheese.",
+              "Cut the tomatoes into small dice and leave them to drain in a colander for at least 15 minutes, then spread them over the cheese.",
+              "Serve with the chips."
+            ],
+            "ingredients": [
+              "2 cans of kidney beans",
+              "1 onion",
+              "1 clove of garlic",
+              "1 lime",
+              "2 ripe avocados",
+              "3-4 tomatoes",
+              "grated cheese",
+              "1 tub of crème fraîche",
+              "1 packet of taco seasoning",
+              "1 packet of guacamole seasoning",
+              "Fresh cilantro",
+              "½ glass of red or white wine",
+              "tortilla chips (preferably Doritos \"Dippas\")"
+            ]
+          },
+          "notes": "If you're making this ahead of time, wait to add the last three layers until the last minute. Otherwise the sour cream will take on the color of the guacamole, which isn't as pretty. Also, the tomatoes may keep releasing water, and your dish will end up flooded.",
+          "title": "Tex-Mex Dip",
+          "metric": {
+            "steps": [
+              "Drain the beans.",
+              "Peel and chop the onion and garlic.",
+              "Heat a little oil in a frying pan and fry the onions, garlic and beans. When they start to stick, add the wine and the packet of taco seasoning, and mash the beans while continuing to cook. You want a fairly smooth, even purée. Spread this purée over the bottom of a dish and leave to cool.",
+              "Make the guacamole with the avocados, the packet of guacamole seasoning, the juice of half the lime and the chopped cilantro. Spread it over the bean purée.",
+              "Mix the crème fraîche with the juice of the other half of the lime and spread it over the guacamole.",
+              "Cover with a layer of grated cheese.",
+              "Cut the tomatoes into small dice and leave them to drain in a colander for at least 15 minutes, then spread them over the cheese.",
+              "Serve with the chips."
+            ],
+            "ingredients": [
+              "2 cans of kidney beans",
+              "1 onion",
+              "1 clove of garlic",
+              "1 lime",
+              "2 ripe avocados",
+              "3-4 tomatoes",
+              "grated cheese",
+              "1 tub of crème fraîche",
+              "1 packet of taco seasoning",
+              "1 packet of guacamole seasoning",
+              "Fresh cilantro",
+              "½ glass of red or white wine",
+              "tortilla chips (preferably Doritos \"Dippas\")"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "89c9c762-72f6-4a6d-855f-0b0bf5a80ebe",
+      "title": "Gâteau (ou Cupcakes) à la Banane",
+      "category": "Pâtisserie",
+      "serves": 0,
+      "prep": "",
+      "cook": "35 min",
+      "ingredients": [
+        "3 bananes très mûres",
+        "180 g de farine",
+        "110 g de sucre semoule",
+        "90 g de sucre vergeoise",
+        "115 g de beurre mou (+ un peu pour beurrer le moule)",
+        "2 œufs à température ambiante",
+        "1 pot de yaourt grec (125 g)",
+        "1 càc de bicarbonate de soude",
+        "1 càc d'extrait de vanille"
+      ],
+      "steps": [
+        "Écraser les bananes à la fourchette.",
+        "Dans un bol, mélanger fromage blanc et bicarbonate de soude.",
+        "Dans un saladier, battre le beurre et les sucres pour obtenir un mélange crémeux.",
+        "Ajouter les œufs un par un, puis les bananes et la vanille. Mélanger.",
+        "Incorporer, en alternant tiers par tiers, le mélange fromage blanc/bicarbonate et la farine.",
+        "On peut ajouter 100 g de cerneaux de noix, selon goût.",
+        "Verser la pâte dans un plat de 20 cm ou dans des moules de cupcake. Cuisson à 180°C, 35 min pour un gâteau et environ 20 min pour des cupcakes."
+      ],
+      "notes": "On peut ajouter 100 g de cerneaux de noix, selon goût. Cuisson : 35 min pour un gâteau, environ 20 min pour des cupcakes.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Écraser les bananes à la fourchette.",
+            "Dans un bol, mélanger fromage blanc et bicarbonate de soude.",
+            "Dans un saladier, battre le beurre et les sucres pour obtenir un mélange crémeux.",
+            "Ajouter les œufs un par un, puis les bananes et la vanille. Mélanger.",
+            "Incorporer, en alternant tiers par tiers, le mélange fromage blanc/bicarbonate et la farine.",
+            "On peut ajouter 1 cup de cerneaux de noix, selon goût.",
+            "Verser la pâte dans un plat de 20 cm ou dans des moules de cupcake. Cuisson à 350°F, 35 min pour un gâteau et environ 20 min pour des cupcakes."
+          ],
+          "ingredients": [
+            "3 bananes très mûres",
+            "1 ½ cups de farine",
+            "½ cup de sucre semoule",
+            "⅓ cup de sucre vergeoise",
+            "½ cup de beurre mou (+ un peu pour beurrer le moule)",
+            "2 œufs à température ambiante",
+            "1 pot de yaourt grec (½ cup)",
+            "1 càc de bicarbonate de soude",
+            "1 càc d'extrait de vanille"
+          ]
+        },
+        "key": "1952b59",
+        "metric": {
+          "steps": [
+            "Écraser les bananes à la fourchette.",
+            "Dans un bol, mélanger fromage blanc et bicarbonate de soude.",
+            "Dans un saladier, battre le beurre et les sucres pour obtenir un mélange crémeux.",
+            "Ajouter les œufs un par un, puis les bananes et la vanille. Mélanger.",
+            "Incorporer, en alternant tiers par tiers, le mélange fromage blanc/bicarbonate et la farine.",
+            "On peut ajouter 100 g de cerneaux de noix, selon goût.",
+            "Verser la pâte dans un plat de 20 cm ou dans des moules de cupcake. Cuisson à 180°C, 35 min pour un gâteau et environ 20 min pour des cupcakes."
+          ],
+          "ingredients": [
+            "3 bananes très mûres",
+            "180 g de farine",
+            "110 g de sucre semoule",
+            "90 g de sucre vergeoise",
+            "115 g de beurre mou (+ un peu pour beurrer le moule)",
+            "2 œufs à température ambiante",
+            "1 pot de yaourt grec (125 g)",
+            "1 càc de bicarbonate de soude",
+            "1 càc d'extrait de vanille"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:48:44.315714+00:00",
+      "tags": [
+        "Végétarien",
+        "Œufs"
+      ],
+      "origins": [
+        "US"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Mash the bananas with a fork.",
+              "In a small bowl, mix the fromage blanc and baking soda.",
+              "In a large mixing bowl, beat the butter and sugars until creamy.",
+              "Add the eggs one at a time, then the bananas and vanilla. Mix well.",
+              "Fold in the fromage blanc and baking soda mixture and the flour, alternating between them in thirds.",
+              "You can add 1 cup of walnut halves, if you like.",
+              "Pour the batter into a 20 cm dish or into cupcake tins. Bake at 350°F, 35 min for a cake and about 20 min for cupcakes."
+            ],
+            "ingredients": [
+              "3 very ripe bananas",
+              "1 ½ cups flour",
+              "½ cup granulated sugar",
+              "⅓ cup soft brown sugar",
+              "½ cup softened butter (+ a little extra to grease the pan)",
+              "2 eggs at room temperature",
+              "1 pot Greek yogurt (½ cup)",
+              "1 tsp baking soda",
+              "1 tsp vanilla extract"
+            ]
+          },
+          "key": "1am499d",
+          "orig": {
+            "steps": [
+              "Mash the bananas with a fork.",
+              "In a small bowl, mix the fromage blanc and baking soda.",
+              "In a large mixing bowl, beat the butter and sugars until creamy.",
+              "Add the eggs one at a time, then the bananas and vanilla. Mix well.",
+              "Fold in the fromage blanc and baking soda mixture and the flour, alternating between them in thirds.",
+              "You can add 100 g of walnut halves, if you like.",
+              "Pour the batter into a 20 cm dish or into cupcake tins. Bake at 180°C, 35 min for a cake and about 20 min for cupcakes."
+            ],
+            "ingredients": [
+              "3 very ripe bananas",
+              "180 g flour",
+              "110 g granulated sugar",
+              "90 g soft brown sugar",
+              "115 g softened butter (+ a little extra to grease the pan)",
+              "2 eggs at room temperature",
+              "1 pot Greek yogurt (125 g)",
+              "1 tsp baking soda",
+              "1 tsp vanilla extract"
+            ]
+          },
+          "notes": "You can add 100 g of walnut halves, if you like. Baking time: 35 min for a cake, about 20 min for cupcakes.",
+          "title": "Banana Cake (or Cupcakes)",
+          "metric": {
+            "steps": [
+              "Mash the bananas with a fork.",
+              "In a small bowl, mix the fromage blanc and baking soda.",
+              "In a large mixing bowl, beat the butter and sugars until creamy.",
+              "Add the eggs one at a time, then the bananas and vanilla. Mix well.",
+              "Fold in the fromage blanc and baking soda mixture and the flour, alternating between them in thirds.",
+              "You can add 100 g of walnut halves, if you like.",
+              "Pour the batter into a 20 cm dish or into cupcake tins. Bake at 180°C, 35 min for a cake and about 20 min for cupcakes."
+            ],
+            "ingredients": [
+              "3 very ripe bananas",
+              "180 g flour",
+              "110 g granulated sugar",
+              "90 g soft brown sugar",
+              "115 g softened butter (+ a little extra to grease the pan)",
+              "2 eggs at room temperature",
+              "1 pot Greek yogurt (125 g)",
+              "1 tsp baking soda",
+              "1 tsp vanilla extract"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "b94b5016-465d-42c2-84dc-3195ae21642a",
+      "title": "Pasta à la Vodka",
+      "category": "Plat",
+      "serves": 8,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "130g de beurre",
+        "3 échalotes, émincées finement",
+        "5 gousses d’ail, écrasés",
+        "3 x 140g de concentré de tomates",
+        "1,5 cuillères à café de piments concassés",
+        "6 cuillères à soupe de Vodka",
+        "360 ml de crème liquide",
+        "1 parmesan entier, râpé",
+        "Basilic haché",
+        "1 kg de pâtes"
+      ],
+      "steps": [
+        "Bien préparer tous les ingrédients : peser le beurre, hacher les échalotes et l’ail, ouvrir les boîtes de concentré, mesurer le piment et le mettre dans un petit récipient, idem pour la Vodka, mesurer la crème et râper le parmesan. Hacher le basilic. Chauffer l’eau des pâtes.",
+        "Dans une grande poêle, à feu moyen (5), faire fondre le beurre et y faire revenir l’échalote et l’ail, en remuant constamment, pendant environ 4-5 minutes. Les échalotes doivent devenir souples mais pas brunir.",
+        "Ajouter le concentré de tomates et le piment et cuire en remuant fréquemment jusqu’à ce que le mélange commence à foncer.",
+        "Ajouter la Vodka, bien remuer et couper le feu. Réserver.",
+        "Faire bouillir l’eau et ajouter le sel (3-4 cuillères à soupe). Goûter l’eau avant d’y verser les pâtes pour vérifier qu’elle soit assez salée.",
+        "Réserver 1 litre d’eau de cuisson avant d’égoutter les pâtes.",
+        "Remettre la sauce sur le feu (6-7), y verser +/- 400 ml d’eau et toute la crème, remuer.",
+        "Ajouter le parmesan et remuer pour le faire fondre.",
+        "Verser la sauce sur les pâtes et rajouter de l’eau de cuisson si la sauce est trop épaisse ou si les pâtes ont l’air trop sèches.",
+        "Mettre dans un plat de service et saupoudrer du basilic haché."
+      ],
+      "notes": "Haleine d'ail assurée!",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Bien préparer tous les ingrédients : peser le beurre, hacher les échalotes et l’ail, ouvrir les boîtes de concentré, mesurer le piment et le mettre dans un petit récipient, idem pour la Vodka, mesurer la crème et râper le parmesan. Hacher le basilic. Chauffer l’eau des pâtes.",
+            "Dans une grande poêle, à feu moyen (5), faire fondre le beurre et y faire revenir l’échalote et l’ail, en remuant constamment, pendant environ 4-5 minutes. Les échalotes doivent devenir souples mais pas brunir.",
+            "Ajouter le concentré de tomates et le piment et cuire en remuant fréquemment jusqu’à ce que le mélange commence à foncer.",
+            "Ajouter la Vodka, bien remuer et couper le feu. Réserver.",
+            "Faire bouillir l’eau et ajouter le sel (3-4 cuillères à soupe). Goûter l’eau avant d’y verser les pâtes pour vérifier qu’elle soit assez salée.",
+            "Réserver 4 cups d’eau de cuisson avant d’égoutter les pâtes.",
+            "Remettre la sauce sur le feu (6-7), y verser +/- 1 ⅔ cups d’eau et toute la crème, remuer.",
+            "Ajouter le parmesan et remuer pour le faire fondre.",
+            "Verser la sauce sur les pâtes et rajouter de l’eau de cuisson si la sauce est trop épaisse ou si les pâtes ont l’air trop sèches.",
+            "Mettre dans un plat de service et saupoudrer du basilic haché."
+          ],
+          "ingredients": [
+            "9 c. à soupe de beurre",
+            "3 échalotes, émincées finement",
+            "5 gousses d’ail, écrasés",
+            "3 x 5 oz de concentré de tomates",
+            "1,5 cuillères à café de piments concassés",
+            "6 cuillères à soupe de Vodka",
+            "1 ½ cups de crème liquide",
+            "1 parmesan entier, râpé",
+            "Basilic haché",
+            "2 ¼ lb de pâtes"
+          ]
+        },
+        "key": "1xn8dz6",
+        "metric": {
+          "steps": [
+            "Bien préparer tous les ingrédients : peser le beurre, hacher les échalotes et l’ail, ouvrir les boîtes de concentré, mesurer le piment et le mettre dans un petit récipient, idem pour la Vodka, mesurer la crème et râper le parmesan. Hacher le basilic. Chauffer l’eau des pâtes.",
+            "Dans une grande poêle, à feu moyen (5), faire fondre le beurre et y faire revenir l’échalote et l’ail, en remuant constamment, pendant environ 4-5 minutes. Les échalotes doivent devenir souples mais pas brunir.",
+            "Ajouter le concentré de tomates et le piment et cuire en remuant fréquemment jusqu’à ce que le mélange commence à foncer.",
+            "Ajouter la Vodka, bien remuer et couper le feu. Réserver.",
+            "Faire bouillir l’eau et ajouter le sel (3-4 cuillères à soupe). Goûter l’eau avant d’y verser les pâtes pour vérifier qu’elle soit assez salée.",
+            "Réserver 1 litre d’eau de cuisson avant d’égoutter les pâtes.",
+            "Remettre la sauce sur le feu (6-7), y verser +/- 400 ml d’eau et toute la crème, remuer.",
+            "Ajouter le parmesan et remuer pour le faire fondre.",
+            "Verser la sauce sur les pâtes et rajouter de l’eau de cuisson si la sauce est trop épaisse ou si les pâtes ont l’air trop sèches.",
+            "Mettre dans un plat de service et saupoudrer du basilic haché."
+          ],
+          "ingredients": [
+            "130g de beurre",
+            "3 échalotes, émincées finement",
+            "5 gousses d’ail, écrasés",
+            "3 x 140g de concentré de tomates",
+            "1,5 cuillères à café de piments concassés",
+            "6 cuillères à soupe de Vodka",
+            "360 ml de crème liquide",
+            "1 parmesan entier, râpé",
+            "Basilic haché",
+            "1 kg de pâtes"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:37:22.491065+00:00",
+      "tags": [
+        "Pâtes",
+        "Végétarien",
+        "Épicé",
+        "Pour les fêtes"
+      ],
+      "origins": [
+        "IT"
+      ],
+      "photos": [],
+      "translations": null
+    },
+    {
+      "id": "48593b34-ca6a-4768-aa51-5554768164d7",
+      "title": "Riz vert mexicain",
+      "category": "Accompagnement",
+      "serves": 4,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "Huile neutre",
+        "200g de riz long à cuisson 20 minutes",
+        "1 petit oignon",
+        "1 gousse d’ail",
+        "1 grand bouquet de coriandre",
+        "1 boite de piments verts doux, type Poblano (sur internet)",
+        "½ litre de bouillon de volaille",
+        "sel, poivre",
+        "fromage râpé"
+      ],
+      "steps": [
+        "Dans une casserole à fond épais, faire revenir dans l’huile le riz et l’oignon émincé. Hors du feu, ajouter l’ail écrasé.",
+        "Mixer longuement le bouillon avec les piments et la coriandre, ajouter un peu de sel et poivre et porter à ébullition. Verser sur le riz, mélanger et faire bouillir à nouveau, puis baisser le feu, couvrir et laisser mijoter environ 15-20 minutes.",
+        "Laisser refroidir légèrement, ajouter le fromage râpé et gratiner au four."
+      ],
+      "notes": "Le riz peut être préparé quelques heures à l’avance et gratiné à la dernière minute. NB : les piments Poblano peuvent être remplacés par du Tabasco vert.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Dans une casserole à fond épais, faire revenir dans l’huile le riz et l’oignon émincé. Hors du feu, ajouter l’ail écrasé.",
+            "Mixer longuement le bouillon avec les piments et la coriandre, ajouter un peu de sel et poivre et porter à ébullition. Verser sur le riz, mélanger et faire bouillir à nouveau, puis baisser le feu, couvrir et laisser mijoter environ 15-20 minutes.",
+            "Laisser refroidir légèrement, ajouter le fromage râpé et gratiner au four."
+          ],
+          "ingredients": [
+            "Huile neutre",
+            "1 cup de riz long à cuisson 20 minutes",
+            "1 petit oignon",
+            "1 gousse d’ail",
+            "1 grand bouquet de coriandre",
+            "1 boite de piments verts doux, type Poblano (sur internet)",
+            "2 cups de bouillon de volaille",
+            "sel, poivre",
+            "fromage râpé"
+          ]
+        },
+        "key": "1osagco",
+        "metric": {
+          "steps": [
+            "Dans une casserole à fond épais, faire revenir dans l’huile le riz et l’oignon émincé. Hors du feu, ajouter l’ail écrasé.",
+            "Mixer longuement le bouillon avec les piments et la coriandre, ajouter un peu de sel et poivre et porter à ébullition. Verser sur le riz, mélanger et faire bouillir à nouveau, puis baisser le feu, couvrir et laisser mijoter environ 15-20 minutes.",
+            "Laisser refroidir légèrement, ajouter le fromage râpé et gratiner au four."
+          ],
+          "ingredients": [
+            "Huile neutre",
+            "200g de riz long à cuisson 20 minutes",
+            "1 petit oignon",
+            "1 gousse d’ail",
+            "1 grand bouquet de coriandre",
+            "1 boite de piments verts doux, type Poblano (sur internet)",
+            "½ litre de bouillon de volaille",
+            "sel, poivre",
+            "fromage râpé"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:29:08.701154+00:00",
+      "tags": [
+        "Riz",
+        "Végétarien",
+        "Se prépare à l'avance"
+      ],
+      "origins": [
+        "MX"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "In a heavy-bottomed pot, sauté the rice and the thinly sliced onion in the oil. Take the pot off the heat and stir in the crushed garlic.",
+              "Blend the broth with the peppers and cilantro for a good while, add a little salt and pepper, and bring to a boil. Pour it over the rice, stir, and bring to a boil again, then lower the heat, cover, and let it simmer for about 15-20 minutes.",
+              "Let it cool slightly, stir in the grated cheese, and brown it in the oven."
+            ],
+            "ingredients": [
+              "Neutral oil",
+              "1 cup long-grain rice (20-minute cooking time)",
+              "1 small onion",
+              "1 clove of garlic",
+              "1 large bunch of cilantro",
+              "1 can of mild green peppers, such as Poblano (available online)",
+              "2 cups chicken broth",
+              "salt, pepper",
+              "grated cheese"
+            ]
+          },
+          "key": "ezbc75",
+          "orig": {
+            "steps": [
+              "In a heavy-bottomed pot, sauté the rice and the thinly sliced onion in the oil. Take the pot off the heat and stir in the crushed garlic.",
+              "Blend the broth with the peppers and cilantro for a good while, add a little salt and pepper, and bring to a boil. Pour it over the rice, stir, and bring to a boil again, then lower the heat, cover, and let it simmer for about 15-20 minutes.",
+              "Let it cool slightly, stir in the grated cheese, and brown it in the oven."
+            ],
+            "ingredients": [
+              "Neutral oil",
+              "200g long-grain rice (20-minute cooking time)",
+              "1 small onion",
+              "1 clove of garlic",
+              "1 large bunch of cilantro",
+              "1 can of mild green peppers, such as Poblano (available online)",
+              "½ liter of chicken broth",
+              "salt, pepper",
+              "grated cheese"
+            ]
+          },
+          "notes": "The rice can be made a few hours ahead and browned under the broiler at the last minute. Note: the Poblano peppers can be replaced with green Tabasco.",
+          "title": "Mexican Green Rice",
+          "metric": {
+            "steps": [
+              "In a heavy-bottomed pot, sauté the rice and the thinly sliced onion in the oil. Take the pot off the heat and stir in the crushed garlic.",
+              "Blend the broth with the peppers and cilantro for a good while, add a little salt and pepper, and bring to a boil. Pour it over the rice, stir, and bring to a boil again, then lower the heat, cover, and let it simmer for about 15-20 minutes.",
+              "Let it cool slightly, stir in the grated cheese, and brown it in the oven."
+            ],
+            "ingredients": [
+              "Neutral oil",
+              "200g long-grain rice (20-minute cooking time)",
+              "1 small onion",
+              "1 clove of garlic",
+              "1 large bunch of cilantro",
+              "1 can of mild green peppers, such as Poblano (available online)",
+              "½ liter of chicken broth",
+              "salt, pepper",
+              "grated cheese"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "dd728d55-f156-4186-a66f-e72b256648ab",
+      "title": "Salade de Concombres Marinés à la Chinoise (Smashed Cucumber Salad)",
+      "category": "Accompagnement",
+      "serves": 6,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "2 concombres (bio, pour garder la peau)",
+        "Gros sel",
+        "3 gousses d’ail, hachées",
+        "2 càs de vinaigre de riz",
+        "2 càs de sauce soja salée",
+        "2 càs d’huile pimentée*",
+        "2 càc de sucre",
+        "2 càc d’huile de sésame",
+        "Graines de sésame grillées",
+        "*Huile pimentée maison :",
+        "3 gousses d’ail hachées",
+        "1 càs de gingembre frais râpé",
+        "1 et 1/2 càc de flocons de piment",
+        "2 càs de gochugaru (je peux t’en passer)",
+        "80 ml d’huile végétale neutre (pas d’huile d’olive !)"
+      ],
+      "steps": [
+        "Couper les bouts des concombres bien lavés, puis les couper en deux dans le sens de la longueur.",
+        "Poser les moitiés sur une planche, côté chair vers le bas, et taper dessus avec un rouleau de pâtisserie ou autre objet lourd pour faire éclater la peau, mais sans pour autant réduire les concombres en bouillie.",
+        "Couper les concombres écrasés en morceaux de 2/3 cm, les poser dans une passoire et les faire dégorger avec le gros sel, au moins 20 minutes.",
+        "Pour faire la sauce, mélanger les gousses d’ail hachées avec le vinaigre de riz et laisser poser 15 minutes.",
+        "Ensuite, ajouter les autres ingrédients et assaisonner les concombres juste avant de servir, saupoudrés de graines de sésame.",
+        "Pour l’huile pimentée : mélanger l’ail, le gingembre et les deux piments dans un bocal en verre (résistant à la chaleur).",
+        "Chauffer l’huile pendant +/- 2 minutes et la verser sur les épices.",
+        "Laisser infuser au moins 30 minutes."
+      ],
+      "notes": "L’huile pimentée se garde au frais pendant plusieurs semaines et peut servir à assaisonner les pâtes, pizzas, légumes grillés etc. La recette semble fastidieuse, mais en réalité elle se fait vite et peut être préparée à l’avance. Ça vaut vraiment le coup de faire l’huile pimentée soi-même, surtout puisqu’elle peut être préparée des jours en avance. Quand il y a du monde, laisser les concombres à dégorger dans le frigo plusieurs heures à l’avance pour qu’ils soient bien froids, et les assaisonner au moment de servir ou 10 minutes avant.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Couper les bouts des concombres bien lavés, puis les couper en deux dans le sens de la longueur.",
+            "Poser les moitiés sur une planche, côté chair vers le bas, et taper dessus avec un rouleau de pâtisserie ou autre objet lourd pour faire éclater la peau, mais sans pour autant réduire les concombres en bouillie.",
+            "Couper les concombres écrasés en morceaux de 2/3 cm, les poser dans une passoire et les faire dégorger avec le gros sel, au moins 20 minutes.",
+            "Pour faire la sauce, mélanger les gousses d’ail hachées avec le vinaigre de riz et laisser poser 15 minutes.",
+            "Ensuite, ajouter les autres ingrédients et assaisonner les concombres juste avant de servir, saupoudrés de graines de sésame.",
+            "Pour l’huile pimentée : mélanger l’ail, le gingembre et les deux piments dans un bocal en verre (résistant à la chaleur).",
+            "Chauffer l’huile pendant +/- 2 minutes et la verser sur les épices.",
+            "Laisser infuser au moins 30 minutes."
+          ],
+          "ingredients": [
+            "2 concombres (bio, pour garder la peau)",
+            "Gros sel",
+            "3 gousses d’ail, hachées",
+            "2 càs de vinaigre de riz",
+            "2 càs de sauce soja salée",
+            "2 càs d’huile pimentée*",
+            "2 càc de sucre",
+            "2 càc d’huile de sésame",
+            "Graines de sésame grillées",
+            "*Huile pimentée maison :",
+            "3 gousses d’ail hachées",
+            "1 càs de gingembre frais râpé",
+            "1 et 1/2 càc de flocons de piment",
+            "2 càs de gochugaru (je peux t’en passer)",
+            "⅓ cup d’huile végétale neutre (pas d’huile d’olive !)"
+          ]
+        },
+        "key": "9o4u",
+        "metric": {
+          "steps": [
+            "Couper les bouts des concombres bien lavés, puis les couper en deux dans le sens de la longueur.",
+            "Poser les moitiés sur une planche, côté chair vers le bas, et taper dessus avec un rouleau de pâtisserie ou autre objet lourd pour faire éclater la peau, mais sans pour autant réduire les concombres en bouillie.",
+            "Couper les concombres écrasés en morceaux de 2/3 cm, les poser dans une passoire et les faire dégorger avec le gros sel, au moins 20 minutes.",
+            "Pour faire la sauce, mélanger les gousses d’ail hachées avec le vinaigre de riz et laisser poser 15 minutes.",
+            "Ensuite, ajouter les autres ingrédients et assaisonner les concombres juste avant de servir, saupoudrés de graines de sésame.",
+            "Pour l’huile pimentée : mélanger l’ail, le gingembre et les deux piments dans un bocal en verre (résistant à la chaleur).",
+            "Chauffer l’huile pendant +/- 2 minutes et la verser sur les épices.",
+            "Laisser infuser au moins 30 minutes."
+          ],
+          "ingredients": [
+            "2 concombres (bio, pour garder la peau)",
+            "Gros sel",
+            "3 gousses d’ail, hachées",
+            "2 càs de vinaigre de riz",
+            "2 càs de sauce soja salée",
+            "2 càs d’huile pimentée*",
+            "2 càc de sucre",
+            "2 càc d’huile de sésame",
+            "Graines de sésame grillées",
+            "*Huile pimentée maison :",
+            "3 gousses d’ail hachées",
+            "1 càs de gingembre frais râpé",
+            "1 et 1/2 càc de flocons de piment",
+            "2 càs de gochugaru (je peux t’en passer)",
+            "80 ml d’huile végétale neutre (pas d’huile d’olive !)"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:53:32.416724+00:00",
+      "tags": [
+        "Végan",
+        "Légumes",
+        "Épicé",
+        "Rapide",
+        "Se prépare à l'avance"
+      ],
+      "origins": [
+        "CN"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Trim the ends off the well-washed cucumbers, then cut them in half lengthwise.",
+              "Place the halves on a board, cut side down, and smash them with a rolling pin or another heavy object until the skin splits, but without turning the cucumbers to mush.",
+              "Cut the smashed cucumbers into 2-3 cm pieces, put them in a colander and let them drain with the coarse salt for at least 20 minutes.",
+              "To make the sauce, mix the minced garlic with the rice vinegar and let it sit for 15 minutes.",
+              "Then add the other ingredients and dress the cucumbers just before serving, sprinkled with sesame seeds.",
+              "For the chili oil: mix the garlic, ginger and both chili types in a heatproof glass jar.",
+              "Heat the oil for about 2 minutes and pour it over the spices.",
+              "Let it infuse for at least 30 minutes."
+            ],
+            "ingredients": [
+              "2 cucumbers (organic, so you can keep the skin on)",
+              "Coarse salt",
+              "3 cloves garlic, minced",
+              "2 tbsp rice vinegar",
+              "2 tbsp salty soy sauce",
+              "2 tbsp chili oil*",
+              "2 tsp sugar",
+              "2 tsp sesame oil",
+              "Toasted sesame seeds",
+              "*Homemade chili oil:",
+              "3 cloves garlic, minced",
+              "1 tbsp grated fresh ginger",
+              "1 1/2 tsp chili flakes",
+              "2 tbsp gochugaru (I can give you some)",
+              "⅓ cup neutral vegetable oil (no olive oil!)"
+            ]
+          },
+          "key": "6v5ehg",
+          "orig": {
+            "steps": [
+              "Trim the ends off the well-washed cucumbers, then cut them in half lengthwise.",
+              "Place the halves on a board, cut side down, and smash them with a rolling pin or another heavy object until the skin splits, but without turning the cucumbers to mush.",
+              "Cut the smashed cucumbers into 2-3 cm pieces, put them in a colander and let them drain with the coarse salt for at least 20 minutes.",
+              "To make the sauce, mix the minced garlic with the rice vinegar and let it sit for 15 minutes.",
+              "Then add the other ingredients and dress the cucumbers just before serving, sprinkled with sesame seeds.",
+              "For the chili oil: mix the garlic, ginger and both chili types in a heatproof glass jar.",
+              "Heat the oil for about 2 minutes and pour it over the spices.",
+              "Let it infuse for at least 30 minutes."
+            ],
+            "ingredients": [
+              "2 cucumbers (organic, so you can keep the skin on)",
+              "Coarse salt",
+              "3 cloves garlic, minced",
+              "2 tbsp rice vinegar",
+              "2 tbsp salty soy sauce",
+              "2 tbsp chili oil*",
+              "2 tsp sugar",
+              "2 tsp sesame oil",
+              "Toasted sesame seeds",
+              "*Homemade chili oil:",
+              "3 cloves garlic, minced",
+              "1 tbsp grated fresh ginger",
+              "1 1/2 tsp chili flakes",
+              "2 tbsp gochugaru (I can give you some)",
+              "80 ml neutral vegetable oil (no olive oil!)"
+            ]
+          },
+          "notes": "The chili oil keeps in the fridge for several weeks and can be used to season pasta, pizza, grilled vegetables and more. The recipe looks fussy, but it actually comes together quickly and can be made ahead. It's really worth making the chili oil yourself, especially since it can be prepared days in advance. When you're having company, leave the cucumbers to drain in the fridge for several hours beforehand so they're nice and cold, and dress them just before serving or 10 minutes ahead.",
+          "title": "Chinese-Style Marinated Cucumber Salad (Smashed Cucumber Salad)",
+          "metric": {
+            "steps": [
+              "Trim the ends off the well-washed cucumbers, then cut them in half lengthwise.",
+              "Place the halves on a board, cut side down, and smash them with a rolling pin or another heavy object until the skin splits, but without turning the cucumbers to mush.",
+              "Cut the smashed cucumbers into 2-3 cm pieces, put them in a colander and let them drain with the coarse salt for at least 20 minutes.",
+              "To make the sauce, mix the minced garlic with the rice vinegar and let it sit for 15 minutes.",
+              "Then add the other ingredients and dress the cucumbers just before serving, sprinkled with sesame seeds.",
+              "For the chili oil: mix the garlic, ginger and both chili types in a heatproof glass jar.",
+              "Heat the oil for about 2 minutes and pour it over the spices.",
+              "Let it infuse for at least 30 minutes."
+            ],
+            "ingredients": [
+              "2 cucumbers (organic, so you can keep the skin on)",
+              "Coarse salt",
+              "3 cloves garlic, minced",
+              "2 tbsp rice vinegar",
+              "2 tbsp salty soy sauce",
+              "2 tbsp chili oil*",
+              "2 tsp sugar",
+              "2 tsp sesame oil",
+              "Toasted sesame seeds",
+              "*Homemade chili oil:",
+              "3 cloves garlic, minced",
+              "1 tbsp grated fresh ginger",
+              "1 1/2 tsp chili flakes",
+              "2 tbsp gochugaru (I can give you some)",
+              "80 ml neutral vegetable oil (no olive oil!)"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "c6dffb40-ddf2-4ae7-a6b3-a477179d7a95",
+      "title": "Saumon mariné",
+      "category": "Entrée",
+      "serves": 0,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "1.5kg de saumon sauvage, en tronçon, dont il faut retirer l’arête centrale et les arêtes mais garder la peau. On se retrouve avec deux pavés",
+        "4 cuil. à soupe de sucre",
+        "4 cuil. à soupe de gros sel de mer",
+        "2 cuil. à café de poivre blanc concassé",
+        "2 gros bouquets d’aneth",
+        "Pour la sauce :",
+        "4 cuil. à soupe de moutarde",
+        "4 cuil. à soupe de cassonade",
+        "1 cuil. à soupe de vinaigre blanc",
+        "200 ml d’huile (surtout pas d’olive !)",
+        "½ bouquet d’aneth ciselé"
+      ],
+      "steps": [
+        "Mélangez le sucre, le sel et le poivre.",
+        "Mettre 5 brins d’aneth au fond d’un plat à gratin et poser par-dessus une moitié de saumon, peau vers le bas.",
+        "Couvrir la chair de la moitié du mélange sel etc, puis un bouquet d’aneth, puis l’autre moitié du mélange.",
+        "Poser l’autre moitié du saumon par-dessus, peau vers le haut. Finir avec 5 brins d’aneth sur la peau.",
+        "Couvrir avec du film alimentaire et mettre un poids dessus. Garder au frais pendant 24-48 heures en le retournant au moins 4 fois.",
+        "Avant de servir, débarrasser du reste de sel/sucre et d’aneth, puis trancher aussi fin que possible.",
+        "Pour la sauce : mélangez la moutarde, le sucre et le vinaigre et attendre jusqu’à ce que le sucre soit complètement dissous.",
+        "Avec un fouet, mélanger de manière constante tout en y versant l’huile petit à petit, comme pour une mayonnaise.",
+        "À la fin, ajouter l’aneth ciselé."
+      ],
+      "notes": "À préparer 24-48 heures à l’avance.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Mélangez le sucre, le sel et le poivre.",
+            "Mettre 5 brins d’aneth au fond d’un plat à gratin et poser par-dessus une moitié de saumon, peau vers le bas.",
+            "Couvrir la chair de la moitié du mélange sel etc, puis un bouquet d’aneth, puis l’autre moitié du mélange.",
+            "Poser l’autre moitié du saumon par-dessus, peau vers le haut. Finir avec 5 brins d’aneth sur la peau.",
+            "Couvrir avec du film alimentaire et mettre un poids dessus. Garder au frais pendant 24-48 heures en le retournant au moins 4 fois.",
+            "Avant de servir, débarrasser du reste de sel/sucre et d’aneth, puis trancher aussi fin que possible.",
+            "Pour la sauce : mélangez la moutarde, le sucre et le vinaigre et attendre jusqu’à ce que le sucre soit complètement dissous.",
+            "Avec un fouet, mélanger de manière constante tout en y versant l’huile petit à petit, comme pour une mayonnaise.",
+            "À la fin, ajouter l’aneth ciselé."
+          ],
+          "ingredients": [
+            "3 ¼ lb de saumon sauvage, en tronçon, dont il faut retirer l’arête centrale et les arêtes mais garder la peau. On se retrouve avec deux pavés",
+            "4 cuil. à soupe de sucre",
+            "4 cuil. à soupe de gros sel de mer",
+            "2 cuil. à café de poivre blanc concassé",
+            "2 gros bouquets d’aneth",
+            "Pour la sauce :",
+            "4 cuil. à soupe de moutarde",
+            "4 cuil. à soupe de cassonade",
+            "1 cuil. à soupe de vinaigre blanc",
+            "¾ cup d’huile (surtout pas d’olive !)",
+            "½ bouquet d’aneth ciselé"
+          ]
+        },
+        "key": "tf5880",
+        "metric": {
+          "steps": [
+            "Mélangez le sucre, le sel et le poivre.",
+            "Mettre 5 brins d’aneth au fond d’un plat à gratin et poser par-dessus une moitié de saumon, peau vers le bas.",
+            "Couvrir la chair de la moitié du mélange sel etc, puis un bouquet d’aneth, puis l’autre moitié du mélange.",
+            "Poser l’autre moitié du saumon par-dessus, peau vers le haut. Finir avec 5 brins d’aneth sur la peau.",
+            "Couvrir avec du film alimentaire et mettre un poids dessus. Garder au frais pendant 24-48 heures en le retournant au moins 4 fois.",
+            "Avant de servir, débarrasser du reste de sel/sucre et d’aneth, puis trancher aussi fin que possible.",
+            "Pour la sauce : mélangez la moutarde, le sucre et le vinaigre et attendre jusqu’à ce que le sucre soit complètement dissous.",
+            "Avec un fouet, mélanger de manière constante tout en y versant l’huile petit à petit, comme pour une mayonnaise.",
+            "À la fin, ajouter l’aneth ciselé."
+          ],
+          "ingredients": [
+            "1.5kg de saumon sauvage, en tronçon, dont il faut retirer l’arête centrale et les arêtes mais garder la peau. On se retrouve avec deux pavés",
+            "4 cuil. à soupe de sucre",
+            "4 cuil. à soupe de gros sel de mer",
+            "2 cuil. à café de poivre blanc concassé",
+            "2 gros bouquets d’aneth",
+            "Pour la sauce :",
+            "4 cuil. à soupe de moutarde",
+            "4 cuil. à soupe de cassonade",
+            "1 cuil. à soupe de vinaigre blanc",
+            "200 ml d’huile (surtout pas d’olive !)",
+            "½ bouquet d’aneth ciselé"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:46:48.480921+00:00",
+      "tags": [
+        "Poisson",
+        "Se prépare à l'avance",
+        "Pour les fêtes"
+      ],
+      "origins": [],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Mix the sugar, salt and pepper together.",
+              "Lay 5 sprigs of dill in the bottom of a baking dish and place one half of the salmon on top, skin side down.",
+              "Cover the flesh with half of the salt mixture, then a bunch of dill, then the other half of the mixture.",
+              "Place the other half of the salmon on top, skin side up. Finish with 5 sprigs of dill on the skin.",
+              "Cover with plastic wrap and set a weight on top. Keep in the fridge for 24-48 hours, turning it over at least 4 times.",
+              "Before serving, brush off the leftover salt, sugar and dill, then slice as thinly as you can.",
+              "For the sauce: mix the mustard, sugar and vinegar and wait until the sugar has completely dissolved.",
+              "Whisk constantly while pouring in the oil little by little, just as you would for mayonnaise.",
+              "At the end, stir in the chopped dill."
+            ],
+            "ingredients": [
+              "3 ¼ lb of wild salmon, cut from the middle of the fish, with the central bone and pin bones removed but the skin left on. You'll end up with two fillets",
+              "4 tbsp sugar",
+              "4 tbsp coarse sea salt",
+              "2 tsp crushed white pepper",
+              "2 large bunches of dill",
+              "For the sauce:",
+              "4 tbsp mustard",
+              "4 tbsp light brown sugar",
+              "1 tbsp white vinegar",
+              "¾ cup oil (definitely not olive oil!)",
+              "½ bunch of dill, finely chopped"
+            ]
+          },
+          "key": "14nl1dn",
+          "orig": {
+            "steps": [
+              "Mix the sugar, salt and pepper together.",
+              "Lay 5 sprigs of dill in the bottom of a baking dish and place one half of the salmon on top, skin side down.",
+              "Cover the flesh with half of the salt mixture, then a bunch of dill, then the other half of the mixture.",
+              "Place the other half of the salmon on top, skin side up. Finish with 5 sprigs of dill on the skin.",
+              "Cover with plastic wrap and set a weight on top. Keep in the fridge for 24-48 hours, turning it over at least 4 times.",
+              "Before serving, brush off the leftover salt, sugar and dill, then slice as thinly as you can.",
+              "For the sauce: mix the mustard, sugar and vinegar and wait until the sugar has completely dissolved.",
+              "Whisk constantly while pouring in the oil little by little, just as you would for mayonnaise.",
+              "At the end, stir in the chopped dill."
+            ],
+            "ingredients": [
+              "1.5kg of wild salmon, cut from the middle of the fish, with the central bone and pin bones removed but the skin left on. You'll end up with two fillets",
+              "4 tbsp sugar",
+              "4 tbsp coarse sea salt",
+              "2 tsp crushed white pepper",
+              "2 large bunches of dill",
+              "For the sauce:",
+              "4 tbsp mustard",
+              "4 tbsp light brown sugar",
+              "1 tbsp white vinegar",
+              "200 ml oil (definitely not olive oil!)",
+              "½ bunch of dill, finely chopped"
+            ]
+          },
+          "notes": "Start this 24-48 hours ahead.",
+          "title": "Marinated Salmon",
+          "metric": {
+            "steps": [
+              "Mix the sugar, salt and pepper together.",
+              "Lay 5 sprigs of dill in the bottom of a baking dish and place one half of the salmon on top, skin side down.",
+              "Cover the flesh with half of the salt mixture, then a bunch of dill, then the other half of the mixture.",
+              "Place the other half of the salmon on top, skin side up. Finish with 5 sprigs of dill on the skin.",
+              "Cover with plastic wrap and set a weight on top. Keep in the fridge for 24-48 hours, turning it over at least 4 times.",
+              "Before serving, brush off the leftover salt, sugar and dill, then slice as thinly as you can.",
+              "For the sauce: mix the mustard, sugar and vinegar and wait until the sugar has completely dissolved.",
+              "Whisk constantly while pouring in the oil little by little, just as you would for mayonnaise.",
+              "At the end, stir in the chopped dill."
+            ],
+            "ingredients": [
+              "1.5kg of wild salmon, cut from the middle of the fish, with the central bone and pin bones removed but the skin left on. You'll end up with two fillets",
+              "4 tbsp sugar",
+              "4 tbsp coarse sea salt",
+              "2 tsp crushed white pepper",
+              "2 large bunches of dill",
+              "For the sauce:",
+              "4 tbsp mustard",
+              "4 tbsp light brown sugar",
+              "1 tbsp white vinegar",
+              "200 ml oil (definitely not olive oil!)",
+              "½ bunch of dill, finely chopped"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "77f7094a-3e71-4fff-ae60-a4607843f67e",
+      "title": "Singapore Noodles",
+      "category": "Plat",
+      "serves": 2,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "Sauce :",
+        "2 gousses d’ail",
+        "30ml de sauce soja",
+        "2 càs de sucre de coco ou cassonade",
+        "Le jus d’un citron vert",
+        "Nouilles :",
+        "200g de pâtes asiatiques (Udon, Ramen, vermicelles de riz ou de soja)",
+        "30ml d’huile de sésame",
+        "1 oignon doux émincé",
+        "1 poivron rouge émincé",
+        "100g de haricots mange-tout ou un autre légume vert (haricot, brocoli)",
+        "15ml de sauce soja",
+        "4 càc de curry en poudre (doux ou fort selon goût)",
+        "Un bouquet de coriandre fraîche",
+        "Options :",
+        "cubes de Tofu grillés",
+        "Crevettes",
+        "cubes de poulet sautés"
+      ],
+      "steps": [
+        "Cuire les nouilles selon les instructions sur le paquet, réserver.",
+        "Faire la sauce en mélangeant tous les ingrédients dans un bol.",
+        "Chauffer une grande poêle sur feu moyen. Quand la poêle est chaude y ajouter la moitié de l’huile de sésame, l’oignon et le poivron.",
+        "Faire sauter quelques minutes jusqu’à ce que l’oignon devienne translucide.",
+        "Ajouter les haricots mange-tout, 1 càs de soja et 2 càc de curry, cuire encore deux minutes puis verser dans un récipient en attendant la suite.",
+        "Remettre la poêle sur le feu, ajouter le reste d’huile, les nouilles, la sauce et le reste de curry.",
+        "Faire sauter pendant une minute en mélangeant bien pour napper les nouilles de sauce et de curry.",
+        "Remettre les légumes dans la poêle, bien mélanger et chauffer encore deux minutes.",
+        "Servir tel quel avec de la coriandre ciselée ou bien avec une des protéines en option."
+      ],
+      "notes": "",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "Cuire les nouilles selon les instructions sur le paquet, réserver.",
+            "Faire la sauce en mélangeant tous les ingrédients dans un bol.",
+            "Chauffer une grande poêle sur feu moyen. Quand la poêle est chaude y ajouter la moitié de l’huile de sésame, l’oignon et le poivron.",
+            "Faire sauter quelques minutes jusqu’à ce que l’oignon devienne translucide.",
+            "Ajouter les haricots mange-tout, 1 càs de soja et 2 càc de curry, cuire encore deux minutes puis verser dans un récipient en attendant la suite.",
+            "Remettre la poêle sur le feu, ajouter le reste d’huile, les nouilles, la sauce et le reste de curry.",
+            "Faire sauter pendant une minute en mélangeant bien pour napper les nouilles de sauce et de curry.",
+            "Remettre les légumes dans la poêle, bien mélanger et chauffer encore deux minutes.",
+            "Servir tel quel avec de la coriandre ciselée ou bien avec une des protéines en option."
+          ],
+          "ingredients": [
+            "Sauce :",
+            "2 gousses d’ail",
+            "2 c. à soupe de sauce soja",
+            "2 càs de sucre de coco ou cassonade",
+            "Le jus d’un citron vert",
+            "Nouilles :",
+            "7 oz de pâtes asiatiques (Udon, Ramen, vermicelles de riz ou de soja)",
+            "2 c. à soupe d’huile de sésame",
+            "1 oignon doux émincé",
+            "1 poivron rouge émincé",
+            "3 ½ oz de haricots mange-tout ou un autre légume vert (haricot, brocoli)",
+            "1 c. à soupe de sauce soja",
+            "4 càc de curry en poudre (doux ou fort selon goût)",
+            "Un bouquet de coriandre fraîche",
+            "Options :",
+            "cubes de Tofu grillés",
+            "Crevettes",
+            "cubes de poulet sautés"
+          ]
+        },
+        "key": "1jz1pv",
+        "metric": {
+          "steps": [
+            "Cuire les nouilles selon les instructions sur le paquet, réserver.",
+            "Faire la sauce en mélangeant tous les ingrédients dans un bol.",
+            "Chauffer une grande poêle sur feu moyen. Quand la poêle est chaude y ajouter la moitié de l’huile de sésame, l’oignon et le poivron.",
+            "Faire sauter quelques minutes jusqu’à ce que l’oignon devienne translucide.",
+            "Ajouter les haricots mange-tout, 1 càs de soja et 2 càc de curry, cuire encore deux minutes puis verser dans un récipient en attendant la suite.",
+            "Remettre la poêle sur le feu, ajouter le reste d’huile, les nouilles, la sauce et le reste de curry.",
+            "Faire sauter pendant une minute en mélangeant bien pour napper les nouilles de sauce et de curry.",
+            "Remettre les légumes dans la poêle, bien mélanger et chauffer encore deux minutes.",
+            "Servir tel quel avec de la coriandre ciselée ou bien avec une des protéines en option."
+          ],
+          "ingredients": [
+            "Sauce :",
+            "2 gousses d’ail",
+            "30ml de sauce soja",
+            "2 càs de sucre de coco ou cassonade",
+            "Le jus d’un citron vert",
+            "Nouilles :",
+            "200g de pâtes asiatiques (Udon, Ramen, vermicelles de riz ou de soja)",
+            "30ml d’huile de sésame",
+            "1 oignon doux émincé",
+            "1 poivron rouge émincé",
+            "100g de haricots mange-tout ou un autre légume vert (haricot, brocoli)",
+            "15ml de sauce soja",
+            "4 càc de curry en poudre (doux ou fort selon goût)",
+            "Un bouquet de coriandre fraîche",
+            "Options :",
+            "cubes de Tofu grillés",
+            "Crevettes",
+            "cubes de poulet sautés"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:52:03.995136+00:00",
+      "tags": [
+        "Pâtes",
+        "Légumes",
+        "Végétarien",
+        "Rapide",
+        "Épicé"
+      ],
+      "origins": [
+        "SG"
+      ],
+      "photos": [],
+      "translations": {
+        "en": {
+          "us": {
+            "steps": [
+              "Cook the noodles according to the package instructions, then set aside.",
+              "Make the sauce by mixing all the ingredients together in a bowl.",
+              "Heat a large skillet over medium heat. When the skillet is hot, add half of the sesame oil, the onion and the bell pepper.",
+              "Stir-fry for a few minutes, until the onion turns translucent.",
+              "Add the snow peas, 1 tbsp of soy sauce and 2 tsp of curry powder, and cook for another two minutes, then transfer to a dish while you move on to the next step.",
+              "Put the skillet back on the heat and add the rest of the oil, the noodles, the sauce and the rest of the curry powder.",
+              "Stir-fry for one minute, mixing well so the noodles are coated in the sauce and curry.",
+              "Return the vegetables to the skillet, mix well and heat for another two minutes.",
+              "Serve as is, topped with chopped cilantro, or with one of the optional proteins."
+            ],
+            "ingredients": [
+              "Sauce:",
+              "2 cloves garlic",
+              "2 tbsp soy sauce",
+              "2 tbsp coconut sugar or brown sugar",
+              "Juice of 1 lime",
+              "Noodles:",
+              "7 oz Asian noodles (udon, ramen, rice vermicelli or soy vermicelli)",
+              "2 tbsp sesame oil",
+              "1 sweet onion, thinly sliced",
+              "1 red bell pepper, thinly sliced",
+              "3 ½ oz snow peas or another green vegetable (green beans, broccoli)",
+              "1 tbsp soy sauce",
+              "4 tsp curry powder (mild or hot, to taste)",
+              "A bunch of fresh cilantro",
+              "Options:",
+              "Grilled tofu cubes",
+              "Shrimp",
+              "Sautéed chicken cubes"
+            ]
+          },
+          "key": "1ncc5vv",
+          "orig": {
+            "steps": [
+              "Cook the noodles according to the package instructions, then set aside.",
+              "Make the sauce by mixing all the ingredients together in a bowl.",
+              "Heat a large skillet over medium heat. When the skillet is hot, add half of the sesame oil, the onion and the bell pepper.",
+              "Stir-fry for a few minutes, until the onion turns translucent.",
+              "Add the snow peas, 1 tbsp of soy sauce and 2 tsp of curry powder, and cook for another two minutes, then transfer to a dish while you move on to the next step.",
+              "Put the skillet back on the heat and add the rest of the oil, the noodles, the sauce and the rest of the curry powder.",
+              "Stir-fry for one minute, mixing well so the noodles are coated in the sauce and curry.",
+              "Return the vegetables to the skillet, mix well and heat for another two minutes.",
+              "Serve as is, topped with chopped cilantro, or with one of the optional proteins."
+            ],
+            "ingredients": [
+              "Sauce:",
+              "2 cloves garlic",
+              "30ml soy sauce",
+              "2 tbsp coconut sugar or brown sugar",
+              "Juice of 1 lime",
+              "Noodles:",
+              "200g Asian noodles (udon, ramen, rice vermicelli or soy vermicelli)",
+              "30ml sesame oil",
+              "1 sweet onion, thinly sliced",
+              "1 red bell pepper, thinly sliced",
+              "100g snow peas or another green vegetable (green beans, broccoli)",
+              "15ml soy sauce",
+              "4 tsp curry powder (mild or hot, to taste)",
+              "A bunch of fresh cilantro",
+              "Options:",
+              "Grilled tofu cubes",
+              "Shrimp",
+              "Sautéed chicken cubes"
+            ]
+          },
+          "notes": "",
+          "title": "Singapore Noodles",
+          "metric": {
+            "steps": [
+              "Cook the noodles according to the package instructions, then set aside.",
+              "Make the sauce by mixing all the ingredients together in a bowl.",
+              "Heat a large skillet over medium heat. When the skillet is hot, add half of the sesame oil, the onion and the bell pepper.",
+              "Stir-fry for a few minutes, until the onion turns translucent.",
+              "Add the snow peas, 1 tbsp of soy sauce and 2 tsp of curry powder, and cook for another two minutes, then transfer to a dish while you move on to the next step.",
+              "Put the skillet back on the heat and add the rest of the oil, the noodles, the sauce and the rest of the curry powder.",
+              "Stir-fry for one minute, mixing well so the noodles are coated in the sauce and curry.",
+              "Return the vegetables to the skillet, mix well and heat for another two minutes.",
+              "Serve as is, topped with chopped cilantro, or with one of the optional proteins."
+            ],
+            "ingredients": [
+              "Sauce:",
+              "2 cloves garlic",
+              "30ml soy sauce",
+              "2 tbsp coconut sugar or brown sugar",
+              "Juice of 1 lime",
+              "Noodles:",
+              "200g Asian noodles (udon, ramen, rice vermicelli or soy vermicelli)",
+              "30ml sesame oil",
+              "1 sweet onion, thinly sliced",
+              "1 red bell pepper, thinly sliced",
+              "100g snow peas or another green vegetable (green beans, broccoli)",
+              "15ml soy sauce",
+              "4 tsp curry powder (mild or hot, to taste)",
+              "A bunch of fresh cilantro",
+              "Options:",
+              "Grilled tofu cubes",
+              "Shrimp",
+              "Sautéed chicken cubes"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "185629ca-9f49-4381-943d-de954480c334",
+      "title": "Tiramisu",
+      "category": "Dessert",
+      "serves": 4,
+      "prep": "",
+      "cook": "",
+      "ingredients": [
+        "250 gr de mascarpone",
+        "3 oeufs, séparés en blanc et jaune",
+        "100 gr de sucre",
+        "1 sachet de sucre vanillé",
+        "1 càs d'Amaretto ou Marsala",
+        "Du café bien fort, tiède ou à température ambiante",
+        "Cacao sans sucre en poudre (van Houten, par ex)",
+        "2/3 boîtes de boudoirs"
+      ],
+      "steps": [
+        "La veille : battre le mascarpone avec les sucres et les jaunes d'oeufs et mettre au frais.",
+        "Monter les blancs en neige très ferme et les incorporer doucement au mélange mascarpone pour créer un mélange mousseux. Remettre au frais entre chaque étape suivante.",
+        "Mélanger le café avec l'alcool.",
+        "Tremper brièvement chaque boudoir dans le café et garnir le fond d'un plat carré ou rectangulaire.",
+        "Couvrir de la moitié du mélange mascarpone et saupoudrer de cacao (avec un petit tamis pour éviter les grumeaux).",
+        "Refaire une couche de biscuits trempés, puis le reste du mascarpone.",
+        "Couvrir avec du film alimentaire et mettre au frais pendant au moins 12 heures.",
+        "Juste avant de servir, saupoudrer à nouveau de cacao."
+      ],
+      "notes": "Je préfère les boudoirs durs aux biscuits à la cuillère mous. Il est important de ne pas trop charger les boudoirs en liquide : tu peux aussi les poser dans le plat, puis les badigeonner de café avec un pinceau. Dans ce cas, il vaut mieux que le café soit un peu chaud pour mieux pénétrer. Les blancs doivent vraiment être très fermes et tous les ingrédients bien froids. Tu peux doubler la quantité, mais si tu veux faire 3 ou 4 fois la quantité, je te conseille de le faire en deux fois.",
+      "photo_path": null,
+      "conversions": {
+        "us": {
+          "steps": [
+            "La veille : battre le mascarpone avec les sucres et les jaunes d'oeufs et mettre au frais.",
+            "Monter les blancs en neige très ferme et les incorporer doucement au mélange mascarpone pour créer un mélange mousseux. Remettre au frais entre chaque étape suivante.",
+            "Mélanger le café avec l'alcool.",
+            "Tremper brièvement chaque boudoir dans le café et garnir le fond d'un plat carré ou rectangulaire.",
+            "Couvrir de la moitié du mélange mascarpone et saupoudrer de cacao (avec un petit tamis pour éviter les grumeaux).",
+            "Refaire une couche de biscuits trempés, puis le reste du mascarpone.",
+            "Couvrir avec du film alimentaire et mettre au frais pendant au moins 12 heures.",
+            "Juste avant de servir, saupoudrer à nouveau de cacao."
+          ],
+          "ingredients": [
+            "9 oz de mascarpone",
+            "3 oeufs, séparés en blanc et jaune",
+            "½ cup de sucre",
+            "1 sachet de sucre vanillé",
+            "1 càs d'Amaretto ou Marsala",
+            "Du café bien fort, tiède ou à température ambiante",
+            "Cacao sans sucre en poudre (van Houten, par ex)",
+            "2/3 boîtes de boudoirs"
+          ]
+        },
+        "key": "4d6fgj",
+        "metric": {
+          "steps": [
+            "La veille : battre le mascarpone avec les sucres et les jaunes d'oeufs et mettre au frais.",
+            "Monter les blancs en neige très ferme et les incorporer doucement au mélange mascarpone pour créer un mélange mousseux. Remettre au frais entre chaque étape suivante.",
+            "Mélanger le café avec l'alcool.",
+            "Tremper brièvement chaque boudoir dans le café et garnir le fond d'un plat carré ou rectangulaire.",
+            "Couvrir de la moitié du mélange mascarpone et saupoudrer de cacao (avec un petit tamis pour éviter les grumeaux).",
+            "Refaire une couche de biscuits trempés, puis le reste du mascarpone.",
+            "Couvrir avec du film alimentaire et mettre au frais pendant au moins 12 heures.",
+            "Juste avant de servir, saupoudrer à nouveau de cacao."
+          ],
+          "ingredients": [
+            "250 gr de mascarpone",
+            "3 oeufs, séparés en blanc et jaune",
+            "100 gr de sucre",
+            "1 sachet de sucre vanillé",
+            "1 càs d'Amaretto ou Marsala",
+            "Du café bien fort, tiède ou à température ambiante",
+            "Cacao sans sucre en poudre (van Houten, par ex)",
+            "2/3 boîtes de boudoirs"
+          ]
+        }
+      },
+      "created_at": "2026-12-15T17:35:50.187498+00:00",
+      "tags": [
+        "Végétarien",
+        "Œufs",
+        "Se prépare à l'avance",
+        "Pour les fêtes"
+      ],
+      "origins": [
+        "IT"
+      ],
       "photos": [],
       "translations": null
     }
